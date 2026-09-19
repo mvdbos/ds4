@@ -671,7 +671,7 @@ the vision graph, multimodal prompt spans, or image-aware KV identity.
 - Through `ds4-server`, test OpenAI Chat data URIs, Responses `input_image`,
   and Anthropic base64 image blocks. Include two images in one message and an
   image in a later turn. Local paths, `file:` URLs, remote URLs, malformed
-  base64, unsupported media, more than 16 images, and bodies over 64 MiB must
+  base64, unsupported media, more than 64 images, and bodies over 64 MiB must
   return 4xx without reading local files or making network requests.
 - Run Q4 across `mac-m5max-us` and `mac-m5max-it` over explicit TB5 RDMA with
   `--vision` on both ranks. The leader must encode once, both ranks must keep
