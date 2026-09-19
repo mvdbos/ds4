@@ -436,6 +436,7 @@ static char *json_minify_raw_value(const char *json) {
 }
 
 #define SERVER_IMAGE_MARKER_BYTES 64
+#define SERVER_MAX_IMAGES 64
 
 typedef struct {
     char marker[SERVER_IMAGE_MARKER_BYTES];
@@ -16749,6 +16750,24 @@ static void test_dispatch_routes_alien_request_to_empty_slot(void) {
     pthread_cond_destroy(&s.cv);
 }
 
+static void test_image_count_limit(void) {
+    chat_msg msg = {0};
+    chat_msgs msgs = {.v = &msg, .len = 1, .cap = 1};
+    server s = {0};
+    request r = {0};
+    char err[160] = {0};
+
+    msg.images.len = 64;
+    TEST_ASSERT(!request_tokenize_multimodal_prompt(NULL, &s, &r, &msgs,
+                                                    err, sizeof(err)));
+    TEST_ASSERT(strstr(err, "--vision FILE") != NULL);
+
+    msg.images.len = 65;
+    TEST_ASSERT(!request_tokenize_multimodal_prompt(NULL, &s, &r, &msgs,
+                                                    err, sizeof(err)));
+    TEST_ASSERT(!strcmp(err, "too many images; at most 64 are allowed"));
+}
+
 static void test_multimodal_prefill_resume_frontier(void) {
     TEST_ASSERT(server_multimodal_resume_frontier(160, 160, 170, true) == 160);
     TEST_ASSERT(server_multimodal_resume_frontier(160, 159, 170, true) == 0);
@@ -22718,6 +22737,23 @@ static void test_visible_image_key(void) {
     free(a);
     TEST_ASSERT(visible_prompt_key(&req, "marker missing", &next) == NULL);
 
+    char many_markers[64][SERVER_IMAGE_MARKER_BYTES] = {{0}};
+    buf many_text = {0};
+    for (size_t i = 0; i < 64; i++) {
+        snprintf(many_markers[i], sizeof(many_markers[i]), "image_%zu", i);
+        buf_puts(&many_text, many_markers[i]);
+        buf_putc(&many_text, ' ');
+    }
+    request many = {.image_count = 64, .image_markers = many_markers};
+    visible_image_key many_key;
+    char *normalized = visible_prompt_key(&many, many_text.ptr, &many_key);
+    TEST_ASSERT(normalized != NULL);
+    TEST_ASSERT(many_key.count == 64);
+    free(normalized);
+    many.image_count = 65;
+    TEST_ASSERT(visible_prompt_key(&many, many_text.ptr, &many_key) == NULL);
+    buf_free(&many_text);
+
     request glm = {.model_syntax = SERVER_MODEL_SYNTAX_GLM, .think_mode = DS4_THINK_HIGH,
                    .prompt_text = "<|user|>hello<|assistant|><think>"};
     char *visible = build_thinking_visible_text(&glm, " hello ");
@@ -23025,6 +23061,7 @@ static void ds4_server_unit_tests_run(void) {
     test_server_image_embedding_cache();
     test_batched_prefill_round_robin();
     test_mixed_prefill_quantum_option();
+    test_image_count_limit();
     test_multimodal_prefill_resume_frontier();
     test_batched_live_continuation_slot_binding();
     test_live_continuation_contract();
