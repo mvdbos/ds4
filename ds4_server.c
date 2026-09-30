@@ -3381,9 +3381,7 @@ static char *render_deepseek41_chat_ordered(const chat_msgs *msgs, int start,
         const chat_msg *m = &msgs->v[i];
         if (role_is_user_like(m->role) || (i > 0 && role_is_system(m->role))) last_user = i;
     }
-    if (live_tail) {
-        buf_puts(&out, "<｜end▁of▁sentence｜>");
-    } else {
+    if (!live_tail) {
         buf_puts(&out, "<｜begin▁of▁sentence｜>");
         if (effort || (tool_schemas && tool_schemas[0])) {
             buf_puts(&out, "<｜System｜>");
@@ -3733,7 +3731,10 @@ done:
  * the assistant call here would duplicate it and destroy cache alignment, so
  * this function starts at the first new item and emits only:
  *
- *   previous EOS, tool results, and the next assistant prefix.
+ *   tool results, and the next assistant prefix.
+ *
+ * The previous EOS is not emitted here: the live session already ends with it,
+ * because generate_job_inner() evaluates the turn's end token into the live KV.
  *
  * This is intentionally independent from req.prompt's already-tokenized suffix:
  * suffix tokenization happens later after the cache decision, using the live
@@ -3743,7 +3744,6 @@ static char *render_deepseek_live_tool_tail(const chat_msgs *msgs, int start,
                                             ds4_think_mode think_mode) {
     const bool think = ds4_think_mode_enabled(think_mode);
     buf out = {0};
-    buf_puts(&out, "<｜end▁of▁sentence｜>");
 
     bool pending_assistant = false;
     bool pending_tool_result = false;
@@ -3829,13 +3829,15 @@ static char *render_glm_live_tool_tail(const chat_msgs *msgs, int start,
     return buf_take(&out);
 }
 
-/* Continue a live session after the model's tool-call turn: its <|im_end|>
- * was the stop token and is not in the KV yet. */
+/* Continue a live session after the model's tool-call turn.  The turn's
+ * <|im_end|> is already the last token of the live session (generate_job_inner()
+ * evaluates it), so the tail starts at the newline that follows it.  Emitting
+ * the end marker here as well would double it. */
 static char *render_qwen_live_tool_tail(const chat_msgs *msgs, int start,
                                         const tool_schema_orders *tool_orders,
                                         ds4_think_mode think_mode) {
     buf out = {0};
-    buf_puts(&out, "<|im_end|>\n");
+    buf_puts(&out, "\n");
     append_qwen_conversation(&out, msgs, start, tool_orders, ds4_think_mode_enabled(think_mode));
     return buf_take(&out);
 }
@@ -3860,6 +3862,25 @@ static DS4_SERVER_MAYBE_UNUSED char *render_live_tool_tail(
         ds4_think_mode think_mode) {
     return render_live_tool_tail_for_syntax(SERVER_MODEL_SYNTAX_DEEPSEEK,
                                             msgs, start, NULL, think_mode);
+}
+
+/* True when render_chat_prompt_text() closes an assistant turn with the model's
+ * end token, so a live session must keep that token to remain an exact token
+ * prefix of the client's replay.  GLM closes assistant messages without one. */
+static bool live_kv_renders_end_token(server_model_syntax syntax) {
+    return syntax != SERVER_MODEL_SYNTAX_GLM;
+}
+
+/* True when the turn that just finished is replayed by the client as a closed
+ * assistant message, i.e. when the renderer's end token belongs in the live KV.
+ * A tool-call turn stops as soon as </tool_call> is parsed and never samples the
+ * token; a stop-token turn sampled it but never fed it back.  A client stop
+ * sequence and an output/context limit close nothing the client can replay. */
+static bool live_kv_turn_needs_end_token(const char *finish, int stop_token,
+                                         int end_token) {
+    if (finish && !strcmp(finish, "tool_calls")) return true;
+    return finish && !strcmp(finish, "stop") && stop_token >= 0 &&
+           end_token >= 0 && stop_token == end_token;
 }
 
 static char *render_request_live_tool_tail(server *s, const request *r,
@@ -14257,6 +14278,25 @@ decode_again:
     }
     server_generation_leave(s);
 
+    /* The client replays this assistant turn and render_chat_prompt_text()
+     * closes it with the model's end token.  Without that token in the live KV
+     * the next request's exact token prefix diverges at the turn boundary, so
+     * the exact-prefix tier fails and the request is served from the visible
+     * tiers or, when those no longer match either, from disk checkpoints or a
+     * full re-prefill of the conversation.  One decode step here costs a
+     * sampling interval; omitting it costs a re-prefill of everything after the
+     * last checkpoint that still matches. */
+    const int turn_end_token = ds4_token_eos(s->engine);
+    if (live_kv_renders_end_token(j->req.model_syntax) &&
+        live_kv_turn_needs_end_token(finish, stop_token, turn_end_token) &&
+        !g_stop_requested && !job_cancelled(j) &&
+        server_eval_token(s, slot, turn_end_token, err, sizeof(err)) != 0)
+    {
+        server_log(DS4_LOG_WARNING,
+                   "ds4-server: turn end token not kept in live KV: %s",
+                   err[0] ? err : "decode failed");
+    }
+
     if (job_cancelled(j)) {
         request_live_state_clear(s, slot);
         trace_event(s, trace_id, "cancelled during generation after %d tokens", completion);
@@ -18576,10 +18616,21 @@ static void test_render_qwen_tool_round_trip(void) {
     char *tail = render_live_tool_tail_for_syntax(
         SERVER_MODEL_SYNTAX_QWEN, &msgs, 2, &orders, DS4_THINK_NONE);
     TEST_ASSERT(tail != NULL);
+    /* The turn's <|im_end|> is the last token of the live session, so the tail
+     * continues at the newline after it instead of re-emitting the marker. */
     TEST_ASSERT(!strcmp(tail,
-        "<|im_end|>\n<|im_start|>user\n<tool_response>\nhi\n</tool_response>\n<tool_response>\nsecond\n</tool_response><|im_end|>\n"
+        "\n<|im_start|>user\n<tool_response>\nhi\n</tool_response>\n<tool_response>\nsecond\n</tool_response><|im_end|>\n"
         "<|im_start|>assistant\n<think>\n\n</think>\n\n"));
     free(tail);
+
+    /* Same invariant for the DeepSeek syntax: its live tail opens with the
+     * tool results, not with the end token that is already in the live KV. */
+    char *ds_tail = render_live_tool_tail_for_syntax(
+        SERVER_MODEL_SYNTAX_DEEPSEEK, &msgs, 2, NULL, DS4_THINK_NONE);
+    const char *ds_end = "<｜end▁of▁sentence｜>";
+    TEST_ASSERT(ds_tail != NULL);
+    TEST_ASSERT(strncmp(ds_tail, ds_end, strlen(ds_end)) != 0);
+    free(ds_tail);
     tool_schema_orders_free(&orders);
     chat_msgs_free(&msgs);
 }
@@ -18800,6 +18851,25 @@ static void test_qwen_thinking_visible_text_matches_render(void) {
     }
 }
 
+static void test_live_kv_keeps_replayed_turn_end_token(void) {
+    /* A replayed assistant turn must end with the same end token the renderer
+     * writes, or the next request's exact token prefix diverges there. */
+    const int end = 248046;
+    TEST_ASSERT(live_kv_turn_needs_end_token("tool_calls", -1, end));
+    TEST_ASSERT(live_kv_turn_needs_end_token("stop", end, end));
+    /* Thinking control markers and client stop sequences are not the marker. */
+    TEST_ASSERT(!live_kv_turn_needs_end_token("stop", end - 1, end));
+    TEST_ASSERT(!live_kv_turn_needs_end_token("stop", -1, end));
+    TEST_ASSERT(!live_kv_turn_needs_end_token("length", end, end));
+    TEST_ASSERT(!live_kv_turn_needs_end_token("error", -1, end));
+    TEST_ASSERT(!live_kv_turn_needs_end_token(NULL, end, end));
+    /* GLM renders no end token after an assistant message. */
+    TEST_ASSERT(live_kv_renders_end_token(SERVER_MODEL_SYNTAX_QWEN));
+    TEST_ASSERT(live_kv_renders_end_token(SERVER_MODEL_SYNTAX_DEEPSEEK));
+    TEST_ASSERT(live_kv_renders_end_token(SERVER_MODEL_SYNTAX_DEEPSEEK41));
+    TEST_ASSERT(!live_kv_renders_end_token(SERVER_MODEL_SYNTAX_GLM));
+}
+
 static void test_qwen_checkpoint_suffix_matches_render(void) {
     /* prompt_text + checkpoint suffix must equal what the next request renders */
     request r;
@@ -18841,6 +18911,13 @@ static void test_qwen_checkpoint_suffix_matches_render(void) {
     TEST_ASSERT(next && live.ptr && !strncmp(next, live.ptr, live.len));
     TEST_ASSERT(!strcmp(next + live.len, "\n<|im_start|>user\n<tool_response>\na.txt\n</tool_response><|im_end|>\n"
                                          "<|im_start|>assistant\n<think>\n"));
+    /* The live tool tail is exactly that continuation: the checkpoint suffix
+     * ends with <|im_end|> because the live session now ends with it. */
+    char *tail = render_live_tool_tail_for_syntax(
+        SERVER_MODEL_SYNTAX_QWEN, &msgs, 2, NULL, DS4_THINK_HIGH);
+    TEST_ASSERT(tail != NULL);
+    TEST_ASSERT(!strcmp(tail, next + live.len));
+    free(tail);
     buf_free(&live);
     free(next);
     free(suffix);
@@ -20088,9 +20165,11 @@ static void test_anthropic_live_tail_renders_tool_results_only(void) {
     TEST_ASSERT(r.anthropic_live_call_ids.len == 1);
     TEST_ASSERT(!strcmp(r.anthropic_live_call_ids.v[0], "toolu_live"));
     TEST_ASSERT(r.anthropic_live_suffix_text != NULL);
+    /* The previous turn's end token is already the last token of the live KV,
+     * so the tail starts at the tool results instead of re-emitting it. */
     TEST_ASSERT(!strncmp(r.anthropic_live_suffix_text,
-                         "<｜end▁of▁sentence｜><｜User｜><tool_result>",
-                         strlen("<｜end▁of▁sentence｜><｜User｜><tool_result>")));
+                         "<｜User｜><tool_result>",
+                         strlen("<｜User｜><tool_result>")));
     TEST_ASSERT(strstr(r.anthropic_live_suffix_text, "/tmp</tool_result>") != NULL);
     TEST_ASSERT(strstr(r.anthropic_live_suffix_text, "<｜Assistant｜><think>") != NULL);
     TEST_ASSERT(strstr(r.anthropic_live_suffix_text, "Bash") == NULL);
@@ -20268,9 +20347,11 @@ static void test_responses_live_tail_renders_tool_outputs_only(void) {
     TEST_ASSERT(r.responses_live_call_ids.len == 1);
     TEST_ASSERT(!strcmp(r.responses_live_call_ids.v[0], "call_live"));
     TEST_ASSERT(r.responses_live_suffix_text != NULL);
+    /* The previous turn's end token is already the last token of the live KV,
+     * so the tail starts at the tool results instead of re-emitting it. */
     TEST_ASSERT(!strncmp(r.responses_live_suffix_text,
-                         "<｜end▁of▁sentence｜><｜User｜><tool_result>",
-                         strlen("<｜end▁of▁sentence｜><｜User｜><tool_result>")));
+                         "<｜User｜><tool_result>",
+                         strlen("<｜User｜><tool_result>")));
     TEST_ASSERT(strstr(r.responses_live_suffix_text, "/tmp</tool_result>") != NULL);
     TEST_ASSERT(strstr(r.responses_live_suffix_text, "<｜Assistant｜><think>") != NULL);
     TEST_ASSERT(strstr(r.responses_live_suffix_text, "exec_command") == NULL);
@@ -22867,7 +22948,10 @@ static void test_deepseek41_server_tools(void) {
     TEST_ASSERT(parse_messages(&json, &msgs));
     char *full = render_deepseek41_chat(&msgs, 0, NULL, DS4_THINK_HIGH, false);
     char *tail = render_deepseek41_chat(&msgs, 2, NULL, DS4_THINK_HIGH, true);
+    /* The live tail continues after the end token that closes the previous
+     * assistant turn; that token is already in the live KV. */
     const char *boundary = strstr(full, "<｜end▁of▁sentence｜>");
+    if (boundary) boundary += strlen("<｜end▁of▁sentence｜>");
     TEST_ASSERT(boundary && !strcmp(boundary, tail));
     TEST_ASSERT(strstr(tail, "</tool_result>\n\n<tool_result>"));
     TEST_ASSERT(strstr(tail, "<｜System｜>Continue<｜Assistant｜><think>"));
@@ -22893,14 +22977,16 @@ static void test_deepseek41_anthropic_results(void) {
     char *old = render_deepseek_chat_prompt_text(&msgs, NULL, NULL, DS4_THINK_HIGH);
     char *full = render_deepseek41_chat(&msgs, 0, NULL, DS4_THINK_HIGH, false);
     char *tail = render_deepseek41_chat(&msgs, 2, NULL, DS4_THINK_HIGH, true);
+    /* Same boundary as above, one token later: the end token stays in KV. */
     const char *boundary = strstr(full, "<｜end▁of▁sentence｜>");
+    if (boundary) boundary += strlen("<｜end▁of▁sentence｜>");
     TEST_ASSERT(boundary && !strcmp(boundary, tail));
     TEST_ASSERT(strstr(full, "<tool_result></tool_result>\n\n"
         "literal <tool_result>text</tool_result>\n\n"
         "<tool_result>SECOND &lt;/tool_result> &lt;</tool_result>"));
     free(tail);
     tail = render_deepseek41_chat(&msgs, 4, NULL, DS4_THINK_HIGH, true);
-    TEST_ASSERT(!strcmp(tail, "<｜end▁of▁sentence｜><｜User｜>Continue<｜Assistant｜><think>"));
+    TEST_ASSERT(!strcmp(tail, "<｜User｜>Continue<｜Assistant｜><think>"));
     TEST_ASSERT(!strcmp(source, msgs.v[2].content));
     char *unchanged = render_deepseek_chat_prompt_text(&msgs, NULL, NULL, DS4_THINK_HIGH);
     TEST_ASSERT(!strcmp(old, unchanged));
@@ -22939,7 +23025,7 @@ static void test_deepseek41_live_result_order(void) {
         else responses_prepare_live_continuation(&s, &r, &msgs);
         const char *tail = anthropic ? r.anthropic_live_suffix_text : r.responses_live_suffix_text;
         TEST_ASSERT(tail && !strcmp(tail,
-            "<｜end▁of▁sentence｜><｜User｜><tool_result>FIRST</tool_result>\n\n"
+            "<｜User｜><tool_result>FIRST</tool_result>\n\n"
             "<tool_result>SECOND</tool_result><｜Assistant｜><think>"));
         live_tool_state_clear_locked(live);
         /* Rendered requests own their bytes even if the slot is replaced. */
@@ -22967,6 +23053,7 @@ static void ds4_server_unit_tests_run(void) {
     test_multimodal_prefill_resume_frontier();
     test_batched_live_continuation_slot_binding();
     test_live_continuation_contract();
+    test_live_kv_keeps_replayed_turn_end_token();
     test_slot_probe_and_routing_scores();
     test_slot_probe_live_state_tiers();
     test_slot_probe_vision_tiers();
