@@ -100,6 +100,7 @@
 /tests/test_qwen4_ngrams
 /tests/test_qwen4_ngram_state
 /tests/test_qwen4_ple_prefetch
+/tests/test_qwen4_verify_exact
 /tests/test_deepseek41_graph
 /tests/test_deepseek41_prefill
 /tests/test_deepseek41_cli
