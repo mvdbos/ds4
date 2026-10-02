@@ -71,7 +71,7 @@ def decisions(trace):
     blocks = []
     for chunk in trace.read_text(errors="replace").split("--- cache decision ---")[1:]:
         block = {}
-        for line in chunk.splitlines():
+        for line in chunk.lstrip("\r\n").splitlines():
             if ": " in line and not line.startswith(" "):
                 key, _, value = line.partition(": ")
                 block[key.strip()] = value.strip()
