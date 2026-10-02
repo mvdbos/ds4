@@ -69,6 +69,11 @@ replays the retained prefix on the next evaluation. The native context is
 262144 tokens; `DS4_QWEN4_YARN_FACTOR=2` or `=4` enables static YaRN for
 longer contexts, with a possible quality cost on shorter prompts.
 
+## M5 Max performance investigation
+
+See [performance headroom and experiment status](QWEN38_PERFORMANCE_HEADROOM.md)
+for the measured DS4/oMLX comparison, code audit, and current priorities.
+
 ## DGX Spark performance
 
 Measured on a single Spark with resident weights and disk-only n-grams:
