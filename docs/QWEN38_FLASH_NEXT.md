@@ -237,6 +237,11 @@ outputs; it did not validate M2/M3, other M4 variants, or SSD performance.
 See the [M4 Max test report](https://github.com/antirez/ds4/pull/1056#issuecomment-5922543210).
 Device eligibility therefore does not imply a measured speedup on every chip.
 
+## M5 Max performance investigation
+
+See [performance headroom and experiment status](QWEN38_PERFORMANCE_HEADROOM.md)
+for the measured DS4/oMLX comparison, code audit, and current priorities.
+
 ## DGX Spark performance
 
 Measured on a single Spark with resident weights and disk-only n-grams:
