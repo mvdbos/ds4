@@ -1,0 +1,11 @@
+{
+  "autoInjectDiagnostics": ["c", "cpp"],
+  "servers": {
+    "c": {
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clangd"
+    },
+    "cpp": {
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clangd"
+    }
+  }
+}
