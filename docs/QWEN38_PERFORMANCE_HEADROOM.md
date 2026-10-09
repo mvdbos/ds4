@@ -1,5 +1,8 @@
 # Qwen3.8 Flash-Next performance headroom in DS4
 
+For the final branch audit and cumulative comparison including #1154, see
+[accepted local improvements versus upstream](QWEN38_LOCAL_IMPROVEMENTS.md).
+
 **Updated:** 2026-09-30  
 **Project baseline:** `my-changes` at `39b2a3d`  
 **Hardware:** Apple M5 Max, 128 GiB, macOS 26.6.2  
@@ -7,6 +10,14 @@
 **Scope:** prefill throughput, append latency, and an observed agent-loop latency comparison; decode remains a regression guard for DS4 prefill changes
 
 This is the maintained version of the [downloaded session document](archive/QWEN38_PERFORMANCE_HEADROOM_CHATGPT_2026-09-29.md). The archived copy records the original proposals and estimates; this page records what the current code and measurements support. A proposed speedup is not a forecast until it survives a controlled A/B on the same model and workload.
+
+For the later source review and proposed next experiments, see the
+[9 October prefill-first optimization plan](QWEN38_PREFILL_OPTIMIZATION_PLAN.md).
+Its source-review estimates are distinguished from the [executed first round](QWEN38_PREFILL_EXECUTION.md): retained exact Q4 register reuse measured +2.38% warmed fresh16K and +2.27% on C source. Older measurements below retain their original conditions. The completed
+[E4–E8 reports](QWEN38_PREFILL_EXECUTION.md) retain a bounded checkpoint-placement
+fix (#1200):36.92% less full workflow wall on the measured long-history fixture,
+with approximately 1 GiB additional checkpoint data. This is replay avoidance,
+not an additional kernel-throughput gain; E6/E8 defaults remain unchanged.
 
 ## Current result and size of the gap
 

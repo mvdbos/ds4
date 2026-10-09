@@ -74,6 +74,10 @@ longer contexts, with a possible quality cost on shorter prompts.
 See [performance headroom and experiment status](QWEN38_PERFORMANCE_HEADROOM.md)
 for the measured DS4/oMLX comparison, code audit, and current priorities.
 
+The [9 October prefill-first optimization plan](QWEN38_PREFILL_OPTIMIZATION_PLAN.md)
+reviews StarForge, Strata, and open DS4 PRs against the patched local baseline,
+with ordered experiments, correctness gates, and a starting workflow.
+
 ## DGX Spark performance
 
 Measured on a single Spark with resident weights and disk-only n-grams:
