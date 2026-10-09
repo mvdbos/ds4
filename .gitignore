@@ -119,3 +119,6 @@ __pycache__/
 
 /.pi/tasks/
 /speed-bench/results/
+
+/tests/test_kvstore_near_tail
+/tests/test_qwen4_prompt_checkpoint
