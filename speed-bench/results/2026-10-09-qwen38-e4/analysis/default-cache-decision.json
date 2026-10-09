@@ -1,0 +1,24 @@
+{
+  "decision": "Reject enabling the raw BF16 row cache by default in this round.",
+  "policy_source": "CONTRIBUTING.md",
+  "policy": "Speed regressions are acceptable only when required to fix an important correctness bug.",
+  "rationale": [
+    "This cache is a speed optimization with no identified correctness bug requiring a penalty.",
+    "v1 same-corpus warmed prefill gains are measured and numerically qualified, but v1 first-use diagnostic fresh prefill regresses in both balanced blocks.",
+    "v2 initialized-empty first-use fresh prefill has mixed signs and a negative aggregate; it does not demonstrate a reliable cure.",
+    "v2 short ordinary decode is slightly negative in both blocks; intervals from two blocks are conditional and do not establish a universal penalty.",
+    "v1 independent gen512 decode is near zero with mixed signs; it does not prove zero regression or qualify unmeasured v2 decode."
+  ],
+  "v2_source_sha256": "a45b094418d1664e70964ddeb9fae3f7a8b9064ad5a626f3974ce1282b4432e7",
+  "v2_initialized_empty_report": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/fresh-initialized-text-v2/analysis/initialized-empty-acceptance.json",
+  "qualification_not_executed": [
+    "No v2 warmed 32-run performance campaign.",
+    "Remaining full v2 model/lifecycle qualification was not executed after first-use performance rejection."
+  ],
+  "limits": [
+    "Two-block bootstrap resamples only four ordered draws; do not generalize its interval to all host uncertainty.",
+    "v1 and v2 campaigns are separate, not a paired constructor intervention estimate; page-fault mechanism remains unproven.",
+    "Diagnostic reset is outside measured prefill and includes destroy/recreate/initialize, not an isolated engine-start constructor timer.",
+    "Saved frontier f32 rows and decoded text are exact; generated token IDs and every decode-step row are not emitted by these benchmark runs."
+  ]
+}

@@ -1,0 +1,347 @@
+{
+  "completed_runs": [
+    "probe-code-1",
+    "probe-code-2",
+    "probe-text",
+    "probe-metal",
+    "probe-agent"
+  ],
+  "totals": {
+    "pread_calls": 1939246,
+    "pread_requested_bytes": 620558720,
+    "pread_returned_bytes": 620558720,
+    "requests": 3227648,
+    "row_calls": 1939246,
+    "boundary_duplicate_read_calls": 0,
+    "read_wall_ms": 12854.68800000001,
+    "stage_sync_read_wall_ms": 6004.496999999995,
+    "background_read_wall_ms": 6850.191000000002,
+    "unique_requested_rows_per_generation": 544832,
+    "unique_actually_read_rows_per_generation": 544832,
+    "unique_requested_rows": 392975,
+    "unique_actually_read_rows": 392975,
+    "dedup_requests_avoided": 1288402
+  },
+  "measured_stage_bounds": [
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "pass_name": "measured",
+      "workload": "fresh",
+      "wall_ms": 10224.66300549176,
+      "exposed_ple_ms": 512.434,
+      "exposed_fraction": 0.05011744638671876,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 5.276172953811575,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 0.9742000834177441,
+          "illustrative_gain_pct": 5.133060761900188
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 0.9995829112792707,
+          "illustrative_gain_pct": 5.273856263403354
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 1.0,
+          "illustrative_gain_pct": 5.276172953811575
+        }
+      ]
+    },
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "pass_name": "measured",
+      "workload": "append",
+      "wall_ms": 483.6165449753941,
+      "exposed_ple_ms": 7.3870000000000005,
+      "exposed_fraction": 0.015274498105468751,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 1.551142737349842,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 1.0,
+          "illustrative_gain_pct": 1.551142737349842
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 1.0,
+          "illustrative_gain_pct": 1.551142737349842
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 1.0,
+          "illustrative_gain_pct": 1.551142737349842
+        }
+      ]
+    },
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-2/trace.jsonl",
+      "pass_name": "measured",
+      "workload": "fresh",
+      "wall_ms": 10412.919545197434,
+      "exposed_ple_ms": 511.06300000000005,
+      "exposed_fraction": 0.049079703130493174,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 5.16128463048553,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 0.9742000834177441,
+          "illustrative_gain_pct": 5.021437335806334
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 0.9995829112792707,
+          "illustrative_gain_pct": 5.159020857937846
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 1.0,
+          "illustrative_gain_pct": 5.16128463048553
+        }
+      ]
+    },
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-2/trace.jsonl",
+      "pass_name": "measured",
+      "workload": "append",
+      "wall_ms": 476.66927345175594,
+      "exposed_ple_ms": 6.725,
+      "exposed_fraction": 0.014108314453124996,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 1.431020735842714,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 1.0,
+          "illustrative_gain_pct": 1.431020735842714
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 1.0,
+          "illustrative_gain_pct": 1.431020735842714
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 1.0,
+          "illustrative_gain_pct": 1.431020735842714
+        }
+      ]
+    },
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-text/trace.jsonl",
+      "pass_name": "measured",
+      "workload": "fresh",
+      "wall_ms": 10877.561046859026,
+      "exposed_ple_ms": 784.269,
+      "exposed_fraction": 0.0720997102770996,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 7.7702002117739255,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 0.4609902164245479,
+          "illustrative_gain_pct": 3.4379956638282305
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 0.9768791382547682,
+          "illustrative_gain_pct": 7.576934242350486
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 0.9977705306848503,
+          "illustrative_gain_pct": 7.751533957816981
+        }
+      ]
+    },
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-text/trace.jsonl",
+      "pass_name": "measured",
+      "workload": "append",
+      "wall_ms": 516.9837230905932,
+      "exposed_ple_ms": 52.326,
+      "exposed_fraction": 0.10121401828125001,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 11.261192357239281,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 0.5322085889570553,
+          "illustrative_gain_pct": 5.693382234390376
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 0.9780163599182005,
+          "illustrative_gain_pct": 10.9864321265007
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 0.997060327198364,
+          "illustrative_gain_pct": 11.224372395321836
+        }
+      ]
+    },
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-metal/trace.jsonl",
+      "pass_name": "measured",
+      "workload": "fresh",
+      "wall_ms": 10543.860891054062,
+      "exposed_ple_ms": 461.0419999999999,
+      "exposed_fraction": 0.04372610799438476,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 4.572550642648743,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 0.9601934523809523,
+          "illustrative_gain_pct": 4.3825561705505445
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 0.9996512276785714,
+          "illustrative_gain_pct": 4.570882968059853
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 0.999968998015873,
+          "illustrative_gain_pct": 4.572402402753584
+        }
+      ]
+    },
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-metal/trace.jsonl",
+      "pass_name": "measured",
+      "workload": "append",
+      "wall_ms": 546.06343721337,
+      "exposed_ple_ms": 33.446,
+      "exposed_fraction": 0.061249293984375,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 6.524553706525316,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 0.9773550724637681,
+          "illustrative_gain_pct": 6.367397954582832
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 1.0,
+          "illustrative_gain_pct": 6.524553706525316
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 1.0,
+          "illustrative_gain_pct": 6.524553706525316
+        }
+      ]
+    },
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "pass_name": "measured",
+      "workload": "fresh",
+      "wall_ms": 22544.82407496594,
+      "exposed_ple_ms": 615.7169999999998,
+      "exposed_fraction": 0.02731079195617675,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 2.80776138260046,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 0.9268459374917856,
+          "illustrative_gain_pct": 2.5970279575156408
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 0.9989649869884079,
+          "illustrative_gain_pct": 2.8047738043581516
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 0.9999605709328917,
+          "illustrative_gain_pct": 2.8076475669145395
+        }
+      ]
+    },
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "pass_name": "measured",
+      "workload": "append",
+      "wall_ms": 534.3575185772731,
+      "exposed_ple_ms": 11.414,
+      "exposed_fraction": 0.0213602309375,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 2.1826448927128927,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 0.9975961538461539,
+          "illustrative_gain_pct": 2.1772839137012223
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 1.0,
+          "illustrative_gain_pct": 2.1826448927128927
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 1.0,
+          "illustrative_gain_pct": 2.1826448927128927
+        }
+      ]
+    }
+  ]
+}

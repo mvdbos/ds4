@@ -1,0 +1,41 @@
+Artifacts: /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-agent-switch
+Disk: 507G free at /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-agent-switch/kv (min 10G) — OK
+ds4-server started (Qwen3.8 Flash Next Q4 + vision)
+PID:  48639
+Log:  /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-agent-switch/logs/ds4-q38fn-server.log
+URL:  http://127.0.0.1:64385/v1
+Ctx:  262144
+Max output: 512
+KV:   8192 MB at /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-agent-switch/kv
+Batched sessions: off
+MTP:  on
+Continued interval: 10000 tokens
+Trace: /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-agent-switch/before.trace
+A-initial: source=none input=17066 cached=0 reported-prefill=17066 wall=12.077s
+A-live: source=memory-token input=17200 cached=17162 reported-prefill=38 wall=0.269s
+B-initial: source=none input=16472 cached=0 reported-prefill=16472 wall=10.936s
+A-return-1: source=disk-text input=17228 cached=16384 reported-prefill=844 wall=1.211s
+B-return: source=disk-text input=16523 cached=16384 reported-prefill=139 wall=0.769s
+A-return-2: source=disk-text input=17261 cached=16384 reported-prefill=877 wall=1.202s
+No PID file found: /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-agent-switch/run/ds4-server.pid
+Stopped ds4-q38fn-server
+Disk: 502G free at /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-agent-switch/kv (min 10G) — OK
+ds4-server started (Qwen3.8 Flash Next Q4 + vision)
+PID:  48721
+Log:  /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-agent-switch/logs/ds4-q38fn-server.log
+URL:  http://127.0.0.1:64385/v1
+Ctx:  262144
+Max output: 512
+KV:   8192 MB at /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-agent-switch/kv
+Batched sessions: off
+MTP:  on
+Continued interval: 10000 tokens
+Trace: /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-agent-switch/after.trace
+A-restart: source=disk-text input=17293 cached=16384 reported-prefill=909 wall=1.301s
+A-restart-live: source=memory-token input=17326 cached=17306 reported-prefill=20 wall=0.298s
+A-edited: source=none input=17365 cached=0 reported-prefill=17365 wall=11.746s
+A-edited-live-1: source=memory-token input=17399 cached=17378 reported-prefill=21 wall=0.316s
+A-edited-live-2: source=memory-token input=17433 cached=17412 reported-prefill=21 wall=0.286s
+No PID file found: /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-agent-switch/run/ds4-server.pid
+Stopped ds4-q38fn-server
+Completed 11 requests; 0 observations require review. Inspect /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-agent-switch/summary.json. No exact-state claim.

@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "arms": 30,
+  "cases": [
+    {
+      "case": "T2048-full",
+      "blocks": [
+        {
+          "block": 1,
+          "T": 2048,
+          "chunk": 2048,
+          "offset": 0,
+          "verify": 0,
+          "reps": 20,
+          "original_pre_ms": 2.27395,
+          "original_post_ms": 2.27535,
+          "original_anchor_ms": 2.2746500000000003,
+          "anchor_time_drift_percent": 0.06156687702014718,
+          "throughput_change_percent": {
+            "2": 1.2575676638176825,
+            "4": 2.37179054434169,
+            "8": 0.5836963010457996
+          },
+          "scan_ms": {
+            "2": 2.2464,
+            "4": 2.22195,
+            "8": 2.26145
+          }
+        },
+        {
+          "block": 2,
+          "T": 2048,
+          "chunk": 2048,
+          "offset": 0,
+          "verify": 0,
+          "reps": 100,
+          "original_pre_ms": 2.20649,
+          "original_post_ms": 2.21189,
+          "original_anchor_ms": 2.20919,
+          "anchor_time_drift_percent": 0.2447325843307535,
+          "throughput_change_percent": {
+            "8": 0.3529540024166167,
+            "4": 1.7605033694615635,
+            "2": 1.9060183498087913
+          },
+          "scan_ms": {
+            "8": 2.20142,
+            "4": 2.17097,
+            "2": 2.16787
+          }
+        }
+      ],
+      "geometric_mean_throughput_change_percent": {
+        "2": 1.581275579734731,
+        "4": 2.0656893212665173,
+        "8": 0.4682589094281653
+      },
+      "all_blocks_positive": {
+        "2": true,
+        "4": true,
+        "8": true
+      }
+    },
+    {
+      "case": "T512-full",
+      "blocks": [
+        {
+          "block": 1,
+          "T": 512,
+          "chunk": 512,
+          "offset": 0,
+          "verify": 0,
+          "reps": 20,
+          "original_pre_ms": 0.92855,
+          "original_post_ms": 0.6242,
+          "original_anchor_ms": 0.776375,
+          "anchor_time_drift_percent": -32.776910236390066,
+          "throughput_change_percent": {
+            "2": -16.28928783222815,
+            "4": 29.6767997327543,
+            "8": -15.684730668983482
+          },
+          "scan_ms": {
+            "2": 0.92745,
+            "4": 0.5987,
+            "8": 0.9208
+          }
+        },
+        {
+          "block": 2,
+          "T": 512,
+          "chunk": 512,
+          "offset": 0,
+          "verify": 0,
+          "reps": 100,
+          "original_pre_ms": 0.62188,
+          "original_post_ms": 0.60819,
+          "original_anchor_ms": 0.615035,
+          "anchor_time_drift_percent": -2.201389335563131,
+          "throughput_change_percent": {
+            "8": 2.7146865292762,
+            "4": 0.561641595814244,
+            "2": 1.2070100378476223
+          },
+          "scan_ms": {
+            "8": 0.59878,
+            "4": 0.6116,
+            "2": 0.6077
+          }
+        }
+      ],
+      "geometric_mean_throughput_change_percent": {
+        "2": -7.955929649764737,
+        "4": 14.195060567510609,
+        "8": -6.93864142960916
+      },
+      "all_blocks_positive": {
+        "2": false,
+        "4": true,
+        "8": false
+      }
+    },
+    {
+      "case": "T8192-full",
+      "blocks": [
+        {
+          "block": 1,
+          "T": 8192,
+          "chunk": 8192,
+          "offset": 0,
+          "verify": 0,
+          "reps": 20,
+          "original_pre_ms": 9.76335,
+          "original_post_ms": 9.61805,
+          "original_anchor_ms": 9.6907,
+          "anchor_time_drift_percent": -1.4882186954272902,
+          "throughput_change_percent": {
+            "2": 9.344376054295878,
+            "4": 8.73826715814161,
+            "8": 4.58116595799789
+          },
+          "scan_ms": {
+            "2": 8.86255,
+            "4": 8.91195,
+            "8": 9.2662
+          }
+        },
+        {
+          "block": 2,
+          "T": 8192,
+          "chunk": 8192,
+          "offset": 0,
+          "verify": 0,
+          "reps": 100,
+          "original_pre_ms": 9.49176,
+          "original_post_ms": 9.53345,
+          "original_anchor_ms": 9.512605,
+          "anchor_time_drift_percent": 0.43922307348691625,
+          "throughput_change_percent": {
+            "8": 3.318370210750876,
+            "4": 5.447808760523887,
+            "2": 7.315236508325107
+          },
+          "scan_ms": {
+            "8": 9.20708,
+            "4": 9.02115,
+            "2": 8.86417
+          }
+        }
+      ],
+      "geometric_mean_throughput_change_percent": {
+        "2": 8.325055167869655,
+        "4": 7.0803997015442155,
+        "8": 3.9478504901395484
+      },
+      "all_blocks_positive": {
+        "2": true,
+        "4": true,
+        "8": true
+      }
+    }
+  ],
+  "scope": "original-wrapper synthetic grouping screen only",
+  "independent_repetitions": false,
+  "confidence_interval": null,
+  "limitations": [
+    "Each sample is one command batch; REPS scans evolve state from one outside-clock reset and are not independent trials.",
+    "True original NSG1 pre/post arithmetic-mean anchors are local to each case/block; grouping ratios use that matching anchor.",
+    "Geometric means summarize block ratios within each workload only; workloads are not pooled.",
+    "Two ordered blocks do not establish a confidence interval or robust whole-model gain; anchor drift and short-batch clock noise remain.",
+    "No new kernel, q/k staging, physical load-stall measurement, full-model candidate, conv/history/checkpoint/MTP/server qualification is implied."
+  ]
+}

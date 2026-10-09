@@ -1,0 +1,22 @@
+{
+  "head": "257e18c80624abdf2d672ffec881f558dd35f509",
+  "files": {
+    "ds4.c": "373b795376b1a9cdc636bf5497fb036907235fd4df8a46b2d6199829e718d753",
+    "ds4_metal.m": "8fe598fa01d82abe9a191964434bae27af6d77d9ab7e3cda57fe05622c2721ff",
+    "metal/qwen4.metal": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+    "ds4_bench.c": "f8cc29d57c1e37748273274611b85cad8fd71d1896e0f7c00a109f20ade57ad0",
+    "ds4-server": "c2992a1fc6d241f374c329c47966dc398bde7075cce1aabdb3603e3bf77e050a",
+    "speed-bench/results/2026-10-09-qwen38-e4/warmed/ds4-bench-warmed": "686aad1c4ba7ba3f92355be257b9f8e497b5de406f7e5d3c978d8d1f74077ef2",
+    "speed-bench/results/2026-10-09-qwen38-e4/fixtures/code-ds4.c": "373b795376b1a9cdc636bf5497fb036907235fd4df8a46b2d6199829e718d753",
+    "speed-bench/results/2026-10-09-qwen38-e4/fixtures/agent-history.txt": "185d04c64bfb91c7e308d9ea1ff28fca44281522084da8bd363a2fa4f8723422",
+    "speed-bench/promessi_sposi.txt": "f53e0d80cb2d4492d24ebd63c7000c397b16ae70f9bf09b3763e5d8323ec209f"
+  },
+  "model": {
+    "path": "/Users/matthijs/Projects/ds4/gguf/Qwen3.8-Flash-Next-Q4.gguf",
+    "size": 177280286720,
+    "inode": 33203599,
+    "mtime_ns": 1789487925226815863
+  },
+  "time": 1791565683.699008,
+  "policy": "#1154 and #1198 baseline; no E4 cache; exclusive root-only model runs; profiling readback is not performance acceptance"
+}

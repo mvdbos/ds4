@@ -1,0 +1,11 @@
+{
+  "exact": true,
+  "float32_frontier_hashes": {
+    "131072": "897157561751c51b3d7049e6b276eac8725b59a5e5c4c0b687012bc0cf1a7d11",
+    "245760": "e79b0e9927a055c1859e947e9d57bc1aca8b30d00a408ac04118acd972a99b6b",
+    "246272": "d13f3daeb9b19eac7defd64738d13cb53a91a7b8716847a931144c9fac04689b"
+  },
+  "decode_tokens": 0,
+  "retained_append": true,
+  "no_large_snapshot_allocated": true
+}

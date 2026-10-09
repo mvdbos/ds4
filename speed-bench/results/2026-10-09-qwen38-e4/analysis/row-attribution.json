@@ -1,0 +1,4382 @@
+{
+  "schema_version": 1,
+  "sources": [
+    "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+    "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-2/trace.jsonl",
+    "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-text/trace.jsonl",
+    "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-metal/trace.jsonl",
+    "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl"
+  ],
+  "totals": {
+    "pread_calls": 1939246,
+    "pread_requested_bytes": 620558720,
+    "pread_returned_bytes": 620558720,
+    "requests": 3227648,
+    "row_calls": 1939246,
+    "boundary_duplicate_read_calls": 0,
+    "read_wall_ms": 12854.68800000001,
+    "stage_sync_read_wall_ms": 6004.496999999995,
+    "background_read_wall_ms": 6850.191000000002,
+    "unique_requested_rows_per_generation": 544832,
+    "unique_actually_read_rows_per_generation": 544832,
+    "unique_requested_rows": 392975,
+    "unique_actually_read_rows": 392975,
+    "dedup_requests_avoided": 1288402
+  },
+  "groups": {
+    "trace.jsonl / warm / probe-code-1 / pos=0,count=8192,sync": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "pass_name": "warm",
+      "stage_label": "pos=0,count=8192,sync",
+      "requests": 131072,
+      "row_calls": 77296,
+      "pread_calls": 77296,
+      "pread_requested_bytes": 24734720,
+      "pread_returned_bytes": 24734720,
+      "read_wall_ms": 511.739,
+      "unique_requests": 48510,
+      "unique_read_rows": 48510,
+      "reused_from_previous_reads": 28786,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 51545,
+          "event_page_fetches": 82251,
+          "hypothetical_page_fetch_bytes": 336900096,
+          "byte_amplification_vs_raw_row_calls": 13.620534050921135
+        },
+        "16384": {
+          "distinct_pages": 49095,
+          "event_page_fetches": 78518,
+          "hypothetical_page_fetch_bytes": 1286438912,
+          "byte_amplification_vs_raw_row_calls": 52.009439039536325
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 77296,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 28775,
+          "misses": 48521,
+          "evictions": 242,
+          "budget_mib": 64
+        },
+        {
+          "hits": 28786,
+          "misses": 48510,
+          "evictions": 1,
+          "budget_mib": 256
+        },
+        {
+          "hits": 28786,
+          "misses": 48510,
+          "evictions": 0,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 53776
+    },
+    "trace.jsonl / warm / probe-code-1 / pos=8192,count=8192,background": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "pass_name": "warm",
+      "stage_label": "pos=8192,count=8192,background",
+      "requests": 131072,
+      "row_calls": 56968,
+      "pread_calls": 56968,
+      "pread_requested_bytes": 18229760,
+      "pread_returned_bytes": 18229760,
+      "read_wall_ms": 391.3109999999999,
+      "unique_requests": 28480,
+      "unique_read_rows": 28480,
+      "reused_from_previous_reads": 36521,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 30266,
+          "event_page_fetches": 60490,
+          "hypothetical_page_fetch_bytes": 247767040,
+          "byte_amplification_vs_raw_row_calls": 13.591349529560455
+        },
+        "16384": {
+          "distinct_pages": 28885,
+          "event_page_fetches": 57922,
+          "hypothetical_page_fetch_bytes": 948994048,
+          "byte_amplification_vs_raw_row_calls": 52.057407667462435
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 56968,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 36506,
+          "misses": 20462,
+          "evictions": 731,
+          "budget_mib": 64
+        },
+        {
+          "hits": 36521,
+          "misses": 20447,
+          "evictions": 11,
+          "budget_mib": 256
+        },
+        {
+          "hits": 36521,
+          "misses": 20447,
+          "evictions": 0,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 74104
+    },
+    "trace.jsonl / warm / probe-code-1 / pos=16384,count=512,sync": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "pass_name": "warm",
+      "stage_label": "pos=16384,count=512,sync",
+      "requests": 8192,
+      "row_calls": 840,
+      "pread_calls": 840,
+      "pread_requested_bytes": 268800,
+      "pread_returned_bytes": 268800,
+      "read_wall_ms": 9.469,
+      "unique_requests": 440,
+      "unique_read_rows": 440,
+      "reused_from_previous_reads": 840,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 463,
+          "event_page_fetches": 881,
+          "hypothetical_page_fetch_bytes": 3608576,
+          "byte_amplification_vs_raw_row_calls": 13.424761904761905
+        },
+        "16384": {
+          "distinct_pages": 449,
+          "event_page_fetches": 858,
+          "hypothetical_page_fetch_bytes": 14057472,
+          "byte_amplification_vs_raw_row_calls": 52.29714285714286
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 840,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 840,
+          "misses": 0,
+          "evictions": 0,
+          "budget_mib": 64
+        },
+        {
+          "hits": 840,
+          "misses": 0,
+          "evictions": 0,
+          "budget_mib": 256
+        },
+        {
+          "hits": 840,
+          "misses": 0,
+          "evictions": 0,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 7352
+    },
+    "trace.jsonl / measured / probe-code-1 / pos=0,count=8192,sync": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "pass_name": "measured",
+      "stage_label": "pos=0,count=8192,sync",
+      "requests": 131072,
+      "row_calls": 77296,
+      "pread_calls": 77296,
+      "pread_requested_bytes": 24734720,
+      "pread_returned_bytes": 24734720,
+      "read_wall_ms": 512.424,
+      "unique_requests": 48510,
+      "unique_read_rows": 48510,
+      "reused_from_previous_reads": 77296,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 51545,
+          "event_page_fetches": 82251,
+          "hypothetical_page_fetch_bytes": 336900096,
+          "byte_amplification_vs_raw_row_calls": 13.620534050921135
+        },
+        "16384": {
+          "distinct_pages": 49095,
+          "event_page_fetches": 78518,
+          "hypothetical_page_fetch_bytes": 1286438912,
+          "byte_amplification_vs_raw_row_calls": 52.009439039536325
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 77296,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 74937,
+          "misses": 2359,
+          "evictions": 2359,
+          "budget_mib": 64
+        },
+        {
+          "hits": 77260,
+          "misses": 36,
+          "evictions": 36,
+          "budget_mib": 256
+        },
+        {
+          "hits": 77296,
+          "misses": 0,
+          "evictions": 0,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 53776
+    },
+    "trace.jsonl / measured / probe-code-1 / pos=8192,count=8192,background": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "pass_name": "measured",
+      "stage_label": "pos=8192,count=8192,background",
+      "requests": 131072,
+      "row_calls": 56968,
+      "pread_calls": 56968,
+      "pread_requested_bytes": 18229760,
+      "pread_returned_bytes": 18229760,
+      "read_wall_ms": 391.39099999999996,
+      "unique_requests": 28480,
+      "unique_read_rows": 28480,
+      "reused_from_previous_reads": 56968,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 30266,
+          "event_page_fetches": 60490,
+          "hypothetical_page_fetch_bytes": 247767040,
+          "byte_amplification_vs_raw_row_calls": 13.591349529560455
+        },
+        "16384": {
+          "distinct_pages": 28885,
+          "event_page_fetches": 57922,
+          "hypothetical_page_fetch_bytes": 948994048,
+          "byte_amplification_vs_raw_row_calls": 52.057407667462435
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 56968,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 55863,
+          "misses": 1105,
+          "evictions": 1105,
+          "budget_mib": 64
+        },
+        {
+          "hits": 56948,
+          "misses": 20,
+          "evictions": 20,
+          "budget_mib": 256
+        },
+        {
+          "hits": 56968,
+          "misses": 0,
+          "evictions": 0,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 74104
+    },
+    "trace.jsonl / measured / probe-code-1 / pos=16384,count=512,sync": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "pass_name": "measured",
+      "stage_label": "pos=16384,count=512,sync",
+      "requests": 8192,
+      "row_calls": 840,
+      "pread_calls": 840,
+      "pread_requested_bytes": 268800,
+      "pread_returned_bytes": 268800,
+      "read_wall_ms": 7.3870000000000005,
+      "unique_requests": 440,
+      "unique_read_rows": 440,
+      "reused_from_previous_reads": 840,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 463,
+          "event_page_fetches": 881,
+          "hypothetical_page_fetch_bytes": 3608576,
+          "byte_amplification_vs_raw_row_calls": 13.424761904761905
+        },
+        "16384": {
+          "distinct_pages": 449,
+          "event_page_fetches": 858,
+          "hypothetical_page_fetch_bytes": 14057472,
+          "byte_amplification_vs_raw_row_calls": 52.29714285714286
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 840,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 840,
+          "misses": 0,
+          "evictions": 0,
+          "budget_mib": 64
+        },
+        {
+          "hits": 840,
+          "misses": 0,
+          "evictions": 0,
+          "budget_mib": 256
+        },
+        {
+          "hits": 840,
+          "misses": 0,
+          "evictions": 0,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 7352
+    },
+    "trace.jsonl / warm / probe-code-2 / pos=0,count=8192,sync": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-2/trace.jsonl",
+      "pass_name": "warm",
+      "stage_label": "pos=0,count=8192,sync",
+      "requests": 131072,
+      "row_calls": 77296,
+      "pread_calls": 77296,
+      "pread_requested_bytes": 24734720,
+      "pread_returned_bytes": 24734720,
+      "read_wall_ms": 513.4280000000001,
+      "unique_requests": 48510,
+      "unique_read_rows": 48510,
+      "reused_from_previous_reads": 28786,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 51545,
+          "event_page_fetches": 82251,
+          "hypothetical_page_fetch_bytes": 336900096,
+          "byte_amplification_vs_raw_row_calls": 13.620534050921135
+        },
+        "16384": {
+          "distinct_pages": 49095,
+          "event_page_fetches": 78518,
+          "hypothetical_page_fetch_bytes": 1286438912,
+          "byte_amplification_vs_raw_row_calls": 52.009439039536325
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 77296,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 28775,
+          "misses": 48521,
+          "evictions": 242,
+          "budget_mib": 64
+        },
+        {
+          "hits": 28786,
+          "misses": 48510,
+          "evictions": 1,
+          "budget_mib": 256
+        },
+        {
+          "hits": 28786,
+          "misses": 48510,
+          "evictions": 0,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 53776
+    },
+    "trace.jsonl / warm / probe-code-2 / pos=8192,count=8192,background": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-2/trace.jsonl",
+      "pass_name": "warm",
+      "stage_label": "pos=8192,count=8192,background",
+      "requests": 131072,
+      "row_calls": 56968,
+      "pread_calls": 56968,
+      "pread_requested_bytes": 18229760,
+      "pread_returned_bytes": 18229760,
+      "read_wall_ms": 398.92799999999994,
+      "unique_requests": 28480,
+      "unique_read_rows": 28480,
+      "reused_from_previous_reads": 36521,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 30266,
+          "event_page_fetches": 60490,
+          "hypothetical_page_fetch_bytes": 247767040,
+          "byte_amplification_vs_raw_row_calls": 13.591349529560455
+        },
+        "16384": {
+          "distinct_pages": 28885,
+          "event_page_fetches": 57922,
+          "hypothetical_page_fetch_bytes": 948994048,
+          "byte_amplification_vs_raw_row_calls": 52.057407667462435
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 56968,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 36506,
+          "misses": 20462,
+          "evictions": 731,
+          "budget_mib": 64
+        },
+        {
+          "hits": 36521,
+          "misses": 20447,
+          "evictions": 11,
+          "budget_mib": 256
+        },
+        {
+          "hits": 36521,
+          "misses": 20447,
+          "evictions": 0,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 74104
+    },
+    "trace.jsonl / warm / probe-code-2 / pos=16384,count=512,sync": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-2/trace.jsonl",
+      "pass_name": "warm",
+      "stage_label": "pos=16384,count=512,sync",
+      "requests": 8192,
+      "row_calls": 840,
+      "pread_calls": 840,
+      "pread_requested_bytes": 268800,
+      "pread_returned_bytes": 268800,
+      "read_wall_ms": 9.764,
+      "unique_requests": 440,
+      "unique_read_rows": 440,
+      "reused_from_previous_reads": 840,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 463,
+          "event_page_fetches": 881,
+          "hypothetical_page_fetch_bytes": 3608576,
+          "byte_amplification_vs_raw_row_calls": 13.424761904761905
+        },
+        "16384": {
+          "distinct_pages": 449,
+          "event_page_fetches": 858,
+          "hypothetical_page_fetch_bytes": 14057472,
+          "byte_amplification_vs_raw_row_calls": 52.29714285714286
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 840,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 840,
+          "misses": 0,
+          "evictions": 0,
+          "budget_mib": 64
+        },
+        {
+          "hits": 840,
+          "misses": 0,
+          "evictions": 0,
+          "budget_mib": 256
+        },
+        {
+          "hits": 840,
+          "misses": 0,
+          "evictions": 0,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 7352
+    },
+    "trace.jsonl / measured / probe-code-2 / pos=0,count=8192,sync": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-2/trace.jsonl",
+      "pass_name": "measured",
+      "stage_label": "pos=0,count=8192,sync",
+      "requests": 131072,
+      "row_calls": 77296,
+      "pread_calls": 77296,
+      "pread_requested_bytes": 24734720,
+      "pread_returned_bytes": 24734720,
+      "read_wall_ms": 511.05300000000005,
+      "unique_requests": 48510,
+      "unique_read_rows": 48510,
+      "reused_from_previous_reads": 77296,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 51545,
+          "event_page_fetches": 82251,
+          "hypothetical_page_fetch_bytes": 336900096,
+          "byte_amplification_vs_raw_row_calls": 13.620534050921135
+        },
+        "16384": {
+          "distinct_pages": 49095,
+          "event_page_fetches": 78518,
+          "hypothetical_page_fetch_bytes": 1286438912,
+          "byte_amplification_vs_raw_row_calls": 52.009439039536325
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 77296,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 74937,
+          "misses": 2359,
+          "evictions": 2359,
+          "budget_mib": 64
+        },
+        {
+          "hits": 77260,
+          "misses": 36,
+          "evictions": 36,
+          "budget_mib": 256
+        },
+        {
+          "hits": 77296,
+          "misses": 0,
+          "evictions": 0,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 53776
+    },
+    "trace.jsonl / measured / probe-code-2 / pos=8192,count=8192,background": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-2/trace.jsonl",
+      "pass_name": "measured",
+      "stage_label": "pos=8192,count=8192,background",
+      "requests": 131072,
+      "row_calls": 56968,
+      "pread_calls": 56968,
+      "pread_requested_bytes": 18229760,
+      "pread_returned_bytes": 18229760,
+      "read_wall_ms": 391.37,
+      "unique_requests": 28480,
+      "unique_read_rows": 28480,
+      "reused_from_previous_reads": 56968,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 30266,
+          "event_page_fetches": 60490,
+          "hypothetical_page_fetch_bytes": 247767040,
+          "byte_amplification_vs_raw_row_calls": 13.591349529560455
+        },
+        "16384": {
+          "distinct_pages": 28885,
+          "event_page_fetches": 57922,
+          "hypothetical_page_fetch_bytes": 948994048,
+          "byte_amplification_vs_raw_row_calls": 52.057407667462435
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 56968,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 55863,
+          "misses": 1105,
+          "evictions": 1105,
+          "budget_mib": 64
+        },
+        {
+          "hits": 56948,
+          "misses": 20,
+          "evictions": 20,
+          "budget_mib": 256
+        },
+        {
+          "hits": 56968,
+          "misses": 0,
+          "evictions": 0,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 74104
+    },
+    "trace.jsonl / measured / probe-code-2 / pos=16384,count=512,sync": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-2/trace.jsonl",
+      "pass_name": "measured",
+      "stage_label": "pos=16384,count=512,sync",
+      "requests": 8192,
+      "row_calls": 840,
+      "pread_calls": 840,
+      "pread_requested_bytes": 268800,
+      "pread_returned_bytes": 268800,
+      "read_wall_ms": 6.725,
+      "unique_requests": 440,
+      "unique_read_rows": 440,
+      "reused_from_previous_reads": 840,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 463,
+          "event_page_fetches": 881,
+          "hypothetical_page_fetch_bytes": 3608576,
+          "byte_amplification_vs_raw_row_calls": 13.424761904761905
+        },
+        "16384": {
+          "distinct_pages": 449,
+          "event_page_fetches": 858,
+          "hypothetical_page_fetch_bytes": 14057472,
+          "byte_amplification_vs_raw_row_calls": 52.29714285714286
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 840,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 840,
+          "misses": 0,
+          "evictions": 0,
+          "budget_mib": 64
+        },
+        {
+          "hits": 840,
+          "misses": 0,
+          "evictions": 0,
+          "budget_mib": 256
+        },
+        {
+          "hits": 840,
+          "misses": 0,
+          "evictions": 0,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 7352
+    },
+    "trace.jsonl / warm / probe-text / pos=0,count=8192,sync": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-text/trace.jsonl",
+      "pass_name": "warm",
+      "stage_label": "pos=0,count=8192,sync",
+      "requests": 131072,
+      "row_calls": 127176,
+      "pread_calls": 127176,
+      "pread_requested_bytes": 40696320,
+      "pread_returned_bytes": 40696320,
+      "read_wall_ms": 788.0019999999998,
+      "unique_requests": 112022,
+      "unique_read_rows": 112022,
+      "reused_from_previous_reads": 15154,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 118769,
+          "event_page_fetches": 135034,
+          "hypothetical_page_fetch_bytes": 553099264,
+          "byte_amplification_vs_raw_row_calls": 13.59089136315028
+        },
+        "16384": {
+          "distinct_pages": 112858,
+          "event_page_fetches": 129140,
+          "hypothetical_page_fetch_bytes": 2115829760,
+          "byte_amplification_vs_raw_row_calls": 51.9906900673083
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 127176,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 15031,
+          "misses": 112145,
+          "evictions": 6704,
+          "budget_mib": 64
+        },
+        {
+          "hits": 15153,
+          "misses": 112023,
+          "evictions": 83,
+          "budget_mib": 256
+        },
+        {
+          "hits": 15154,
+          "misses": 112022,
+          "evictions": 5,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 3896
+    },
+    "trace.jsonl / warm / probe-text / pos=8192,count=8192,background": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-text/trace.jsonl",
+      "pass_name": "warm",
+      "stage_label": "pos=8192,count=8192,background",
+      "requests": 131072,
+      "row_calls": 125799,
+      "pread_calls": 125799,
+      "pread_requested_bytes": 40255680,
+      "pread_returned_bytes": 40255680,
+      "read_wall_ms": 782.027,
+      "unique_requests": 109006,
+      "unique_read_rows": 109006,
+      "reused_from_previous_reads": 26516,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 115677,
+          "event_page_fetches": 133673,
+          "hypothetical_page_fetch_bytes": 547524608,
+          "byte_amplification_vs_raw_row_calls": 13.601176479940221
+        },
+        "16384": {
+          "distinct_pages": 109803,
+          "event_page_fetches": 127705,
+          "hypothetical_page_fetch_bytes": 2092318720,
+          "byte_amplification_vs_raw_row_calls": 51.97573907582731
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 125799,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 24937,
+          "misses": 100862,
+          "evictions": 44871,
+          "budget_mib": 64
+        },
+        {
+          "hits": 26489,
+          "misses": 99310,
+          "evictions": 1261,
+          "budget_mib": 256
+        },
+        {
+          "hits": 26513,
+          "misses": 99286,
+          "evictions": 109,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 5273
+    },
+    "trace.jsonl / warm / probe-text / pos=16384,count=512,sync": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-text/trace.jsonl",
+      "pass_name": "warm",
+      "stage_label": "pos=16384,count=512,sync",
+      "requests": 8192,
+      "row_calls": 7824,
+      "pread_calls": 7824,
+      "pread_requested_bytes": 2503680,
+      "pread_returned_bytes": 2503680,
+      "read_wall_ms": 51.503,
+      "unique_requests": 7552,
+      "unique_read_rows": 7552,
+      "reused_from_previous_reads": 2524,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 7955,
+          "event_page_fetches": 8245,
+          "hypothetical_page_fetch_bytes": 33771520,
+          "byte_amplification_vs_raw_row_calls": 13.48875255623722
+        },
+        "16384": {
+          "distinct_pages": 7638,
+          "event_page_fetches": 7920,
+          "hypothetical_page_fetch_bytes": 129761280,
+          "byte_amplification_vs_raw_row_calls": 51.828220858895705
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 7824,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 2355,
+          "misses": 5469,
+          "evictions": 3614,
+          "budget_mib": 64
+        },
+        {
+          "hits": 2519,
+          "misses": 5305,
+          "evictions": 165,
+          "budget_mib": 256
+        },
+        {
+          "hits": 2523,
+          "misses": 5301,
+          "evictions": 22,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 368
+    },
+    "trace.jsonl / measured / probe-text / pos=0,count=8192,sync": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-text/trace.jsonl",
+      "pass_name": "measured",
+      "stage_label": "pos=0,count=8192,sync",
+      "requests": 131072,
+      "row_calls": 127176,
+      "pread_calls": 127176,
+      "pread_requested_bytes": 40696320,
+      "pread_returned_bytes": 40696320,
+      "read_wall_ms": 784.2620000000001,
+      "unique_requests": 112022,
+      "unique_read_rows": 112022,
+      "reused_from_previous_reads": 127176,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 118769,
+          "event_page_fetches": 135034,
+          "hypothetical_page_fetch_bytes": 553099264,
+          "byte_amplification_vs_raw_row_calls": 13.59089136315028
+        },
+        "16384": {
+          "distinct_pages": 112858,
+          "event_page_fetches": 129140,
+          "hypothetical_page_fetch_bytes": 2115829760,
+          "byte_amplification_vs_raw_row_calls": 51.9906900673083
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 127176,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 57651,
+          "misses": 69525,
+          "evictions": 69525,
+          "budget_mib": 64
+        },
+        {
+          "hits": 124176,
+          "misses": 3000,
+          "evictions": 3000,
+          "budget_mib": 256
+        },
+        {
+          "hits": 126881,
+          "misses": 295,
+          "evictions": 295,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 3896
+    },
+    "trace.jsonl / measured / probe-text / pos=8192,count=8192,background": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-text/trace.jsonl",
+      "pass_name": "measured",
+      "stage_label": "pos=8192,count=8192,background",
+      "requests": 131072,
+      "row_calls": 125799,
+      "pread_calls": 125799,
+      "pread_requested_bytes": 40255680,
+      "pread_returned_bytes": 40255680,
+      "read_wall_ms": 793.9209999999998,
+      "unique_requests": 109006,
+      "unique_read_rows": 109006,
+      "reused_from_previous_reads": 125799,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 115677,
+          "event_page_fetches": 133673,
+          "hypothetical_page_fetch_bytes": 547524608,
+          "byte_amplification_vs_raw_row_calls": 13.601176479940221
+        },
+        "16384": {
+          "distinct_pages": 109803,
+          "event_page_fetches": 127705,
+          "hypothetical_page_fetch_bytes": 2092318720,
+          "byte_amplification_vs_raw_row_calls": 51.97573907582731
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 125799,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 58968,
+          "misses": 66831,
+          "evictions": 66831,
+          "budget_mib": 64
+        },
+        {
+          "hits": 122950,
+          "misses": 2849,
+          "evictions": 2849,
+          "budget_mib": 256
+        },
+        {
+          "hits": 125530,
+          "misses": 269,
+          "evictions": 269,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 5273
+    },
+    "trace.jsonl / measured / probe-text / pos=16384,count=512,sync": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-text/trace.jsonl",
+      "pass_name": "measured",
+      "stage_label": "pos=16384,count=512,sync",
+      "requests": 8192,
+      "row_calls": 7824,
+      "pread_calls": 7824,
+      "pread_requested_bytes": 2503680,
+      "pread_returned_bytes": 2503680,
+      "read_wall_ms": 52.326,
+      "unique_requests": 7552,
+      "unique_read_rows": 7552,
+      "reused_from_previous_reads": 7824,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 7955,
+          "event_page_fetches": 8245,
+          "hypothetical_page_fetch_bytes": 33771520,
+          "byte_amplification_vs_raw_row_calls": 13.48875255623722
+        },
+        "16384": {
+          "distinct_pages": 7638,
+          "event_page_fetches": 7920,
+          "hypothetical_page_fetch_bytes": 129761280,
+          "byte_amplification_vs_raw_row_calls": 51.828220858895705
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 7824,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 4164,
+          "misses": 3660,
+          "evictions": 3660,
+          "budget_mib": 64
+        },
+        {
+          "hits": 7652,
+          "misses": 172,
+          "evictions": 172,
+          "budget_mib": 256
+        },
+        {
+          "hits": 7801,
+          "misses": 23,
+          "evictions": 23,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 368
+    },
+    "trace.jsonl / warm / probe-metal / pos=0,count=8192,sync": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-metal/trace.jsonl",
+      "pass_name": "warm",
+      "stage_label": "pos=0,count=8192,sync",
+      "requests": 131072,
+      "row_calls": 70672,
+      "pread_calls": 70672,
+      "pread_requested_bytes": 22615040,
+      "pread_returned_bytes": 22615040,
+      "read_wall_ms": 465.19599999999997,
+      "unique_requests": 41846,
+      "unique_read_rows": 41846,
+      "reused_from_previous_reads": 28826,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 44503,
+          "event_page_fetches": 75340,
+          "hypothetical_page_fetch_bytes": 308592640,
+          "byte_amplification_vs_raw_row_calls": 13.645460719945664
+        },
+        "16384": {
+          "distinct_pages": 42409,
+          "event_page_fetches": 71845,
+          "hypothetical_page_fetch_bytes": 1177108480,
+          "byte_amplification_vs_raw_row_calls": 52.049807561693456
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 70672,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 28825,
+          "misses": 41847,
+          "evictions": 106,
+          "budget_mib": 64
+        },
+        {
+          "hits": 28826,
+          "misses": 41846,
+          "evictions": 0,
+          "budget_mib": 256
+        },
+        {
+          "hits": 28826,
+          "misses": 41846,
+          "evictions": 0,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 60400
+    },
+    "trace.jsonl / warm / probe-metal / pos=8192,count=8192,background": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-metal/trace.jsonl",
+      "pass_name": "warm",
+      "stage_label": "pos=8192,count=8192,background",
+      "requests": 131072,
+      "row_calls": 58352,
+      "pread_calls": 58352,
+      "pread_requested_bytes": 18672640,
+      "pread_returned_bytes": 18672640,
+      "read_wall_ms": 396.65399999999994,
+      "unique_requests": 37668,
+      "unique_read_rows": 37668,
+      "reused_from_previous_reads": 25755,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 39932,
+          "event_page_fetches": 62037,
+          "hypothetical_page_fetch_bytes": 254103552,
+          "byte_amplification_vs_raw_row_calls": 13.608335618316424
+        },
+        "16384": {
+          "distinct_pages": 38118,
+          "event_page_fetches": 59242,
+          "hypothetical_page_fetch_bytes": 970620928,
+          "byte_amplification_vs_raw_row_calls": 51.98091582122292
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 58352,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 25701,
+          "misses": 32651,
+          "evictions": 1272,
+          "budget_mib": 64
+        },
+        {
+          "hits": 25755,
+          "misses": 32597,
+          "evictions": 10,
+          "budget_mib": 256
+        },
+        {
+          "hits": 25755,
+          "misses": 32597,
+          "evictions": 1,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 72720
+    },
+    "trace.jsonl / warm / probe-metal / pos=16384,count=512,sync": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-metal/trace.jsonl",
+      "pass_name": "warm",
+      "stage_label": "pos=16384,count=512,sync",
+      "requests": 8192,
+      "row_calls": 4416,
+      "pread_calls": 4416,
+      "pread_requested_bytes": 1413120,
+      "pread_returned_bytes": 1413120,
+      "read_wall_ms": 32.357,
+      "unique_requests": 3784,
+      "unique_read_rows": 3784,
+      "reused_from_previous_reads": 3176,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 4023,
+          "event_page_fetches": 4699,
+          "hypothetical_page_fetch_bytes": 19247104,
+          "byte_amplification_vs_raw_row_calls": 13.620289855072464
+        },
+        "16384": {
+          "distinct_pages": 3836,
+          "event_page_fetches": 4476,
+          "hypothetical_page_fetch_bytes": 73334784,
+          "byte_amplification_vs_raw_row_calls": 51.89565217391304
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 4416,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 3171,
+          "misses": 1245,
+          "evictions": 98,
+          "budget_mib": 64
+        },
+        {
+          "hits": 3176,
+          "misses": 1240,
+          "evictions": 0,
+          "budget_mib": 256
+        },
+        {
+          "hits": 3176,
+          "misses": 1240,
+          "evictions": 0,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 3776
+    },
+    "trace.jsonl / measured / probe-metal / pos=0,count=8192,sync": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-metal/trace.jsonl",
+      "pass_name": "measured",
+      "stage_label": "pos=0,count=8192,sync",
+      "requests": 131072,
+      "row_calls": 70672,
+      "pread_calls": 70672,
+      "pread_requested_bytes": 22615040,
+      "pread_returned_bytes": 22615040,
+      "read_wall_ms": 461.02699999999993,
+      "unique_requests": 41846,
+      "unique_read_rows": 41846,
+      "reused_from_previous_reads": 70672,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 44503,
+          "event_page_fetches": 75340,
+          "hypothetical_page_fetch_bytes": 308592640,
+          "byte_amplification_vs_raw_row_calls": 13.645460719945664
+        },
+        "16384": {
+          "distinct_pages": 42409,
+          "event_page_fetches": 71845,
+          "hypothetical_page_fetch_bytes": 1177108480,
+          "byte_amplification_vs_raw_row_calls": 52.049807561693456
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 70672,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 67955,
+          "misses": 2717,
+          "evictions": 2717,
+          "budget_mib": 64
+        },
+        {
+          "hits": 70646,
+          "misses": 26,
+          "evictions": 26,
+          "budget_mib": 256
+        },
+        {
+          "hits": 70671,
+          "misses": 1,
+          "evictions": 1,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 60400
+    },
+    "trace.jsonl / measured / probe-metal / pos=8192,count=8192,background": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-metal/trace.jsonl",
+      "pass_name": "measured",
+      "stage_label": "pos=8192,count=8192,background",
+      "requests": 131072,
+      "row_calls": 58352,
+      "pread_calls": 58352,
+      "pread_requested_bytes": 18672640,
+      "pread_returned_bytes": 18672640,
+      "read_wall_ms": 411.2629999999999,
+      "unique_requests": 37668,
+      "unique_read_rows": 37668,
+      "reused_from_previous_reads": 58352,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 39932,
+          "event_page_fetches": 62037,
+          "hypothetical_page_fetch_bytes": 254103552,
+          "byte_amplification_vs_raw_row_calls": 13.608335618316424
+        },
+        "16384": {
+          "distinct_pages": 38118,
+          "event_page_fetches": 59242,
+          "hypothetical_page_fetch_bytes": 970620928,
+          "byte_amplification_vs_raw_row_calls": 51.98091582122292
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 58352,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 55933,
+          "misses": 2419,
+          "evictions": 2419,
+          "budget_mib": 64
+        },
+        {
+          "hits": 58333,
+          "misses": 19,
+          "evictions": 19,
+          "budget_mib": 256
+        },
+        {
+          "hits": 58349,
+          "misses": 3,
+          "evictions": 3,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 72720
+    },
+    "trace.jsonl / measured / probe-metal / pos=16384,count=512,sync": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-metal/trace.jsonl",
+      "pass_name": "measured",
+      "stage_label": "pos=16384,count=512,sync",
+      "requests": 8192,
+      "row_calls": 4416,
+      "pread_calls": 4416,
+      "pread_requested_bytes": 1413120,
+      "pread_returned_bytes": 1413120,
+      "read_wall_ms": 33.446,
+      "unique_requests": 3784,
+      "unique_read_rows": 3784,
+      "reused_from_previous_reads": 4416,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 4023,
+          "event_page_fetches": 4699,
+          "hypothetical_page_fetch_bytes": 19247104,
+          "byte_amplification_vs_raw_row_calls": 13.620289855072464
+        },
+        "16384": {
+          "distinct_pages": 3836,
+          "event_page_fetches": 4476,
+          "hypothetical_page_fetch_bytes": 73334784,
+          "byte_amplification_vs_raw_row_calls": 51.89565217391304
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 4416,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 4316,
+          "misses": 100,
+          "evictions": 100,
+          "budget_mib": 64
+        },
+        {
+          "hits": 4416,
+          "misses": 0,
+          "evictions": 0,
+          "budget_mib": 256
+        },
+        {
+          "hits": 4416,
+          "misses": 0,
+          "evictions": 0,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 3776
+    },
+    "trace.jsonl / warm / probe-agent / pos=0,count=8192,sync": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "pass_name": "warm",
+      "stage_label": "pos=0,count=8192,sync",
+      "requests": 131072,
+      "row_calls": 93184,
+      "pread_calls": 93184,
+      "pread_requested_bytes": 29818880,
+      "pread_returned_bytes": 29818880,
+      "read_wall_ms": 617.9960000000001,
+      "unique_requests": 56988,
+      "unique_read_rows": 56988,
+      "reused_from_previous_reads": 36196,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 60613,
+          "event_page_fetches": 99194,
+          "hypothetical_page_fetch_bytes": 406298624,
+          "byte_amplification_vs_raw_row_calls": 13.625549450549451
+        },
+        "16384": {
+          "distinct_pages": 57696,
+          "event_page_fetches": 94722,
+          "hypothetical_page_fetch_bytes": 1551925248,
+          "byte_amplification_vs_raw_row_calls": 52.04505494505494
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 93184,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 36180,
+          "misses": 57004,
+          "evictions": 440,
+          "budget_mib": 64
+        },
+        {
+          "hits": 36196,
+          "misses": 56988,
+          "evictions": 2,
+          "budget_mib": 256
+        },
+        {
+          "hits": 36196,
+          "misses": 56988,
+          "evictions": 0,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 37888
+    },
+    "trace.jsonl / warm / probe-agent / pos=8192,count=8192,background": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "pass_name": "warm",
+      "stage_label": "pos=8192,count=8192,background",
+      "requests": 131072,
+      "row_calls": 83608,
+      "pread_calls": 83608,
+      "pread_requested_bytes": 26754560,
+      "pread_returned_bytes": 26754560,
+      "read_wall_ms": 590.4579999999999,
+      "unique_requests": 52382,
+      "unique_read_rows": 52382,
+      "reused_from_previous_reads": 55387,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 55592,
+          "event_page_fetches": 88875,
+          "hypothetical_page_fetch_bytes": 364032000,
+          "byte_amplification_vs_raw_row_calls": 13.60635345899914
+        },
+        "16384": {
+          "distinct_pages": 53037,
+          "event_page_fetches": 84968,
+          "hypothetical_page_fetch_bytes": 1392115712,
+          "byte_amplification_vs_raw_row_calls": 52.03283896277868
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 83608,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 54618,
+          "misses": 28990,
+          "evictions": 2619,
+          "budget_mib": 64
+        },
+        {
+          "hits": 55381,
+          "misses": 28227,
+          "evictions": 18,
+          "budget_mib": 256
+        },
+        {
+          "hits": 55387,
+          "misses": 28221,
+          "evictions": 0,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 47464
+    },
+    "trace.jsonl / warm / probe-agent / pos=16384,count=8192,background": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "pass_name": "warm",
+      "stage_label": "pos=16384,count=8192,background",
+      "requests": 131072,
+      "row_calls": 47304,
+      "pread_calls": 47304,
+      "pread_requested_bytes": 15137280,
+      "pread_returned_bytes": 15137280,
+      "read_wall_ms": 326.67799999999994,
+      "unique_requests": 25199,
+      "unique_read_rows": 25199,
+      "reused_from_previous_reads": 38259,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 26763,
+          "event_page_fetches": 50134,
+          "hypothetical_page_fetch_bytes": 205348864,
+          "byte_amplification_vs_raw_row_calls": 13.565770336546592
+        },
+        "16384": {
+          "distinct_pages": 25580,
+          "event_page_fetches": 48124,
+          "hypothetical_page_fetch_bytes": 788463616,
+          "byte_amplification_vs_raw_row_calls": 52.08753593776425
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 47304,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 37744,
+          "misses": 9560,
+          "evictions": 1612,
+          "budget_mib": 64
+        },
+        {
+          "hits": 38252,
+          "misses": 9052,
+          "evictions": 22,
+          "budget_mib": 256
+        },
+        {
+          "hits": 38259,
+          "misses": 9045,
+          "evictions": 0,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 83768
+    },
+    "trace.jsonl / warm / probe-agent / pos=24576,count=8192,background": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "pass_name": "warm",
+      "stage_label": "pos=24576,count=8192,background",
+      "requests": 131072,
+      "row_calls": 80248,
+      "pread_calls": 80248,
+      "pread_requested_bytes": 25679360,
+      "pread_returned_bytes": 25679360,
+      "read_wall_ms": 526.7819999999999,
+      "unique_requests": 50619,
+      "unique_read_rows": 50619,
+      "reused_from_previous_reads": 59872,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 53726,
+          "event_page_fetches": 85317,
+          "hypothetical_page_fetch_bytes": 349458432,
+          "byte_amplification_vs_raw_row_calls": 13.608533546007378
+        },
+        "16384": {
+          "distinct_pages": 51202,
+          "event_page_fetches": 81495,
+          "hypothetical_page_fetch_bytes": 1335214080,
+          "byte_amplification_vs_raw_row_calls": 51.99561359784668
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 80248,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 58998,
+          "misses": 21250,
+          "evictions": 4443,
+          "budget_mib": 64
+        },
+        {
+          "hits": 59862,
+          "misses": 20386,
+          "evictions": 63,
+          "budget_mib": 256
+        },
+        {
+          "hits": 59872,
+          "misses": 20376,
+          "evictions": 4,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 50824
+    },
+    "trace.jsonl / warm / probe-agent / pos=32768,count=512,sync": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "pass_name": "warm",
+      "stage_label": "pos=32768,count=512,sync",
+      "requests": 8192,
+      "row_calls": 832,
+      "pread_calls": 832,
+      "pread_requested_bytes": 266240,
+      "pread_returned_bytes": 266240,
+      "read_wall_ms": 9.295,
+      "unique_requests": 440,
+      "unique_read_rows": 440,
+      "reused_from_previous_reads": 832,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 463,
+          "event_page_fetches": 875,
+          "hypothetical_page_fetch_bytes": 3584000,
+          "byte_amplification_vs_raw_row_calls": 13.461538461538462
+        },
+        "16384": {
+          "distinct_pages": 449,
+          "event_page_fetches": 848,
+          "hypothetical_page_fetch_bytes": 13893632,
+          "byte_amplification_vs_raw_row_calls": 52.184615384615384
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 832,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 830,
+          "misses": 2,
+          "evictions": 2,
+          "budget_mib": 64
+        },
+        {
+          "hits": 832,
+          "misses": 0,
+          "evictions": 0,
+          "budget_mib": 256
+        },
+        {
+          "hits": 832,
+          "misses": 0,
+          "evictions": 0,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 7360
+    },
+    "trace.jsonl / measured / probe-agent / pos=0,count=8192,sync": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "pass_name": "measured",
+      "stage_label": "pos=0,count=8192,sync",
+      "requests": 131072,
+      "row_calls": 93184,
+      "pread_calls": 93184,
+      "pread_requested_bytes": 29818880,
+      "pread_returned_bytes": 29818880,
+      "read_wall_ms": 615.6839999999997,
+      "unique_requests": 56988,
+      "unique_read_rows": 56988,
+      "reused_from_previous_reads": 93184,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 60613,
+          "event_page_fetches": 99194,
+          "hypothetical_page_fetch_bytes": 406298624,
+          "byte_amplification_vs_raw_row_calls": 13.625549450549451
+        },
+        "16384": {
+          "distinct_pages": 57696,
+          "event_page_fetches": 94722,
+          "hypothetical_page_fetch_bytes": 1551925248,
+          "byte_amplification_vs_raw_row_calls": 52.04505494505494
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 93184,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 84354,
+          "misses": 8830,
+          "evictions": 8830,
+          "budget_mib": 64
+        },
+        {
+          "hits": 93054,
+          "misses": 130,
+          "evictions": 130,
+          "budget_mib": 256
+        },
+        {
+          "hits": 93182,
+          "misses": 2,
+          "evictions": 2,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 37888
+    },
+    "trace.jsonl / measured / probe-agent / pos=8192,count=8192,background": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "pass_name": "measured",
+      "stage_label": "pos=8192,count=8192,background",
+      "requests": 131072,
+      "row_calls": 83608,
+      "pread_calls": 83608,
+      "pread_requested_bytes": 26754560,
+      "pread_returned_bytes": 26754560,
+      "read_wall_ms": 585.902,
+      "unique_requests": 52382,
+      "unique_read_rows": 52382,
+      "reused_from_previous_reads": 83608,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 55592,
+          "event_page_fetches": 88875,
+          "hypothetical_page_fetch_bytes": 364032000,
+          "byte_amplification_vs_raw_row_calls": 13.60635345899914
+        },
+        "16384": {
+          "distinct_pages": 53037,
+          "event_page_fetches": 84968,
+          "hypothetical_page_fetch_bytes": 1392115712,
+          "byte_amplification_vs_raw_row_calls": 52.03283896277868
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 83608,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 77514,
+          "misses": 6094,
+          "evictions": 6094,
+          "budget_mib": 64
+        },
+        {
+          "hits": 83531,
+          "misses": 77,
+          "evictions": 77,
+          "budget_mib": 256
+        },
+        {
+          "hits": 83602,
+          "misses": 6,
+          "evictions": 6,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 47464
+    },
+    "trace.jsonl / measured / probe-agent / pos=16384,count=8192,background": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "pass_name": "measured",
+      "stage_label": "pos=16384,count=8192,background",
+      "requests": 131072,
+      "row_calls": 47304,
+      "pread_calls": 47304,
+      "pread_requested_bytes": 15137280,
+      "pread_returned_bytes": 15137280,
+      "read_wall_ms": 327.2570000000002,
+      "unique_requests": 25199,
+      "unique_read_rows": 25199,
+      "reused_from_previous_reads": 47304,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 26763,
+          "event_page_fetches": 50134,
+          "hypothetical_page_fetch_bytes": 205348864,
+          "byte_amplification_vs_raw_row_calls": 13.565770336546592
+        },
+        "16384": {
+          "distinct_pages": 25580,
+          "event_page_fetches": 48124,
+          "hypothetical_page_fetch_bytes": 788463616,
+          "byte_amplification_vs_raw_row_calls": 52.08753593776425
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 47304,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 45319,
+          "misses": 1985,
+          "evictions": 1985,
+          "budget_mib": 64
+        },
+        {
+          "hits": 47272,
+          "misses": 32,
+          "evictions": 32,
+          "budget_mib": 256
+        },
+        {
+          "hits": 47304,
+          "misses": 0,
+          "evictions": 0,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 83768
+    },
+    "trace.jsonl / measured / probe-agent / pos=24576,count=8192,background": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "pass_name": "measured",
+      "stage_label": "pos=24576,count=8192,background",
+      "requests": 131072,
+      "row_calls": 80248,
+      "pread_calls": 80248,
+      "pread_requested_bytes": 25679360,
+      "pread_returned_bytes": 25679360,
+      "read_wall_ms": 536.2490000000001,
+      "unique_requests": 50619,
+      "unique_read_rows": 50619,
+      "reused_from_previous_reads": 80248,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 53726,
+          "event_page_fetches": 85317,
+          "hypothetical_page_fetch_bytes": 349458432,
+          "byte_amplification_vs_raw_row_calls": 13.608533546007378
+        },
+        "16384": {
+          "distinct_pages": 51202,
+          "event_page_fetches": 81495,
+          "hypothetical_page_fetch_bytes": 1335214080,
+          "byte_amplification_vs_raw_row_calls": 51.99561359784668
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 80248,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 74893,
+          "misses": 5355,
+          "evictions": 5355,
+          "budget_mib": 64
+        },
+        {
+          "hits": 80172,
+          "misses": 76,
+          "evictions": 76,
+          "budget_mib": 256
+        },
+        {
+          "hits": 80244,
+          "misses": 4,
+          "evictions": 4,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 50824
+    },
+    "trace.jsonl / measured / probe-agent / pos=32768,count=512,sync": {
+      "source": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "pass_name": "measured",
+      "stage_label": "pos=32768,count=512,sync",
+      "requests": 8192,
+      "row_calls": 832,
+      "pread_calls": 832,
+      "pread_requested_bytes": 266240,
+      "pread_returned_bytes": 266240,
+      "read_wall_ms": 11.414,
+      "unique_requests": 440,
+      "unique_read_rows": 440,
+      "reused_from_previous_reads": 832,
+      "boundary_duplicate_read_calls": 0,
+      "page_coverage": {
+        "4096": {
+          "distinct_pages": 463,
+          "event_page_fetches": 875,
+          "hypothetical_page_fetch_bytes": 3584000,
+          "byte_amplification_vs_raw_row_calls": 13.461538461538462
+        },
+        "16384": {
+          "distinct_pages": 449,
+          "event_page_fetches": 848,
+          "hypothetical_page_fetch_bytes": 13893632,
+          "byte_amplification_vs_raw_row_calls": 52.184615384615384
+        }
+      },
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 832,
+          "evictions": 0,
+          "budget_mib": 0
+        },
+        {
+          "hits": 830,
+          "misses": 2,
+          "evictions": 2,
+          "budget_mib": 64
+        },
+        {
+          "hits": 832,
+          "misses": 0,
+          "evictions": 0,
+          "budget_mib": 256
+        },
+        {
+          "hits": 832,
+          "misses": 0,
+          "evictions": 0,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 7360
+    }
+  },
+  "caches": [
+    {
+      "budget_bytes": 0,
+      "sets": 0,
+      "ways": 4,
+      "slots": 0,
+      "payload_bytes": 0,
+      "estimated_metadata_bytes": 0,
+      "estimated_total_bytes": 0,
+      "hypothetical_hits": 0,
+      "hypothetical_misses": 1939246,
+      "hypothetical_row_reads_avoided": 0,
+      "hypothetical_raw_bytes_avoided": 0,
+      "hypothetical_evictions": 0,
+      "namespace_resets": 4
+    },
+    {
+      "budget_bytes": 67108864,
+      "sets": 47659,
+      "ways": 4,
+      "slots": 190636,
+      "payload_bytes": 61003520,
+      "estimated_metadata_bytes": 6104448,
+      "estimated_total_bytes": 67107968,
+      "hypothetical_hits": 1215809,
+      "hypothetical_misses": 723437,
+      "hypothetical_row_reads_avoided": 1215809,
+      "hypothetical_raw_bytes_avoided": 389058880,
+      "hypothetical_evictions": 242173,
+      "namespace_resets": 4
+    },
+    {
+      "budget_bytes": 268435456,
+      "sets": 190647,
+      "ways": 4,
+      "slots": 762588,
+      "payload_bytes": 244028160,
+      "estimated_metadata_bytes": 24406912,
+      "estimated_total_bytes": 268435072,
+      "hypothetical_hits": 1387865,
+      "hypothetical_misses": 551381,
+      "hypothetical_row_reads_avoided": 1387865,
+      "hypothetical_raw_bytes_avoided": 444116800,
+      "hypothetical_evictions": 8141,
+      "namespace_resets": 4
+    },
+    {
+      "budget_bytes": 536870912,
+      "sets": 381297,
+      "ways": 4,
+      "slots": 1525188,
+      "payload_bytes": 488060160,
+      "estimated_metadata_bytes": 48810112,
+      "estimated_total_bytes": 536870272,
+      "hypothetical_hits": 1393807,
+      "hypothetical_misses": 545439,
+      "hypothetical_row_reads_avoided": 1393807,
+      "hypothetical_raw_bytes_avoided": 446018240,
+      "hypothetical_evictions": 744,
+      "namespace_resets": 4
+    }
+  ],
+  "spans": [
+    {
+      "event": "stage",
+      "begin_ns": 2961141818090000,
+      "end_ns": 2961142368246000,
+      "pos": 0,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 511739000,
+      "process_diskio_bytesread_begin": 8192,
+      "process_diskio_bytesread_end": 1286610944,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xa0b400010",
+      "emit_ns": 2000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "background",
+      "begin_ns": 2961142368320000,
+      "end_ns": 2961142767650000,
+      "pos": 0,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 391311000,
+      "process_diskio_bytesread_begin": 1286610944,
+      "process_diskio_bytesread_end": 2235686912,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xa0b400010",
+      "emit_ns": 1000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "join",
+      "begin_ns": 2961147079990000,
+      "end_ns": 2961147080000000,
+      "pos": 8192,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": -1,
+      "process_diskio_bytesread_end": -1,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xa0b400010",
+      "emit_ns": 11000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961147080083000,
+      "end_ns": 2961147106511000,
+      "pos": 8192,
+      "count": 8192,
+      "prefetched": 1,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": 2235686912,
+      "process_diskio_bytesread_end": 2235686912,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xa0b400010",
+      "emit_ns": 7000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961151953321000,
+      "end_ns": 2961151964420000,
+      "pos": 16384,
+      "count": 512,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 9469000,
+      "process_diskio_bytesread_begin": 2235686912,
+      "process_diskio_bytesread_end": 2249744384,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xa0b400010",
+      "emit_ns": 2000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961152895169000,
+      "end_ns": 2961153432931000,
+      "pos": 0,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 512424000,
+      "process_diskio_bytesread_begin": 2249744384,
+      "process_diskio_bytesread_end": 3536347136,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xa0b400010",
+      "emit_ns": 2000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "background",
+      "begin_ns": 2961153432965000,
+      "end_ns": 2961153831706000,
+      "pos": 0,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 391391000,
+      "process_diskio_bytesread_begin": 3536347136,
+      "process_diskio_bytesread_end": 4485423104,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xa0b400010",
+      "emit_ns": 1000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "join",
+      "begin_ns": 2961158147654000,
+      "end_ns": 2961158147664000,
+      "pos": 8192,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": -1,
+      "process_diskio_bytesread_end": -1,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xa0b400010",
+      "emit_ns": 9000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961158150251000,
+      "end_ns": 2961158168743000,
+      "pos": 8192,
+      "count": 8192,
+      "prefetched": 1,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": 4485427200,
+      "process_diskio_bytesread_end": 4485427200,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xa0b400010",
+      "emit_ns": 17000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961163151365000,
+      "end_ns": 2961163160745000,
+      "pos": 16384,
+      "count": 512,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 7387000,
+      "process_diskio_bytesread_begin": 4485439488,
+      "process_diskio_bytesread_end": 4499496960,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xa0b400010",
+      "emit_ns": 2000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961210874957000,
+      "end_ns": 2961211427562000,
+      "pos": 0,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 513428000,
+      "process_diskio_bytesread_begin": 499712,
+      "process_diskio_bytesread_end": 1287102464,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0x83f400010",
+      "emit_ns": 2000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-2/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "background",
+      "begin_ns": 2961211427613000,
+      "end_ns": 2961211834622000,
+      "pos": 0,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 398928000,
+      "process_diskio_bytesread_begin": 1287102464,
+      "process_diskio_bytesread_end": 2236178432,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0x83f400010",
+      "emit_ns": 2000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-2/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "join",
+      "begin_ns": 2961216127866000,
+      "end_ns": 2961216127874000,
+      "pos": 8192,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": -1,
+      "process_diskio_bytesread_end": -1,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0x83f400010",
+      "emit_ns": 8000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-2/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961216127950000,
+      "end_ns": 2961216156045000,
+      "pos": 8192,
+      "count": 8192,
+      "prefetched": 1,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": 2236178432,
+      "process_diskio_bytesread_end": 2236178432,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0x83f400010",
+      "emit_ns": 6000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-2/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961220994521000,
+      "end_ns": 2961221005926000,
+      "pos": 16384,
+      "count": 512,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 9764000,
+      "process_diskio_bytesread_begin": 2236178432,
+      "process_diskio_bytesread_end": 2250235904,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0x83f400010",
+      "emit_ns": 2000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-2/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961221942296000,
+      "end_ns": 2961222478683000,
+      "pos": 0,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 511053000,
+      "process_diskio_bytesread_begin": 2250235904,
+      "process_diskio_bytesread_end": 3536838656,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0x83f400010",
+      "emit_ns": 2000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-2/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "background",
+      "begin_ns": 2961222478727000,
+      "end_ns": 2961222877398000,
+      "pos": 0,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 391370000,
+      "process_diskio_bytesread_begin": 3536838656,
+      "process_diskio_bytesread_end": 4485914624,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0x83f400010",
+      "emit_ns": 3000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-2/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "join",
+      "begin_ns": 2961227225763000,
+      "end_ns": 2961227225773000,
+      "pos": 8192,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": -1,
+      "process_diskio_bytesread_end": -1,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0x83f400010",
+      "emit_ns": 9000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-2/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961227225851000,
+      "end_ns": 2961227244213000,
+      "pos": 8192,
+      "count": 8192,
+      "prefetched": 1,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": 4485914624,
+      "process_diskio_bytesread_end": 4485914624,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0x83f400010",
+      "emit_ns": 13000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-2/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961232388831000,
+      "end_ns": 2961232397643000,
+      "pos": 16384,
+      "count": 512,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 6725000,
+      "process_diskio_bytesread_begin": 4485922816,
+      "process_diskio_bytesread_end": 4499980288,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0x83f400010",
+      "emit_ns": 2000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-2/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961372584769000,
+      "end_ns": 2961373412910000,
+      "pos": 0,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 788002000,
+      "process_diskio_bytesread_begin": 0,
+      "process_diskio_bytesread_end": 2116501504,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xc55400010",
+      "emit_ns": 3000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-text/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "background",
+      "begin_ns": 2961373412959000,
+      "end_ns": 2961374202496000,
+      "pos": 0,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 782027000,
+      "process_diskio_bytesread_begin": 2116501504,
+      "process_diskio_bytesread_end": 4209541120,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xc55400010",
+      "emit_ns": 2000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-text/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "join",
+      "begin_ns": 2961378114991000,
+      "end_ns": 2961378115002000,
+      "pos": 8192,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": -1,
+      "process_diskio_bytesread_end": -1,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xc55400010",
+      "emit_ns": 9000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-text/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961378115083000,
+      "end_ns": 2961378144482000,
+      "pos": 8192,
+      "count": 8192,
+      "prefetched": 1,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": 4209541120,
+      "process_diskio_bytesread_end": 4209541120,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xc55400010",
+      "emit_ns": 8000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-text/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961383061082000,
+      "end_ns": 2961383114199000,
+      "pos": 16384,
+      "count": 512,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 51503000,
+      "process_diskio_bytesread_begin": 4209541120,
+      "process_diskio_bytesread_end": 4339351552,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xc55400010",
+      "emit_ns": 2000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-text/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961384043940000,
+      "end_ns": 2961384854093000,
+      "pos": 0,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 784262000,
+      "process_diskio_bytesread_begin": 4339351552,
+      "process_diskio_bytesread_end": 6455853056,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xc55400010",
+      "emit_ns": 3000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-text/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "background",
+      "begin_ns": 2961384854141000,
+      "end_ns": 2961385655488000,
+      "pos": 0,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 793921000,
+      "process_diskio_bytesread_begin": 6455853056,
+      "process_diskio_bytesread_end": 8548892672,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xc55400010",
+      "emit_ns": 2000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-text/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "join",
+      "begin_ns": 2961389677480000,
+      "end_ns": 2961389677487000,
+      "pos": 8192,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": -1,
+      "process_diskio_bytesread_end": -1,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xc55400010",
+      "emit_ns": 9000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-text/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961389677569000,
+      "end_ns": 2961389696733000,
+      "pos": 8192,
+      "count": 8192,
+      "prefetched": 1,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": 8548892672,
+      "process_diskio_bytesread_end": 8548892672,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xc55400010",
+      "emit_ns": 8000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-text/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961394952760000,
+      "end_ns": 2961395006869000,
+      "pos": 16384,
+      "count": 512,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 52326000,
+      "process_diskio_bytesread_begin": 8548892672,
+      "process_diskio_bytesread_end": 8678703104,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xc55400010",
+      "emit_ns": 2000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-text/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961466634662000,
+      "end_ns": 2961467140224000,
+      "pos": 0,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 465196000,
+      "process_diskio_bytesread_begin": 0,
+      "process_diskio_bytesread_end": 1177305088,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0x84d400010",
+      "emit_ns": 2000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-metal/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "background",
+      "begin_ns": 2961467140278000,
+      "end_ns": 2961467545118000,
+      "pos": 0,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 396654000,
+      "process_diskio_bytesread_begin": 1177305088,
+      "process_diskio_bytesread_end": 2148073472,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0x84d400010",
+      "emit_ns": 1000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-metal/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "join",
+      "begin_ns": 2961471884281000,
+      "end_ns": 2961471884292000,
+      "pos": 8192,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": -1,
+      "process_diskio_bytesread_end": -1,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0x84d400010",
+      "emit_ns": 9000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-metal/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961471884365000,
+      "end_ns": 2961471914055000,
+      "pos": 8192,
+      "count": 8192,
+      "prefetched": 1,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": 2148073472,
+      "process_diskio_bytesread_end": 2148073472,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0x84d400010",
+      "emit_ns": 7000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-metal/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961476813850000,
+      "end_ns": 2961476847832000,
+      "pos": 16384,
+      "count": 512,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 32357000,
+      "process_diskio_bytesread_begin": 2148073472,
+      "process_diskio_bytesread_end": 2221441024,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0x84d400010",
+      "emit_ns": 2000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-metal/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961477839507000,
+      "end_ns": 2961478326164000,
+      "pos": 0,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 461027000,
+      "process_diskio_bytesread_begin": 2221441024,
+      "process_diskio_bytesread_end": 3398746112,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0x84d400010",
+      "emit_ns": 2000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-metal/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "background",
+      "begin_ns": 2961478326211000,
+      "end_ns": 2961478745247000,
+      "pos": 0,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 411263000,
+      "process_diskio_bytesread_begin": 3398746112,
+      "process_diskio_bytesread_end": 4369514496,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0x84d400010",
+      "emit_ns": 2000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-metal/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "join",
+      "begin_ns": 2961483145151000,
+      "end_ns": 2961483145166000,
+      "pos": 8192,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": -1,
+      "process_diskio_bytesread_end": -1,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0x84d400010",
+      "emit_ns": 9000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-metal/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961483145240000,
+      "end_ns": 2961483164774000,
+      "pos": 8192,
+      "count": 8192,
+      "prefetched": 1,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": 4369514496,
+      "process_diskio_bytesread_end": 4369514496,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0x84d400010",
+      "emit_ns": 6000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-metal/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961488416689000,
+      "end_ns": 2961488451923000,
+      "pos": 16384,
+      "count": 512,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 33446000,
+      "process_diskio_bytesread_begin": 4369522688,
+      "process_diskio_bytesread_end": 4442890240,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0x84d400010",
+      "emit_ns": 2000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-metal/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961518440541000,
+      "end_ns": 2961519099271000,
+      "pos": 0,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 617996000,
+      "process_diskio_bytesread_begin": 0,
+      "process_diskio_bytesread_end": 1552220160,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xbab400010",
+      "emit_ns": 4000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "background",
+      "begin_ns": 2961519099323000,
+      "end_ns": 2961519698044000,
+      "pos": 0,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 590458000,
+      "process_diskio_bytesread_begin": 1552220160,
+      "process_diskio_bytesread_end": 2944581632,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xbab400010",
+      "emit_ns": 2000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "join",
+      "begin_ns": 2961523914006000,
+      "end_ns": 2961523914016000,
+      "pos": 8192,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": -1,
+      "process_diskio_bytesread_end": -1,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xbab400010",
+      "emit_ns": 8000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961523914087000,
+      "end_ns": 2961523941512000,
+      "pos": 8192,
+      "count": 8192,
+      "prefetched": 1,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": 2944581632,
+      "process_diskio_bytesread_end": 2944581632,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xbab400010",
+      "emit_ns": 4000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "background",
+      "begin_ns": 2961523941574000,
+      "end_ns": 2961524275338000,
+      "pos": 0,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 326678000,
+      "process_diskio_bytesread_begin": 2944581632,
+      "process_diskio_bytesread_end": 3733143552,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xbab400010",
+      "emit_ns": 1000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "join",
+      "begin_ns": 2961528851417000,
+      "end_ns": 2961528851427000,
+      "pos": 16384,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": -1,
+      "process_diskio_bytesread_end": -1,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xbab400010",
+      "emit_ns": 9000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961528851505000,
+      "end_ns": 2961528871348000,
+      "pos": 16384,
+      "count": 8192,
+      "prefetched": 1,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": 3733143552,
+      "process_diskio_bytesread_end": 3733143552,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xbab400010",
+      "emit_ns": 6000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "background",
+      "begin_ns": 2961528871417000,
+      "end_ns": 2961529405358000,
+      "pos": 0,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 526782000,
+      "process_diskio_bytesread_begin": 3733143552,
+      "process_diskio_bytesread_end": 5068636160,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xbab400010",
+      "emit_ns": 1000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "join",
+      "begin_ns": 2961534074930000,
+      "end_ns": 2961534074936000,
+      "pos": 24576,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": -1,
+      "process_diskio_bytesread_end": -1,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xbab400010",
+      "emit_ns": 9000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961534075004000,
+      "end_ns": 2961534093910000,
+      "pos": 24576,
+      "count": 8192,
+      "prefetched": 1,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": 5068636160,
+      "process_diskio_bytesread_end": 5068636160,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xbab400010",
+      "emit_ns": 8000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961539513594000,
+      "end_ns": 2961539524455000,
+      "pos": 32768,
+      "count": 512,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 9295000,
+      "process_diskio_bytesread_begin": 5068636160,
+      "process_diskio_bytesread_end": 5082529792,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xbab400010",
+      "emit_ns": 3000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961540536787000,
+      "end_ns": 2961541178526000,
+      "pos": 0,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 615684000,
+      "process_diskio_bytesread_begin": 5082529792,
+      "process_diskio_bytesread_end": 6634749952,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xbab400010",
+      "emit_ns": 3000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "background",
+      "begin_ns": 2961541178572000,
+      "end_ns": 2961541772405000,
+      "pos": 0,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 585902000,
+      "process_diskio_bytesread_begin": 6634749952,
+      "process_diskio_bytesread_end": 8027111424,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xbab400010",
+      "emit_ns": 2000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "join",
+      "begin_ns": 2961546426440000,
+      "end_ns": 2961546426454000,
+      "pos": 8192,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": -1,
+      "process_diskio_bytesread_end": -1,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xbab400010",
+      "emit_ns": 8000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961546426529000,
+      "end_ns": 2961546446032000,
+      "pos": 8192,
+      "count": 8192,
+      "prefetched": 1,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": 8027111424,
+      "process_diskio_bytesread_end": 8027111424,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xbab400010",
+      "emit_ns": 7000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "background",
+      "begin_ns": 2961546446100000,
+      "end_ns": 2961546780652000,
+      "pos": 0,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 327257000,
+      "process_diskio_bytesread_begin": 8027111424,
+      "process_diskio_bytesread_end": 8815673344,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xbab400010",
+      "emit_ns": 1000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "join",
+      "begin_ns": 2961551824813000,
+      "end_ns": 2961551824822000,
+      "pos": 16384,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": -1,
+      "process_diskio_bytesread_end": -1,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xbab400010",
+      "emit_ns": 9000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961551824895000,
+      "end_ns": 2961551843381000,
+      "pos": 16384,
+      "count": 8192,
+      "prefetched": 1,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": 8815673344,
+      "process_diskio_bytesread_end": 8815673344,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xbab400010",
+      "emit_ns": 8000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "background",
+      "begin_ns": 2961551843451000,
+      "end_ns": 2961552387402000,
+      "pos": 0,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 536249000,
+      "process_diskio_bytesread_begin": 8815673344,
+      "process_diskio_bytesread_end": 10151165952,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xbab400010",
+      "emit_ns": 1000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "join",
+      "begin_ns": 2961557330388000,
+      "end_ns": 2961557330398000,
+      "pos": 24576,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": -1,
+      "process_diskio_bytesread_end": -1,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xbab400010",
+      "emit_ns": 8000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961557330458000,
+      "end_ns": 2961557350410000,
+      "pos": 24576,
+      "count": 8192,
+      "prefetched": 1,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": 10151165952,
+      "process_diskio_bytesread_end": 10151165952,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xbab400010",
+      "emit_ns": 7000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961563111232000,
+      "end_ns": 2961563124384000,
+      "pos": 32768,
+      "count": 512,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 11414000,
+      "process_diskio_bytesread_begin": 10151165952,
+      "process_diskio_bytesread_end": 10165059584,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xbab400010",
+      "emit_ns": 2000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "inferred_pass": "measured"
+    }
+  ],
+  "excluded_reads": [],
+  "limitations": [
+    "Global distinct rows use table identity across processes; per-generation distinct counts are also reported. Cache hits never cross process generations.",
+    "Totals and cache simulations include successful read events only; failed attempts are retained separately.",
+    "Cache results are hypothetical reads avoided, not measured speed gains.",
+    "Reader parts run concurrently; simulation concatenates sorted parts by index, not observed inter-thread order.",
+    "Metadata is an explicit C-layout estimate, not measured allocation or contention.",
+    "Namespaces reset on process/model/table replacement; cache is not process-global.",
+    "Without explicit model_generation, same-file same-pointer same-table ABA reuse is excluded by the single-engine harness lifetime contract, not detectable from rows alone.",
+    "Zero-generation runs provide no ordinary decode or MTP coverage.",
+    "Warm/measured labels infer first/second pos=0 sessions unless explicit read-id labels supplied.",
+    "Page coverage models one fetch per touched page per successful read event; cross-partition/sub-batch coalescing is optimistic, not a measured I/O policy.",
+    "Raw row reads/pread calls are not physical SSD reads; process disk accounting is process-wide, includes other I/O and page granularity, and overlapping intervals must not be summed.",
+    "Mapped weights were warmed; PLE reads use the existing F_NOCACHE path. No system cache clearing was performed; no controlled cold SSD versus warm filesystem-cache claim.",
+    "Measured wall denominators reconstruct tokens/tps from rounded CSV rates; warm whole-pass wall uses stderr timer."
+  ],
+  "stage_amdahl": [
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "pass_name": "measured",
+      "workload": "fresh",
+      "wall_ms": 10224.66300549176,
+      "exposed_ple_ms": 512.434,
+      "exposed_fraction": 0.05011744638671876,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 5.276172953811575,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 0.9742000834177441,
+          "illustrative_gain_pct": 5.133060761900188
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 0.9995829112792707,
+          "illustrative_gain_pct": 5.273856263403354
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 1.0,
+          "illustrative_gain_pct": 5.276172953811575
+        }
+      ]
+    },
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "pass_name": "measured",
+      "workload": "append",
+      "wall_ms": 483.6165449753941,
+      "exposed_ple_ms": 7.3870000000000005,
+      "exposed_fraction": 0.015274498105468751,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 1.551142737349842,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 1.0,
+          "illustrative_gain_pct": 1.551142737349842
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 1.0,
+          "illustrative_gain_pct": 1.551142737349842
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 1.0,
+          "illustrative_gain_pct": 1.551142737349842
+        }
+      ]
+    },
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-2/trace.jsonl",
+      "pass_name": "measured",
+      "workload": "fresh",
+      "wall_ms": 10412.919545197434,
+      "exposed_ple_ms": 511.06300000000005,
+      "exposed_fraction": 0.049079703130493174,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 5.16128463048553,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 0.9742000834177441,
+          "illustrative_gain_pct": 5.021437335806334
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 0.9995829112792707,
+          "illustrative_gain_pct": 5.159020857937846
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 1.0,
+          "illustrative_gain_pct": 5.16128463048553
+        }
+      ]
+    },
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-2/trace.jsonl",
+      "pass_name": "measured",
+      "workload": "append",
+      "wall_ms": 476.66927345175594,
+      "exposed_ple_ms": 6.725,
+      "exposed_fraction": 0.014108314453124996,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 1.431020735842714,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 1.0,
+          "illustrative_gain_pct": 1.431020735842714
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 1.0,
+          "illustrative_gain_pct": 1.431020735842714
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 1.0,
+          "illustrative_gain_pct": 1.431020735842714
+        }
+      ]
+    },
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-text/trace.jsonl",
+      "pass_name": "measured",
+      "workload": "fresh",
+      "wall_ms": 10877.561046859026,
+      "exposed_ple_ms": 784.269,
+      "exposed_fraction": 0.0720997102770996,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 7.7702002117739255,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 0.4609902164245479,
+          "illustrative_gain_pct": 3.4379956638282305
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 0.9768791382547682,
+          "illustrative_gain_pct": 7.576934242350486
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 0.9977705306848503,
+          "illustrative_gain_pct": 7.751533957816981
+        }
+      ]
+    },
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-text/trace.jsonl",
+      "pass_name": "measured",
+      "workload": "append",
+      "wall_ms": 516.9837230905932,
+      "exposed_ple_ms": 52.326,
+      "exposed_fraction": 0.10121401828125001,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 11.261192357239281,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 0.5322085889570553,
+          "illustrative_gain_pct": 5.693382234390376
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 0.9780163599182005,
+          "illustrative_gain_pct": 10.9864321265007
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 0.997060327198364,
+          "illustrative_gain_pct": 11.224372395321836
+        }
+      ]
+    },
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-metal/trace.jsonl",
+      "pass_name": "measured",
+      "workload": "fresh",
+      "wall_ms": 10543.860891054062,
+      "exposed_ple_ms": 461.0419999999999,
+      "exposed_fraction": 0.04372610799438476,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 4.572550642648743,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 0.9601934523809523,
+          "illustrative_gain_pct": 4.3825561705505445
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 0.9996512276785714,
+          "illustrative_gain_pct": 4.570882968059853
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 0.999968998015873,
+          "illustrative_gain_pct": 4.572402402753584
+        }
+      ]
+    },
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-metal/trace.jsonl",
+      "pass_name": "measured",
+      "workload": "append",
+      "wall_ms": 546.06343721337,
+      "exposed_ple_ms": 33.446,
+      "exposed_fraction": 0.061249293984375,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 6.524553706525316,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 0.9773550724637681,
+          "illustrative_gain_pct": 6.367397954582832
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 1.0,
+          "illustrative_gain_pct": 6.524553706525316
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 1.0,
+          "illustrative_gain_pct": 6.524553706525316
+        }
+      ]
+    },
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "pass_name": "measured",
+      "workload": "fresh",
+      "wall_ms": 22544.82407496594,
+      "exposed_ple_ms": 615.7169999999998,
+      "exposed_fraction": 0.02731079195617675,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 2.80776138260046,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 0.9268459374917856,
+          "illustrative_gain_pct": 2.5970279575156408
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 0.9989649869884079,
+          "illustrative_gain_pct": 2.8047738043581516
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 0.9999605709328917,
+          "illustrative_gain_pct": 2.8076475669145395
+        }
+      ]
+    },
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "pass_name": "measured",
+      "workload": "append",
+      "wall_ms": 534.3575185772731,
+      "exposed_ple_ms": 11.414,
+      "exposed_fraction": 0.0213602309375,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 2.1826448927128927,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 0.9975961538461539,
+          "illustrative_gain_pct": 2.1772839137012223
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 1.0,
+          "illustrative_gain_pct": 2.1826448927128927
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 1.0,
+          "illustrative_gain_pct": 2.1826448927128927
+        }
+      ]
+    }
+  ],
+  "workload_amdahl": [
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "pass_name": "measured",
+      "wall_ms": 10708.279550467154,
+      "exposed_ple_ms": 519.8209999999999,
+      "exposed_fraction": 0.04854383914335916,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 5.102057366432189,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 0.9743604926575082,
+          "illustrative_gain_pct": 4.964748531198371
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 0.9995855045002369,
+          "illustrative_gain_pct": 5.099834736338527
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 1.0,
+          "illustrative_gain_pct": 5.102057366432189
+        }
+      ]
+    },
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "pass_name": "warm",
+      "wall_ms": 10603.016,
+      "exposed_ple_ms": 521.218,
+      "exposed_fraction": 0.04915752272749565,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 5.169891322956488,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 0.4894081596399811,
+          "illustrative_gain_pct": 2.4651152441885316
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 0.4896006039791568,
+          "illustrative_gain_pct": 2.466108477793072
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 0.4896006039791568,
+          "illustrative_gain_pct": 2.466108477793072
+        }
+      ]
+    },
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-2/trace.jsonl",
+      "pass_name": "measured",
+      "wall_ms": 10889.58881864919,
+      "exposed_ple_ms": 517.788,
+      "exposed_fraction": 0.04754890277521328,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 4.992267100511438,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 0.9743604926575082,
+          "illustrative_gain_pct": 4.858049563604139
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 0.9995855045002369,
+          "illustrative_gain_pct": 4.9900945696226495
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 1.0,
+          "illustrative_gain_pct": 4.992267100511438
+        }
+      ]
+    },
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-2/trace.jsonl",
+      "pass_name": "warm",
+      "wall_ms": 10588.864,
+      "exposed_ple_ms": 523.2000000000002,
+      "exposed_fraction": 0.04941039945361468,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 5.197868714870668,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 0.4894081596399811,
+          "illustrative_gain_pct": 2.47811057108116
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 0.4896006039791568,
+          "illustrative_gain_pct": 2.4791091673905585
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 0.4896006039791568,
+          "illustrative_gain_pct": 2.4791091673905585
+        }
+      ]
+    },
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-text/trace.jsonl",
+      "pass_name": "measured",
+      "wall_ms": 11394.544769949618,
+      "exposed_ple_ms": 836.595,
+      "exposed_fraction": 0.07342066022736765,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 7.923839554353096,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 0.46312677579285194,
+          "illustrative_gain_pct": 3.519998120085299
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 0.9769132550354871,
+          "illustrative_gain_pct": 7.726768875556389
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 0.9977492244985602,
+          "illustrative_gain_pct": 7.904595002966208
+        }
+      ]
+    },
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-text/trace.jsonl",
+      "pass_name": "warm",
+      "wall_ms": 10983.054,
+      "exposed_ple_ms": 839.5159999999998,
+      "exposed_fraction": 0.07643739163988449,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 8.276362744438881,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 0.1622820639649692,
+          "illustrative_gain_pct": 1.256021989311873
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 0.16932963700014186,
+          "illustrative_gain_pct": 1.3112836743793599
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 0.16944083374552815,
+          "illustrative_gain_pct": 1.312156077701765
+        }
+      ]
+    },
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-metal/trace.jsonl",
+      "pass_name": "measured",
+      "wall_ms": 11089.924328267432,
+      "exposed_ple_ms": 494.48799999999994,
+      "exposed_fraction": 0.044588942662086975,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 4.666990435124996,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 0.9607613908872902,
+          "illustrative_gain_pct": 4.475668100191377
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 0.9996627697841727,
+          "illustrative_gain_pct": 4.665343159421043
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 0.9999700239808154,
+          "illustrative_gain_pct": 4.666844008518312
+        }
+      ]
+    },
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-metal/trace.jsonl",
+      "pass_name": "warm",
+      "wall_ms": 10724.366,
+      "exposed_ple_ms": 497.564,
+      "exposed_fraction": 0.046395656395911894,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 4.865294155494548,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 0.4323815947242206,
+          "illustrative_gain_pct": 2.047129493099842
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 0.4328312350119904,
+          "illustrative_gain_pct": 2.0493019610180463
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 0.4328312350119904,
+          "illustrative_gain_pct": 2.0493019610180463
+        }
+      ]
+    },
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "pass_name": "measured",
+      "wall_ms": 23079.181593543213,
+      "exposed_ple_ms": 627.1309999999997,
+      "exposed_fraction": 0.027173017269184713,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 2.7932014378247993,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 0.9270388234985714,
+          "illustrative_gain_pct": 2.584139820169984
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 0.9989678087398747,
+          "illustrative_gain_pct": 2.7902378738593914
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 0.9999606784281857,
+          "illustrative_gain_pct": 2.7930885370189618
+        }
+      ]
+    },
+    {
+      "trace": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl",
+      "pass_name": "warm",
+      "wall_ms": 21601.399,
+      "exposed_ple_ms": 627.317,
+      "exposed_fraction": 0.02904057278882724,
+      "eliminate_all_exposed_work_gain_upper_bound_pct": 2.9909151685399094,
+      "warning": "Ideal optimistic upper bound: assumes all synchronous read work, including sorting/conversion, vanishes; no cache lookup/locking/copy/pressure cost. Hit fraction does not identify exposed latency.",
+      "hit_proportional_sensitivity": [
+        {
+          "budget_bytes": 0,
+          "assumed_wait_removed_fraction": 0.0,
+          "illustrative_gain_pct": 0.0
+        },
+        {
+          "budget_bytes": 67108864,
+          "assumed_wait_removed_fraction": 0.6172503735549323,
+          "illustrative_gain_pct": 1.8252485765597015
+        },
+        {
+          "budget_bytes": 268435456,
+          "assumed_wait_removed_fraction": 0.6243053188979474,
+          "illustrative_gain_pct": 1.8464957127208637
+        },
+        {
+          "budget_bytes": 536870912,
+          "assumed_wait_removed_fraction": 0.6243806852439249,
+          "illustrative_gain_pct": 1.8467227388199836
+        }
+      ]
+    }
+  ]
+}

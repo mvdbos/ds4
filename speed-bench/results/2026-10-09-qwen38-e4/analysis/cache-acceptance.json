@@ -1,0 +1,2236 @@
+{
+  "schema_version": 1,
+  "pending_runs": [
+    "perf-agent-b1-A1"
+  ],
+  "corpora": {
+    "code": {
+      "expected_blocks": 2,
+      "complete_blocks": 2,
+      "campaign_complete": true,
+      "incomplete_blocks": [],
+      "blocks": [
+        {
+          "block": 1,
+          "order": "ABBA",
+          "runs": [
+            "perf-code-b1-A1",
+            "perf-code-b1-B1",
+            "perf-code-b1-B2",
+            "perf-code-b1-A2"
+          ],
+          "metrics": {
+            "fresh_prefill_tps": {
+              "control_geomean_tps": 1638.5673624541653,
+              "candidate_geomean_tps": 1698.9828762233008,
+              "ratio": 1.0368709368644131,
+              "gain_pct": 3.6870936864413117
+            },
+            "append_prefill_tps": {
+              "control_geomean_tps": 1132.602797630308,
+              "candidate_geomean_tps": 1140.9493152633906,
+              "ratio": 1.0073693245774649,
+              "gain_pct": 0.7369324577464864
+            },
+            "fresh_ordinary_decode_tps": {
+              "control_geomean_tps": 53.23460528641121,
+              "candidate_geomean_tps": 53.86999628735835,
+              "ratio": 1.011935676004896,
+              "gain_pct": 1.193567600489609
+            },
+            "append_ordinary_decode_tps": {
+              "control_geomean_tps": 53.999985185183164,
+              "candidate_geomean_tps": 54.69990859224538,
+              "ratio": 1.0129615481312069,
+              "gain_pct": 1.2961548131206868
+            },
+            "both_frontiers_ordinary_decode_geomean_tps": {
+              "control_geomean_tps": 53.61592950612045,
+              "candidate_geomean_tps": 54.2833664466667,
+              "ratio": 1.0124484821338415,
+              "gain_pct": 1.2448482133841532
+            }
+          }
+        },
+        {
+          "block": 2,
+          "order": "BAAB",
+          "runs": [
+            "perf-code-b2-B1",
+            "perf-code-b2-A1",
+            "perf-code-b2-A2",
+            "perf-code-b2-B2"
+          ],
+          "metrics": {
+            "fresh_prefill_tps": {
+              "control_geomean_tps": 1644.909819777364,
+              "candidate_geomean_tps": 1704.172625234896,
+              "ratio": 1.0360279966384742,
+              "gain_pct": 3.6027996638474225
+            },
+            "append_prefill_tps": {
+              "control_geomean_tps": 1120.072198833629,
+              "candidate_geomean_tps": 1144.2085732068258,
+              "ratio": 1.0215489451468671,
+              "gain_pct": 2.1548945146867116
+            },
+            "fresh_ordinary_decode_tps": {
+              "control_geomean_tps": 53.07999905802562,
+              "candidate_geomean_tps": 53.93471609269859,
+              "ratio": 1.0161024312328757,
+              "gain_pct": 1.6102431232875691
+            },
+            "append_ordinary_decode_tps": {
+              "control_geomean_tps": 53.9599073386899,
+              "candidate_geomean_tps": 54.68999908575609,
+              "ratio": 1.0135302631726852,
+              "gain_pct": 1.3530263172685242
+            },
+            "both_frontiers_ordinary_decode_geomean_tps": {
+              "control_geomean_tps": 53.518144873573576,
+              "candidate_geomean_tps": 54.31104467601594,
+              "ratio": 1.0148155322706989,
+              "gain_pct": 1.4815532270698872
+            }
+          }
+        }
+      ],
+      "summaries": {
+        "fresh_prefill_tps": {
+          "blocks": 2,
+          "aggregate_ratio": 1.0364493810564488,
+          "aggregate_gain_pct": 3.6449381056448793,
+          "block_gain_range_pct": [
+            3.6027996638474225,
+            3.6870936864413117
+          ],
+          "conditional_block_bootstrap_95_gain_pct": [
+            3.6059600469822373,
+            3.683932017881575
+          ],
+          "exact_ordered_bootstrap_draws": 4
+        },
+        "append_prefill_tps": {
+          "blocks": 2,
+          "aggregate_ratio": 1.0144343600723613,
+          "aggregate_gain_pct": 1.4434360072361319,
+          "block_gain_range_pct": [
+            0.7369324577464864,
+            2.1548945146867116
+          ],
+          "conditional_block_bootstrap_95_gain_pct": [
+            0.789920223958207,
+            2.101535126627918
+          ],
+          "exact_ordered_bootstrap_draws": 4
+        },
+        "fresh_ordinary_decode_tps": {
+          "blocks": 2,
+          "aggregate_ratio": 1.0140169133894457,
+          "aggregate_gain_pct": 1.4016913389445662,
+          "block_gain_range_pct": [
+            1.193567600489609,
+            1.6102431232875691
+          ],
+          "conditional_block_bootstrap_95_gain_pct": [
+            1.2091768808737413,
+            1.5946017394618428
+          ],
+          "exact_ordered_bootstrap_draws": 4
+        },
+        "append_ordinary_decode_tps": {
+          "blocks": 2,
+          "aggregate_ratio": 1.0132458657508714,
+          "aggregate_gain_pct": 1.3245865750871388,
+          "block_gain_range_pct": [
+            1.2961548131206868,
+            1.3530263172685242
+          ],
+          "conditional_block_bootstrap_95_gain_pct": [
+            1.2982871952681663,
+            1.3508933366049192
+          ],
+          "exact_ordered_bootstrap_draws": 4
+        },
+        "both_frontiers_ordinary_decode_geomean_tps": {
+          "blocks": 2,
+          "aggregate_ratio": 1.0136313162552326,
+          "aggregate_gain_pct": 1.3631316255232617,
+          "block_gain_range_pct": [
+            1.2448482133841532,
+            1.4815532270698872
+          ],
+          "conditional_block_bootstrap_95_gain_pct": [
+            1.2537194692945786,
+            1.4726716069538792
+          ],
+          "exact_ordered_bootstrap_draws": 4
+        }
+      },
+      "exactness": [
+        {
+          "run": "perf-code-b1-A1",
+          "reference": "perf-code-b1-A1",
+          "frontier": 16384,
+          "vocab": 248320,
+          "f32_sha256": "514082cf7a93c48dde34fcfed373f9c7dfb24d21476d8eab4c39f94f29bc7a09",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-code-b1-A1",
+          "reference": "perf-code-b1-A1",
+          "frontier": 16896,
+          "vocab": 248320,
+          "f32_sha256": "fa0fbeb2032f81ecebce9272949b4770e9078f600d2365d04a97e6ad45b5d2a8",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-code-b1-A2",
+          "reference": "perf-code-b1-A1",
+          "frontier": 16384,
+          "vocab": 248320,
+          "f32_sha256": "514082cf7a93c48dde34fcfed373f9c7dfb24d21476d8eab4c39f94f29bc7a09",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-code-b1-A2",
+          "reference": "perf-code-b1-A1",
+          "frontier": 16896,
+          "vocab": 248320,
+          "f32_sha256": "fa0fbeb2032f81ecebce9272949b4770e9078f600d2365d04a97e6ad45b5d2a8",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-code-b1-B1",
+          "reference": "perf-code-b1-A1",
+          "frontier": 16384,
+          "vocab": 248320,
+          "f32_sha256": "514082cf7a93c48dde34fcfed373f9c7dfb24d21476d8eab4c39f94f29bc7a09",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-code-b1-B1",
+          "reference": "perf-code-b1-A1",
+          "frontier": 16896,
+          "vocab": 248320,
+          "f32_sha256": "fa0fbeb2032f81ecebce9272949b4770e9078f600d2365d04a97e6ad45b5d2a8",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-code-b1-B2",
+          "reference": "perf-code-b1-A1",
+          "frontier": 16384,
+          "vocab": 248320,
+          "f32_sha256": "514082cf7a93c48dde34fcfed373f9c7dfb24d21476d8eab4c39f94f29bc7a09",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-code-b1-B2",
+          "reference": "perf-code-b1-A1",
+          "frontier": 16896,
+          "vocab": 248320,
+          "f32_sha256": "fa0fbeb2032f81ecebce9272949b4770e9078f600d2365d04a97e6ad45b5d2a8",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-code-b2-A1",
+          "reference": "perf-code-b1-A1",
+          "frontier": 16384,
+          "vocab": 248320,
+          "f32_sha256": "514082cf7a93c48dde34fcfed373f9c7dfb24d21476d8eab4c39f94f29bc7a09",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-code-b2-A1",
+          "reference": "perf-code-b1-A1",
+          "frontier": 16896,
+          "vocab": 248320,
+          "f32_sha256": "fa0fbeb2032f81ecebce9272949b4770e9078f600d2365d04a97e6ad45b5d2a8",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-code-b2-A2",
+          "reference": "perf-code-b1-A1",
+          "frontier": 16384,
+          "vocab": 248320,
+          "f32_sha256": "514082cf7a93c48dde34fcfed373f9c7dfb24d21476d8eab4c39f94f29bc7a09",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-code-b2-A2",
+          "reference": "perf-code-b1-A1",
+          "frontier": 16896,
+          "vocab": 248320,
+          "f32_sha256": "fa0fbeb2032f81ecebce9272949b4770e9078f600d2365d04a97e6ad45b5d2a8",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-code-b2-B1",
+          "reference": "perf-code-b1-A1",
+          "frontier": 16384,
+          "vocab": 248320,
+          "f32_sha256": "514082cf7a93c48dde34fcfed373f9c7dfb24d21476d8eab4c39f94f29bc7a09",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-code-b2-B1",
+          "reference": "perf-code-b1-A1",
+          "frontier": 16896,
+          "vocab": 248320,
+          "f32_sha256": "fa0fbeb2032f81ecebce9272949b4770e9078f600d2365d04a97e6ad45b5d2a8",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-code-b2-B2",
+          "reference": "perf-code-b1-A1",
+          "frontier": 16384,
+          "vocab": 248320,
+          "f32_sha256": "514082cf7a93c48dde34fcfed373f9c7dfb24d21476d8eab4c39f94f29bc7a09",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-code-b2-B2",
+          "reference": "perf-code-b1-A1",
+          "frontier": 16896,
+          "vocab": 248320,
+          "f32_sha256": "fa0fbeb2032f81ecebce9272949b4770e9078f600d2365d04a97e6ad45b5d2a8",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        }
+      ],
+      "all_f32_exact": true,
+      "all_generated_text_exact": true,
+      "rss_summary": {
+        "A": {
+          "sampled_run_max_rss_mib_range": [
+            91798.84375,
+            91799.0
+          ]
+        },
+        "B": {
+          "sampled_run_max_rss_mib_range": [
+            92051.765625,
+            92052.28125
+          ]
+        }
+      },
+      "cache_stats_ranges": {
+        "B": {
+          "clear_on_session_free": {
+            "min": 0,
+            "max": 0
+          },
+          "header_bytes": {
+            "min": 7384,
+            "max": 7384
+          },
+          "set_bytes": {
+            "min": 1376,
+            "max": 1376
+          },
+          "mapped_bytes": {
+            "min": 268419072,
+            "max": 268419072
+          },
+          "allocated_bytes": {
+            "min": 268419088,
+            "max": 268419088
+          },
+          "refreshes": {
+            "min": 324,
+            "max": 324
+          },
+          "generation": {
+            "min": 1,
+            "max": 1
+          },
+          "stale_fills": {
+            "min": 0,
+            "max": 0
+          },
+          "hits": {
+            "min": 204287,
+            "max": 204288
+          },
+          "fills": {
+            "min": 68992,
+            "max": 68993
+          },
+          "explicit_clears": {
+            "min": 0,
+            "max": 0
+          },
+          "owner_metadata_bytes": {
+            "min": 16,
+            "max": 16
+          },
+          "slots": {
+            "min": 780264,
+            "max": 780264
+          },
+          "misses": {
+            "min": 68992,
+            "max": 68993
+          },
+          "sets": {
+            "min": 195066,
+            "max": 195066
+          },
+          "evictions": {
+            "min": 43,
+            "max": 44
+          },
+          "invalidations": {
+            "min": 0,
+            "max": 0
+          }
+        }
+      },
+      "runs": [
+        {
+          "name": "perf-code-b1-A1",
+          "corpus": "code",
+          "block": 1,
+          "arm": "A",
+          "rep": 1,
+          "metrics": {
+            "fresh_prefill_tps": 1635.63,
+            "append_prefill_tps": 1123.46,
+            "fresh_ordinary_decode_tps": 53.03,
+            "append_ordinary_decode_tps": 54.04,
+            "both_frontiers_ordinary_decode_geomean_tps": 53.53261809401815
+          },
+          "measured_generated_tokens": [
+            64,
+            64
+          ],
+          "binary_sha256": "686aad1c4ba7ba3f92355be257b9f8e497b5de406f7e5d3c978d8d1f74077ef2",
+          "fixture_sha256": "373b795376b1a9cdc636bf5497fb036907235fd4df8a46b2d6199829e718d753",
+          "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+          "head": "257e18c80624abdf2d672ffec881f558dd35f509",
+          "command_mtime_ns": 1791558618680107916,
+          "sampled_rss_mib_range": [
+            5.578125,
+            91799.0
+          ],
+          "cache_stats": null,
+          "generated_text": {
+            "16384": {
+              "utf8_sha256": "39054ae2610f45e63fdffa0b6795aee0028661207ac0053c2a22cf3a012ea3e4",
+              "text": "808, 0x0819082b08081908,\n    0x0819082b08190808, 0x0819082b1908080"
+            },
+            "16896": {
+              "utf8_sha256": "0ae0192400ea40854e076e4fb13ad31c3629b3e7af905fcdff5f0b55dd88fe43",
+              "text": "908,\n    0x082b080819190808, 0x082b08082b080808, 0x082b08082b08191"
+            }
+          }
+        },
+        {
+          "name": "perf-code-b1-A2",
+          "corpus": "code",
+          "block": 1,
+          "arm": "A",
+          "rep": 2,
+          "metrics": {
+            "fresh_prefill_tps": 1641.51,
+            "append_prefill_tps": 1141.82,
+            "fresh_ordinary_decode_tps": 53.44,
+            "append_ordinary_decode_tps": 53.96,
+            "both_frontiers_ordinary_decode_geomean_tps": 53.69937057359238
+          },
+          "measured_generated_tokens": [
+            64,
+            64
+          ],
+          "binary_sha256": "686aad1c4ba7ba3f92355be257b9f8e497b5de406f7e5d3c978d8d1f74077ef2",
+          "fixture_sha256": "373b795376b1a9cdc636bf5497fb036907235fd4df8a46b2d6199829e718d753",
+          "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+          "head": "257e18c80624abdf2d672ffec881f558dd35f509",
+          "command_mtime_ns": 1791558710967271129,
+          "sampled_rss_mib_range": [
+            4.59375,
+            91798.890625
+          ],
+          "cache_stats": null,
+          "generated_text": {
+            "16384": {
+              "utf8_sha256": "39054ae2610f45e63fdffa0b6795aee0028661207ac0053c2a22cf3a012ea3e4",
+              "text": "808, 0x0819082b08081908,\n    0x0819082b08190808, 0x0819082b1908080"
+            },
+            "16896": {
+              "utf8_sha256": "0ae0192400ea40854e076e4fb13ad31c3629b3e7af905fcdff5f0b55dd88fe43",
+              "text": "908,\n    0x082b080819190808, 0x082b08082b080808, 0x082b08082b08191"
+            }
+          }
+        },
+        {
+          "name": "perf-code-b1-B1",
+          "corpus": "code",
+          "block": 1,
+          "arm": "B",
+          "rep": 1,
+          "metrics": {
+            "fresh_prefill_tps": 1694.07,
+            "append_prefill_tps": 1139.7,
+            "fresh_ordinary_decode_tps": 53.85,
+            "append_ordinary_decode_tps": 54.6,
+            "both_frontiers_ordinary_decode_geomean_tps": 54.22370330399798
+          },
+          "measured_generated_tokens": [
+            64,
+            64
+          ],
+          "binary_sha256": "57ac11ae04947842e04047caa0ac3ff0491bcaf090fbb40daa14fb891919a71e",
+          "fixture_sha256": "373b795376b1a9cdc636bf5497fb036907235fd4df8a46b2d6199829e718d753",
+          "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+          "head": "257e18c80624abdf2d672ffec881f558dd35f509",
+          "command_mtime_ns": 1791558650121930100,
+          "sampled_rss_mib_range": [
+            5.078125,
+            92052.28125
+          ],
+          "cache_stats": {
+            "generation": 1,
+            "allocated_bytes": 268419088,
+            "mapped_bytes": 268419072,
+            "owner_metadata_bytes": 16,
+            "header_bytes": 7384,
+            "set_bytes": 1376,
+            "sets": 195066,
+            "slots": 780264,
+            "hits": 204288,
+            "misses": 68992,
+            "fills": 68992,
+            "evictions": 43,
+            "stale_fills": 0,
+            "refreshes": 324,
+            "invalidations": 0,
+            "explicit_clears": 0,
+            "clear_on_session_free": 0
+          },
+          "generated_text": {
+            "16384": {
+              "utf8_sha256": "39054ae2610f45e63fdffa0b6795aee0028661207ac0053c2a22cf3a012ea3e4",
+              "text": "808, 0x0819082b08081908,\n    0x0819082b08190808, 0x0819082b1908080"
+            },
+            "16896": {
+              "utf8_sha256": "0ae0192400ea40854e076e4fb13ad31c3629b3e7af905fcdff5f0b55dd88fe43",
+              "text": "908,\n    0x082b080819190808, 0x082b08082b080808, 0x082b08082b08191"
+            }
+          }
+        },
+        {
+          "name": "perf-code-b1-B2",
+          "corpus": "code",
+          "block": 1,
+          "arm": "B",
+          "rep": 2,
+          "metrics": {
+            "fresh_prefill_tps": 1703.91,
+            "append_prefill_tps": 1142.2,
+            "fresh_ordinary_decode_tps": 53.89,
+            "append_ordinary_decode_tps": 54.8,
+            "both_frontiers_ordinary_decode_geomean_tps": 54.34309523757366
+          },
+          "measured_generated_tokens": [
+            64,
+            64
+          ],
+          "binary_sha256": "57ac11ae04947842e04047caa0ac3ff0491bcaf090fbb40daa14fb891919a71e",
+          "fixture_sha256": "373b795376b1a9cdc636bf5497fb036907235fd4df8a46b2d6199829e718d753",
+          "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+          "head": "257e18c80624abdf2d672ffec881f558dd35f509",
+          "command_mtime_ns": 1791558680537726237,
+          "sampled_rss_mib_range": [
+            5.046875,
+            92051.875
+          ],
+          "cache_stats": {
+            "generation": 1,
+            "allocated_bytes": 268419088,
+            "mapped_bytes": 268419072,
+            "owner_metadata_bytes": 16,
+            "header_bytes": 7384,
+            "set_bytes": 1376,
+            "sets": 195066,
+            "slots": 780264,
+            "hits": 204288,
+            "misses": 68992,
+            "fills": 68992,
+            "evictions": 43,
+            "stale_fills": 0,
+            "refreshes": 324,
+            "invalidations": 0,
+            "explicit_clears": 0,
+            "clear_on_session_free": 0
+          },
+          "generated_text": {
+            "16384": {
+              "utf8_sha256": "39054ae2610f45e63fdffa0b6795aee0028661207ac0053c2a22cf3a012ea3e4",
+              "text": "808, 0x0819082b08081908,\n    0x0819082b08190808, 0x0819082b1908080"
+            },
+            "16896": {
+              "utf8_sha256": "0ae0192400ea40854e076e4fb13ad31c3629b3e7af905fcdff5f0b55dd88fe43",
+              "text": "908,\n    0x082b080819190808, 0x082b08082b080808, 0x082b08082b08191"
+            }
+          }
+        },
+        {
+          "name": "perf-code-b2-A1",
+          "corpus": "code",
+          "block": 2,
+          "arm": "A",
+          "rep": 1,
+          "metrics": {
+            "fresh_prefill_tps": 1644.14,
+            "append_prefill_tps": 1122.58,
+            "fresh_ordinary_decode_tps": 53.09,
+            "append_ordinary_decode_tps": 53.86,
+            "both_frontiers_ordinary_decode_geomean_tps": 53.473614054036034
+          },
+          "measured_generated_tokens": [
+            64,
+            64
+          ],
+          "binary_sha256": "686aad1c4ba7ba3f92355be257b9f8e497b5de406f7e5d3c978d8d1f74077ef2",
+          "fixture_sha256": "373b795376b1a9cdc636bf5497fb036907235fd4df8a46b2d6199829e718d753",
+          "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+          "head": "257e18c80624abdf2d672ffec881f558dd35f509",
+          "command_mtime_ns": 1791558772841293115,
+          "sampled_rss_mib_range": [
+            5.734375,
+            91798.84375
+          ],
+          "cache_stats": null,
+          "generated_text": {
+            "16384": {
+              "utf8_sha256": "39054ae2610f45e63fdffa0b6795aee0028661207ac0053c2a22cf3a012ea3e4",
+              "text": "808, 0x0819082b08081908,\n    0x0819082b08190808, 0x0819082b1908080"
+            },
+            "16896": {
+              "utf8_sha256": "0ae0192400ea40854e076e4fb13ad31c3629b3e7af905fcdff5f0b55dd88fe43",
+              "text": "908,\n    0x082b080819190808, 0x082b08082b080808, 0x082b08082b08191"
+            }
+          }
+        },
+        {
+          "name": "perf-code-b2-A2",
+          "corpus": "code",
+          "block": 2,
+          "arm": "A",
+          "rep": 2,
+          "metrics": {
+            "fresh_prefill_tps": 1645.68,
+            "append_prefill_tps": 1117.57,
+            "fresh_ordinary_decode_tps": 53.07,
+            "append_ordinary_decode_tps": 54.06,
+            "both_frontiers_ordinary_decode_geomean_tps": 53.5627127767069
+          },
+          "measured_generated_tokens": [
+            64,
+            64
+          ],
+          "binary_sha256": "686aad1c4ba7ba3f92355be257b9f8e497b5de406f7e5d3c978d8d1f74077ef2",
+          "fixture_sha256": "373b795376b1a9cdc636bf5497fb036907235fd4df8a46b2d6199829e718d753",
+          "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+          "head": "257e18c80624abdf2d672ffec881f558dd35f509",
+          "command_mtime_ns": 1791558804281760469,
+          "sampled_rss_mib_range": [
+            5.875,
+            91798.890625
+          ],
+          "cache_stats": null,
+          "generated_text": {
+            "16384": {
+              "utf8_sha256": "39054ae2610f45e63fdffa0b6795aee0028661207ac0053c2a22cf3a012ea3e4",
+              "text": "808, 0x0819082b08081908,\n    0x0819082b08190808, 0x0819082b1908080"
+            },
+            "16896": {
+              "utf8_sha256": "0ae0192400ea40854e076e4fb13ad31c3629b3e7af905fcdff5f0b55dd88fe43",
+              "text": "908,\n    0x082b080819190808, 0x082b08082b080808, 0x082b08082b08191"
+            }
+          }
+        },
+        {
+          "name": "perf-code-b2-B1",
+          "corpus": "code",
+          "block": 2,
+          "arm": "B",
+          "rep": 1,
+          "metrics": {
+            "fresh_prefill_tps": 1707.02,
+            "append_prefill_tps": 1148.05,
+            "fresh_ordinary_decode_tps": 54.11,
+            "append_ordinary_decode_tps": 54.7,
+            "both_frontiers_ordinary_decode_geomean_tps": 54.40420020549883
+          },
+          "measured_generated_tokens": [
+            64,
+            64
+          ],
+          "binary_sha256": "57ac11ae04947842e04047caa0ac3ff0491bcaf090fbb40daa14fb891919a71e",
+          "fixture_sha256": "373b795376b1a9cdc636bf5497fb036907235fd4df8a46b2d6199829e718d753",
+          "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+          "head": "257e18c80624abdf2d672ffec881f558dd35f509",
+          "command_mtime_ns": 1791558742391947776,
+          "sampled_rss_mib_range": [
+            5.59375,
+            92051.765625
+          ],
+          "cache_stats": {
+            "generation": 1,
+            "allocated_bytes": 268419088,
+            "mapped_bytes": 268419072,
+            "owner_metadata_bytes": 16,
+            "header_bytes": 7384,
+            "set_bytes": 1376,
+            "sets": 195066,
+            "slots": 780264,
+            "hits": 204287,
+            "misses": 68993,
+            "fills": 68993,
+            "evictions": 44,
+            "stale_fills": 0,
+            "refreshes": 324,
+            "invalidations": 0,
+            "explicit_clears": 0,
+            "clear_on_session_free": 0
+          },
+          "generated_text": {
+            "16384": {
+              "utf8_sha256": "39054ae2610f45e63fdffa0b6795aee0028661207ac0053c2a22cf3a012ea3e4",
+              "text": "808, 0x0819082b08081908,\n    0x0819082b08190808, 0x0819082b1908080"
+            },
+            "16896": {
+              "utf8_sha256": "0ae0192400ea40854e076e4fb13ad31c3629b3e7af905fcdff5f0b55dd88fe43",
+              "text": "908,\n    0x082b080819190808, 0x082b08082b080808, 0x082b08082b08191"
+            }
+          }
+        },
+        {
+          "name": "perf-code-b2-B2",
+          "corpus": "code",
+          "block": 2,
+          "arm": "B",
+          "rep": 2,
+          "metrics": {
+            "fresh_prefill_tps": 1701.33,
+            "append_prefill_tps": 1140.38,
+            "fresh_ordinary_decode_tps": 53.76,
+            "append_ordinary_decode_tps": 54.68,
+            "both_frontiers_ordinary_decode_geomean_tps": 54.21804865540626
+          },
+          "measured_generated_tokens": [
+            64,
+            64
+          ],
+          "binary_sha256": "57ac11ae04947842e04047caa0ac3ff0491bcaf090fbb40daa14fb891919a71e",
+          "fixture_sha256": "373b795376b1a9cdc636bf5497fb036907235fd4df8a46b2d6199829e718d753",
+          "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+          "head": "257e18c80624abdf2d672ffec881f558dd35f509",
+          "command_mtime_ns": 1791558835742212686,
+          "sampled_rss_mib_range": [
+            5.171875,
+            92051.859375
+          ],
+          "cache_stats": {
+            "generation": 1,
+            "allocated_bytes": 268419088,
+            "mapped_bytes": 268419072,
+            "owner_metadata_bytes": 16,
+            "header_bytes": 7384,
+            "set_bytes": 1376,
+            "sets": 195066,
+            "slots": 780264,
+            "hits": 204288,
+            "misses": 68992,
+            "fills": 68992,
+            "evictions": 43,
+            "stale_fills": 0,
+            "refreshes": 324,
+            "invalidations": 0,
+            "explicit_clears": 0,
+            "clear_on_session_free": 0
+          },
+          "generated_text": {
+            "16384": {
+              "utf8_sha256": "39054ae2610f45e63fdffa0b6795aee0028661207ac0053c2a22cf3a012ea3e4",
+              "text": "808, 0x0819082b08081908,\n    0x0819082b08190808, 0x0819082b1908080"
+            },
+            "16896": {
+              "utf8_sha256": "0ae0192400ea40854e076e4fb13ad31c3629b3e7af905fcdff5f0b55dd88fe43",
+              "text": "908,\n    0x082b080819190808, 0x082b08082b080808, 0x082b08082b08191"
+            }
+          }
+        }
+      ]
+    },
+    "text": {
+      "expected_blocks": 4,
+      "complete_blocks": 4,
+      "campaign_complete": true,
+      "incomplete_blocks": [],
+      "blocks": [
+        {
+          "block": 1,
+          "order": "ABBA",
+          "runs": [
+            "perf-text-b1-A1",
+            "perf-text-b1-B1",
+            "perf-text-b1-B2",
+            "perf-text-b1-A2"
+          ],
+          "metrics": {
+            "fresh_prefill_tps": {
+              "control_geomean_tps": 1578.2245961839524,
+              "candidate_geomean_tps": 1585.292269141561,
+              "ratio": 1.0044782428145511,
+              "gain_pct": 0.44782428145511144
+            },
+            "append_prefill_tps": {
+              "control_geomean_tps": 1030.614584895828,
+              "candidate_geomean_tps": 1102.4344534710442,
+              "ratio": 1.0696864469296012,
+              "gain_pct": 6.968644692960124
+            },
+            "fresh_ordinary_decode_tps": {
+              "control_geomean_tps": 53.20984119502705,
+              "candidate_geomean_tps": 52.384994034551546,
+              "ratio": 0.9844982217208234,
+              "gain_pct": -1.5501778279176648
+            },
+            "append_ordinary_decode_tps": {
+              "control_geomean_tps": 53.904947824851845,
+              "candidate_geomean_tps": 53.4999915887844,
+              "ratio": 0.9924875869023521,
+              "gain_pct": -0.7512413097647941
+            },
+            "both_frontiers_ordinary_decode_geomean_tps": {
+              "control_geomean_tps": 53.556266798448384,
+              "candidate_geomean_tps": 52.93955742379252,
+              "ratio": 0.9884848326531652,
+              "gain_pct": -1.1515167346834776
+            }
+          }
+        },
+        {
+          "block": 2,
+          "order": "BAAB",
+          "runs": [
+            "perf-text-b2-B1",
+            "perf-text-b2-A1",
+            "perf-text-b2-A2",
+            "perf-text-b2-B2"
+          ],
+          "metrics": {
+            "fresh_prefill_tps": {
+              "control_geomean_tps": 1604.9372334144407,
+              "candidate_geomean_tps": 1698.206077482942,
+              "ratio": 1.0581137019733011,
+              "gain_pct": 5.811370197330112
+            },
+            "append_prefill_tps": {
+              "control_geomean_tps": 1034.5732091060547,
+              "candidate_geomean_tps": 1140.879420403401,
+              "ratio": 1.102753686603969,
+              "gain_pct": 10.27536866039691
+            },
+            "fresh_ordinary_decode_tps": {
+              "control_geomean_tps": 53.40996629843534,
+              "candidate_geomean_tps": 52.554997859385374,
+              "ratio": 0.9839923426599313,
+              "gain_pct": -1.6007657340068704
+            },
+            "append_ordinary_decode_tps": {
+              "control_geomean_tps": 53.85499419738154,
+              "candidate_geomean_tps": 53.71992460903124,
+              "ratio": 0.9974919765499322,
+              "gain_pct": -0.2508023450067842
+            },
+            "both_frontiers_ordinary_decode_geomean_tps": {
+              "control_geomean_tps": 53.63201865569278,
+              "candidate_geomean_tps": 53.13426881809873,
+              "ratio": 0.9907191664593215,
+              "gain_pct": -0.9280833540678546
+            }
+          }
+        },
+        {
+          "block": 3,
+          "order": "ABBA",
+          "runs": [
+            "perf-text-b3-A1",
+            "perf-text-b3-B1",
+            "perf-text-b3-B2",
+            "perf-text-b3-A2"
+          ],
+          "metrics": {
+            "fresh_prefill_tps": {
+              "control_geomean_tps": 1611.9649934784572,
+              "candidate_geomean_tps": 1698.569255815022,
+              "ratio": 1.053725895219152,
+              "gain_pct": 5.372589521915194
+            },
+            "append_prefill_tps": {
+              "control_geomean_tps": 1047.8930436356566,
+              "candidate_geomean_tps": 1145.2439320075,
+              "ratio": 1.0929015503663286,
+              "gain_pct": 9.290155036632864
+            },
+            "fresh_ordinary_decode_tps": {
+              "control_geomean_tps": 53.11920839018594,
+              "candidate_geomean_tps": 52.85499787153529,
+              "ratio": 0.9950260832821548,
+              "gain_pct": -0.4973916717845195
+            },
+            "append_ordinary_decode_tps": {
+              "control_geomean_tps": 53.71916231662591,
+              "candidate_geomean_tps": 54.13494804652538,
+              "ratio": 1.0077399890833887,
+              "gain_pct": 0.7739989083388688
+            },
+            "both_frontiers_ordinary_decode_geomean_tps": {
+              "control_geomean_tps": 53.41834308215742,
+              "candidate_geomean_tps": 53.491144722979826,
+              "ratio": 1.001362858460631,
+              "gain_pct": 0.1362858460630889
+            }
+          }
+        },
+        {
+          "block": 4,
+          "order": "BAAB",
+          "runs": [
+            "perf-text-b4-B1",
+            "perf-text-b4-A1",
+            "perf-text-b4-A2",
+            "perf-text-b4-B2"
+          ],
+          "metrics": {
+            "fresh_prefill_tps": {
+              "control_geomean_tps": 1612.849925566541,
+              "candidate_geomean_tps": 1706.5591432763174,
+              "ratio": 1.0581016350153343,
+              "gain_pct": 5.810163501533427
+            },
+            "append_prefill_tps": {
+              "control_geomean_tps": 1034.6648289180412,
+              "candidate_geomean_tps": 1143.3799300320088,
+              "ratio": 1.1050727714671156,
+              "gain_pct": 10.507277146711559
+            },
+            "fresh_ordinary_decode_tps": {
+              "control_geomean_tps": 53.374994145198734,
+              "candidate_geomean_tps": 52.5099533421998,
+              "ratio": 0.9837931447702698,
+              "gain_pct": -1.62068552297302
+            },
+            "append_ordinary_decode_tps": {
+              "control_geomean_tps": 54.039999074759436,
+              "candidate_geomean_tps": 53.549991596638016,
+              "ratio": 0.990932503950573,
+              "gain_pct": -0.9067496049427026
+            },
+            "both_frontiers_ordinary_decode_geomean_tps": {
+              "control_geomean_tps": 53.70646734073866,
+              "candidate_geomean_tps": 53.02742271895413,
+              "ratio": 0.9873563714873227,
+              "gain_pct": -1.2643628512677307
+            }
+          }
+        }
+      ],
+      "summaries": {
+        "fresh_prefill_tps": {
+          "blocks": 4,
+          "aggregate_ratio": 1.0433547023831473,
+          "aggregate_gain_pct": 4.335470238314731,
+          "block_gain_range_pct": [
+            0.44782428145511144,
+            5.811370197330112
+          ],
+          "conditional_block_bootstrap_95_gain_pct": [
+            1.7623779990595168,
+            5.810766847711579
+          ],
+          "exact_ordered_bootstrap_draws": 256
+        },
+        "append_prefill_tps": {
+          "blocks": 4,
+          "aggregate_ratio": 1.092513300732053,
+          "aggregate_gain_pct": 9.25133007320531,
+          "block_gain_range_pct": [
+            6.968644692960124,
+            10.507277146711559
+          ],
+          "conditional_block_bootstrap_95_gain_pct": [
+            7.785911702679216,
+            10.39126200479037
+          ],
+          "exact_ordered_bootstrap_draws": 256
+        },
+        "fresh_ordinary_decode_tps": {
+          "blocks": 4,
+          "aggregate_ratio": 0.9868161036577667,
+          "aggregate_gain_pct": -1.318389634223327,
+          "block_gain_range_pct": [
+            -1.62068552297302,
+            -0.4973916717845195
+          ],
+          "conditional_block_bootstrap_95_gain_pct": [
+            -1.6107261326073874,
+            -0.7743897141059941
+          ],
+          "exact_ordered_bootstrap_draws": 256
+        },
+        "append_ordinary_decode_tps": {
+          "blocks": 4,
+          "aggregate_ratio": 0.9971414399423767,
+          "aggregate_gain_pct": -0.2858560057623305,
+          "block_gain_range_pct": [
+            -0.9067496049427026,
+            0.7739989083388688
+          ],
+          "conditional_block_bootstrap_95_gain_pct": [
+            -0.8290259385837384,
+            0.3905053357105004
+          ],
+          "exact_ordered_bootstrap_draws": 256
+        },
+        "both_frontiers_ordinary_decode_geomean_tps": {
+          "blocks": 4,
+          "aggregate_ratio": 0.9919653373780916,
+          "aggregate_gain_pct": -0.8034662621908439,
+          "block_gain_range_pct": [
+            -1.2643628512677307,
+            0.1362858460630889
+          ],
+          "conditional_block_bootstrap_95_gain_pct": [
+            -1.207955905412983,
+            -0.18722921836134
+          ],
+          "exact_ordered_bootstrap_draws": 256
+        }
+      },
+      "exactness": [
+        {
+          "run": "perf-text-b1-A1",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16384,
+          "vocab": 248320,
+          "f32_sha256": "9af9b045ab840b87e427acfb7c5ccdfcd0ede73e9ed95b31b7121cd0c668761f",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b1-A1",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16896,
+          "vocab": 248320,
+          "f32_sha256": "622420f939c2871e744b48ba914c35eb6acfb72dd11c74185748993d7b90f466",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b1-A2",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16384,
+          "vocab": 248320,
+          "f32_sha256": "9af9b045ab840b87e427acfb7c5ccdfcd0ede73e9ed95b31b7121cd0c668761f",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b1-A2",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16896,
+          "vocab": 248320,
+          "f32_sha256": "622420f939c2871e744b48ba914c35eb6acfb72dd11c74185748993d7b90f466",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b1-B1",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16384,
+          "vocab": 248320,
+          "f32_sha256": "9af9b045ab840b87e427acfb7c5ccdfcd0ede73e9ed95b31b7121cd0c668761f",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b1-B1",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16896,
+          "vocab": 248320,
+          "f32_sha256": "622420f939c2871e744b48ba914c35eb6acfb72dd11c74185748993d7b90f466",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b1-B2",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16384,
+          "vocab": 248320,
+          "f32_sha256": "9af9b045ab840b87e427acfb7c5ccdfcd0ede73e9ed95b31b7121cd0c668761f",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b1-B2",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16896,
+          "vocab": 248320,
+          "f32_sha256": "622420f939c2871e744b48ba914c35eb6acfb72dd11c74185748993d7b90f466",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b2-A1",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16384,
+          "vocab": 248320,
+          "f32_sha256": "9af9b045ab840b87e427acfb7c5ccdfcd0ede73e9ed95b31b7121cd0c668761f",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b2-A1",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16896,
+          "vocab": 248320,
+          "f32_sha256": "622420f939c2871e744b48ba914c35eb6acfb72dd11c74185748993d7b90f466",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b2-A2",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16384,
+          "vocab": 248320,
+          "f32_sha256": "9af9b045ab840b87e427acfb7c5ccdfcd0ede73e9ed95b31b7121cd0c668761f",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b2-A2",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16896,
+          "vocab": 248320,
+          "f32_sha256": "622420f939c2871e744b48ba914c35eb6acfb72dd11c74185748993d7b90f466",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b2-B1",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16384,
+          "vocab": 248320,
+          "f32_sha256": "9af9b045ab840b87e427acfb7c5ccdfcd0ede73e9ed95b31b7121cd0c668761f",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b2-B1",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16896,
+          "vocab": 248320,
+          "f32_sha256": "622420f939c2871e744b48ba914c35eb6acfb72dd11c74185748993d7b90f466",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b2-B2",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16384,
+          "vocab": 248320,
+          "f32_sha256": "9af9b045ab840b87e427acfb7c5ccdfcd0ede73e9ed95b31b7121cd0c668761f",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b2-B2",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16896,
+          "vocab": 248320,
+          "f32_sha256": "622420f939c2871e744b48ba914c35eb6acfb72dd11c74185748993d7b90f466",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b3-A1",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16384,
+          "vocab": 248320,
+          "f32_sha256": "9af9b045ab840b87e427acfb7c5ccdfcd0ede73e9ed95b31b7121cd0c668761f",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b3-A1",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16896,
+          "vocab": 248320,
+          "f32_sha256": "622420f939c2871e744b48ba914c35eb6acfb72dd11c74185748993d7b90f466",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b3-A2",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16384,
+          "vocab": 248320,
+          "f32_sha256": "9af9b045ab840b87e427acfb7c5ccdfcd0ede73e9ed95b31b7121cd0c668761f",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b3-A2",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16896,
+          "vocab": 248320,
+          "f32_sha256": "622420f939c2871e744b48ba914c35eb6acfb72dd11c74185748993d7b90f466",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b3-B1",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16384,
+          "vocab": 248320,
+          "f32_sha256": "9af9b045ab840b87e427acfb7c5ccdfcd0ede73e9ed95b31b7121cd0c668761f",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b3-B1",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16896,
+          "vocab": 248320,
+          "f32_sha256": "622420f939c2871e744b48ba914c35eb6acfb72dd11c74185748993d7b90f466",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b3-B2",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16384,
+          "vocab": 248320,
+          "f32_sha256": "9af9b045ab840b87e427acfb7c5ccdfcd0ede73e9ed95b31b7121cd0c668761f",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b3-B2",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16896,
+          "vocab": 248320,
+          "f32_sha256": "622420f939c2871e744b48ba914c35eb6acfb72dd11c74185748993d7b90f466",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b4-A1",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16384,
+          "vocab": 248320,
+          "f32_sha256": "9af9b045ab840b87e427acfb7c5ccdfcd0ede73e9ed95b31b7121cd0c668761f",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b4-A1",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16896,
+          "vocab": 248320,
+          "f32_sha256": "622420f939c2871e744b48ba914c35eb6acfb72dd11c74185748993d7b90f466",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b4-A2",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16384,
+          "vocab": 248320,
+          "f32_sha256": "9af9b045ab840b87e427acfb7c5ccdfcd0ede73e9ed95b31b7121cd0c668761f",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b4-A2",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16896,
+          "vocab": 248320,
+          "f32_sha256": "622420f939c2871e744b48ba914c35eb6acfb72dd11c74185748993d7b90f466",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b4-B1",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16384,
+          "vocab": 248320,
+          "f32_sha256": "9af9b045ab840b87e427acfb7c5ccdfcd0ede73e9ed95b31b7121cd0c668761f",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b4-B1",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16896,
+          "vocab": 248320,
+          "f32_sha256": "622420f939c2871e744b48ba914c35eb6acfb72dd11c74185748993d7b90f466",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b4-B2",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16384,
+          "vocab": 248320,
+          "f32_sha256": "9af9b045ab840b87e427acfb7c5ccdfcd0ede73e9ed95b31b7121cd0c668761f",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        },
+        {
+          "run": "perf-text-b4-B2",
+          "reference": "perf-text-b1-A1",
+          "frontier": 16896,
+          "vocab": 248320,
+          "f32_sha256": "622420f939c2871e744b48ba914c35eb6acfb72dd11c74185748993d7b90f466",
+          "f32_exact": true,
+          "generated_text_present": true,
+          "generated_text_exact": true
+        }
+      ],
+      "all_f32_exact": true,
+      "all_generated_text_exact": true,
+      "rss_summary": {
+        "A": {
+          "sampled_run_max_rss_mib_range": [
+            91792.109375,
+            91792.90625
+          ]
+        },
+        "B": {
+          "sampled_run_max_rss_mib_range": [
+            92047.96875,
+            92048.484375
+          ]
+        }
+      },
+      "cache_stats_ranges": {
+        "B": {
+          "clear_on_session_free": {
+            "min": 0,
+            "max": 0
+          },
+          "header_bytes": {
+            "min": 7384,
+            "max": 7384
+          },
+          "set_bytes": {
+            "min": 1376,
+            "max": 1376
+          },
+          "mapped_bytes": {
+            "min": 268419072,
+            "max": 268419072
+          },
+          "allocated_bytes": {
+            "min": 268419088,
+            "max": 268419088
+          },
+          "refreshes": {
+            "min": 324,
+            "max": 324
+          },
+          "generation": {
+            "min": 1,
+            "max": 1
+          },
+          "stale_fills": {
+            "min": 0,
+            "max": 0
+          },
+          "hits": {
+            "min": 301771,
+            "max": 301776
+          },
+          "fills": {
+            "min": 222894,
+            "max": 222899
+          },
+          "explicit_clears": {
+            "min": 0,
+            "max": 0
+          },
+          "owner_metadata_bytes": {
+            "min": 16,
+            "max": 16
+          },
+          "slots": {
+            "min": 780264,
+            "max": 780264
+          },
+          "misses": {
+            "min": 222894,
+            "max": 222899
+          },
+          "sets": {
+            "min": 195066,
+            "max": 195066
+          },
+          "evictions": {
+            "min": 6913,
+            "max": 6918
+          },
+          "invalidations": {
+            "min": 0,
+            "max": 0
+          }
+        }
+      },
+      "runs": [
+        {
+          "name": "perf-text-b1-A1",
+          "corpus": "text",
+          "block": 1,
+          "arm": "A",
+          "rep": 1,
+          "metrics": {
+            "fresh_prefill_tps": 1582.36,
+            "append_prefill_tps": 1031.54,
+            "fresh_ordinary_decode_tps": 53.34,
+            "append_ordinary_decode_tps": 53.98,
+            "both_frontiers_ordinary_decode_geomean_tps": 53.65904583572093
+          },
+          "measured_generated_tokens": [
+            64,
+            64
+          ],
+          "binary_sha256": "686aad1c4ba7ba3f92355be257b9f8e497b5de406f7e5d3c978d8d1f74077ef2",
+          "fixture_sha256": "f53e0d80cb2d4492d24ebd63c7000c397b16ae70f9bf09b3763e5d8323ec209f",
+          "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+          "head": "257e18c80624abdf2d672ffec881f558dd35f509",
+          "command_mtime_ns": 1791558114665418377,
+          "sampled_rss_mib_range": [
+            5.21875,
+            91792.109375
+          ],
+          "cache_stats": null,
+          "generated_text": {
+            "16384": {
+              "utf8_sha256": "a667199c78ef58e28797077d401d6e33337ecfe35de4db1f85c47e4f2687691c",
+              "text": " che veniva dalla parte della casa, e mut\u00f2 pensiero.\n\nPerpetua, che sapeva tutto, e che, per conseguenza, non poteva\nguardare, senza compassione, il povero Renzo, gli si fece incontro,\ne, con un fare pi\u00f9 affettuoso che mai,"
+            },
+            "16896": {
+              "utf8_sha256": "b2633161205043201bb8de571ef15eaca7df075d4c889bdd30f4f29fd0560705",
+              "text": " prepotenti, che....\u00bb\n\n\u00abChe cosa? che cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto. Ma, se non altro, c'\u00e8 pure di quelli che\nnon vogliono esser contrariati, che....\u00bb\n\n\u00abChe cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto"
+            }
+          }
+        },
+        {
+          "name": "perf-text-b1-A2",
+          "corpus": "text",
+          "block": 1,
+          "arm": "A",
+          "rep": 2,
+          "metrics": {
+            "fresh_prefill_tps": 1574.1,
+            "append_prefill_tps": 1029.69,
+            "fresh_ordinary_decode_tps": 53.08,
+            "append_ordinary_decode_tps": 53.83,
+            "both_frontiers_ordinary_decode_geomean_tps": 53.45368462510324
+          },
+          "measured_generated_tokens": [
+            64,
+            64
+          ],
+          "binary_sha256": "686aad1c4ba7ba3f92355be257b9f8e497b5de406f7e5d3c978d8d1f74077ef2",
+          "fixture_sha256": "f53e0d80cb2d4492d24ebd63c7000c397b16ae70f9bf09b3763e5d8323ec209f",
+          "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+          "head": "257e18c80624abdf2d672ffec881f558dd35f509",
+          "command_mtime_ns": 1791558210027846322,
+          "sampled_rss_mib_range": [
+            5.546875,
+            91792.71875
+          ],
+          "cache_stats": null,
+          "generated_text": {
+            "16384": {
+              "utf8_sha256": "a667199c78ef58e28797077d401d6e33337ecfe35de4db1f85c47e4f2687691c",
+              "text": " che veniva dalla parte della casa, e mut\u00f2 pensiero.\n\nPerpetua, che sapeva tutto, e che, per conseguenza, non poteva\nguardare, senza compassione, il povero Renzo, gli si fece incontro,\ne, con un fare pi\u00f9 affettuoso che mai,"
+            },
+            "16896": {
+              "utf8_sha256": "b2633161205043201bb8de571ef15eaca7df075d4c889bdd30f4f29fd0560705",
+              "text": " prepotenti, che....\u00bb\n\n\u00abChe cosa? che cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto. Ma, se non altro, c'\u00e8 pure di quelli che\nnon vogliono esser contrariati, che....\u00bb\n\n\u00abChe cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto"
+            }
+          }
+        },
+        {
+          "name": "perf-text-b1-B1",
+          "corpus": "text",
+          "block": 1,
+          "arm": "B",
+          "rep": 1,
+          "metrics": {
+            "fresh_prefill_tps": 1537.82,
+            "append_prefill_tps": 1079.18,
+            "fresh_ordinary_decode_tps": 52.36,
+            "append_ordinary_decode_tps": 53.47,
+            "both_frontiers_ordinary_decode_geomean_tps": 52.91208935583625
+          },
+          "measured_generated_tokens": [
+            64,
+            64
+          ],
+          "binary_sha256": "57ac11ae04947842e04047caa0ac3ff0491bcaf090fbb40daa14fb891919a71e",
+          "fixture_sha256": "f53e0d80cb2d4492d24ebd63c7000c397b16ae70f9bf09b3763e5d8323ec209f",
+          "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+          "head": "257e18c80624abdf2d672ffec881f558dd35f509",
+          "command_mtime_ns": 1791558146121802855,
+          "sampled_rss_mib_range": [
+            6.078125,
+            92047.96875
+          ],
+          "cache_stats": {
+            "generation": 1,
+            "allocated_bytes": 268419088,
+            "mapped_bytes": 268419072,
+            "owner_metadata_bytes": 16,
+            "header_bytes": 7384,
+            "set_bytes": 1376,
+            "sets": 195066,
+            "slots": 780264,
+            "hits": 301771,
+            "misses": 222899,
+            "fills": 222899,
+            "evictions": 6918,
+            "stale_fills": 0,
+            "refreshes": 324,
+            "invalidations": 0,
+            "explicit_clears": 0,
+            "clear_on_session_free": 0
+          },
+          "generated_text": {
+            "16384": {
+              "utf8_sha256": "a667199c78ef58e28797077d401d6e33337ecfe35de4db1f85c47e4f2687691c",
+              "text": " che veniva dalla parte della casa, e mut\u00f2 pensiero.\n\nPerpetua, che sapeva tutto, e che, per conseguenza, non poteva\nguardare, senza compassione, il povero Renzo, gli si fece incontro,\ne, con un fare pi\u00f9 affettuoso che mai,"
+            },
+            "16896": {
+              "utf8_sha256": "b2633161205043201bb8de571ef15eaca7df075d4c889bdd30f4f29fd0560705",
+              "text": " prepotenti, che....\u00bb\n\n\u00abChe cosa? che cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto. Ma, se non altro, c'\u00e8 pure di quelli che\nnon vogliono esser contrariati, che....\u00bb\n\n\u00abChe cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto"
+            }
+          }
+        },
+        {
+          "name": "perf-text-b1-B2",
+          "corpus": "text",
+          "block": 1,
+          "arm": "B",
+          "rep": 2,
+          "metrics": {
+            "fresh_prefill_tps": 1634.23,
+            "append_prefill_tps": 1126.19,
+            "fresh_ordinary_decode_tps": 52.41,
+            "append_ordinary_decode_tps": 53.53,
+            "both_frontiers_ordinary_decode_geomean_tps": 52.9670397511509
+          },
+          "measured_generated_tokens": [
+            64,
+            64
+          ],
+          "binary_sha256": "57ac11ae04947842e04047caa0ac3ff0491bcaf090fbb40daa14fb891919a71e",
+          "fixture_sha256": "f53e0d80cb2d4492d24ebd63c7000c397b16ae70f9bf09b3763e5d8323ec209f",
+          "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+          "head": "257e18c80624abdf2d672ffec881f558dd35f509",
+          "command_mtime_ns": 1791558178586377262,
+          "sampled_rss_mib_range": [
+            5.703125,
+            92048.390625
+          ],
+          "cache_stats": {
+            "generation": 1,
+            "allocated_bytes": 268419088,
+            "mapped_bytes": 268419072,
+            "owner_metadata_bytes": 16,
+            "header_bytes": 7384,
+            "set_bytes": 1376,
+            "sets": 195066,
+            "slots": 780264,
+            "hits": 301776,
+            "misses": 222894,
+            "fills": 222894,
+            "evictions": 6913,
+            "stale_fills": 0,
+            "refreshes": 324,
+            "invalidations": 0,
+            "explicit_clears": 0,
+            "clear_on_session_free": 0
+          },
+          "generated_text": {
+            "16384": {
+              "utf8_sha256": "a667199c78ef58e28797077d401d6e33337ecfe35de4db1f85c47e4f2687691c",
+              "text": " che veniva dalla parte della casa, e mut\u00f2 pensiero.\n\nPerpetua, che sapeva tutto, e che, per conseguenza, non poteva\nguardare, senza compassione, il povero Renzo, gli si fece incontro,\ne, con un fare pi\u00f9 affettuoso che mai,"
+            },
+            "16896": {
+              "utf8_sha256": "b2633161205043201bb8de571ef15eaca7df075d4c889bdd30f4f29fd0560705",
+              "text": " prepotenti, che....\u00bb\n\n\u00abChe cosa? che cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto. Ma, se non altro, c'\u00e8 pure di quelli che\nnon vogliono esser contrariati, che....\u00bb\n\n\u00abChe cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto"
+            }
+          }
+        },
+        {
+          "name": "perf-text-b2-A1",
+          "corpus": "text",
+          "block": 2,
+          "arm": "A",
+          "rep": 1,
+          "metrics": {
+            "fresh_prefill_tps": 1607.92,
+            "append_prefill_tps": 1036.5,
+            "fresh_ordinary_decode_tps": 53.47,
+            "append_ordinary_decode_tps": 53.83,
+            "both_frontiers_ordinary_decode_geomean_tps": 53.6496980420207
+          },
+          "measured_generated_tokens": [
+            64,
+            64
+          ],
+          "binary_sha256": "686aad1c4ba7ba3f92355be257b9f8e497b5de406f7e5d3c978d8d1f74077ef2",
+          "fixture_sha256": "f53e0d80cb2d4492d24ebd63c7000c397b16ae70f9bf09b3763e5d8323ec209f",
+          "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+          "head": "257e18c80624abdf2d672ffec881f558dd35f509",
+          "command_mtime_ns": 1791558272908979988,
+          "sampled_rss_mib_range": [
+            5.171875,
+            91792.78125
+          ],
+          "cache_stats": null,
+          "generated_text": {
+            "16384": {
+              "utf8_sha256": "a667199c78ef58e28797077d401d6e33337ecfe35de4db1f85c47e4f2687691c",
+              "text": " che veniva dalla parte della casa, e mut\u00f2 pensiero.\n\nPerpetua, che sapeva tutto, e che, per conseguenza, non poteva\nguardare, senza compassione, il povero Renzo, gli si fece incontro,\ne, con un fare pi\u00f9 affettuoso che mai,"
+            },
+            "16896": {
+              "utf8_sha256": "b2633161205043201bb8de571ef15eaca7df075d4c889bdd30f4f29fd0560705",
+              "text": " prepotenti, che....\u00bb\n\n\u00abChe cosa? che cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto. Ma, se non altro, c'\u00e8 pure di quelli che\nnon vogliono esser contrariati, che....\u00bb\n\n\u00abChe cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto"
+            }
+          }
+        },
+        {
+          "name": "perf-text-b2-A2",
+          "corpus": "text",
+          "block": 2,
+          "arm": "A",
+          "rep": 2,
+          "metrics": {
+            "fresh_prefill_tps": 1601.96,
+            "append_prefill_tps": 1032.65,
+            "fresh_ordinary_decode_tps": 53.35,
+            "append_ordinary_decode_tps": 53.88,
+            "both_frontiers_ordinary_decode_geomean_tps": 53.614345095319386
+          },
+          "measured_generated_tokens": [
+            64,
+            64
+          ],
+          "binary_sha256": "686aad1c4ba7ba3f92355be257b9f8e497b5de406f7e5d3c978d8d1f74077ef2",
+          "fixture_sha256": "f53e0d80cb2d4492d24ebd63c7000c397b16ae70f9bf09b3763e5d8323ec209f",
+          "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+          "head": "257e18c80624abdf2d672ffec881f558dd35f509",
+          "command_mtime_ns": 1791558304333997259,
+          "sampled_rss_mib_range": [
+            5.1875,
+            91792.6875
+          ],
+          "cache_stats": null,
+          "generated_text": {
+            "16384": {
+              "utf8_sha256": "a667199c78ef58e28797077d401d6e33337ecfe35de4db1f85c47e4f2687691c",
+              "text": " che veniva dalla parte della casa, e mut\u00f2 pensiero.\n\nPerpetua, che sapeva tutto, e che, per conseguenza, non poteva\nguardare, senza compassione, il povero Renzo, gli si fece incontro,\ne, con un fare pi\u00f9 affettuoso che mai,"
+            },
+            "16896": {
+              "utf8_sha256": "b2633161205043201bb8de571ef15eaca7df075d4c889bdd30f4f29fd0560705",
+              "text": " prepotenti, che....\u00bb\n\n\u00abChe cosa? che cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto. Ma, se non altro, c'\u00e8 pure di quelli che\nnon vogliono esser contrariati, che....\u00bb\n\n\u00abChe cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto"
+            }
+          }
+        },
+        {
+          "name": "perf-text-b2-B1",
+          "corpus": "text",
+          "block": 2,
+          "arm": "B",
+          "rep": 1,
+          "metrics": {
+            "fresh_prefill_tps": 1694.56,
+            "append_prefill_tps": 1142.03,
+            "fresh_ordinary_decode_tps": 52.57,
+            "append_ordinary_decode_tps": 53.81,
+            "both_frontiers_ordinary_decode_geomean_tps": 53.18638641607455
+          },
+          "measured_generated_tokens": [
+            64,
+            64
+          ],
+          "binary_sha256": "57ac11ae04947842e04047caa0ac3ff0491bcaf090fbb40daa14fb891919a71e",
+          "fixture_sha256": "f53e0d80cb2d4492d24ebd63c7000c397b16ae70f9bf09b3763e5d8323ec209f",
+          "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+          "head": "257e18c80624abdf2d672ffec881f558dd35f509",
+          "command_mtime_ns": 1791558241465453767,
+          "sampled_rss_mib_range": [
+            5.4375,
+            92048.484375
+          ],
+          "cache_stats": {
+            "generation": 1,
+            "allocated_bytes": 268419088,
+            "mapped_bytes": 268419072,
+            "owner_metadata_bytes": 16,
+            "header_bytes": 7384,
+            "set_bytes": 1376,
+            "sets": 195066,
+            "slots": 780264,
+            "hits": 301773,
+            "misses": 222897,
+            "fills": 222897,
+            "evictions": 6916,
+            "stale_fills": 0,
+            "refreshes": 324,
+            "invalidations": 0,
+            "explicit_clears": 0,
+            "clear_on_session_free": 0
+          },
+          "generated_text": {
+            "16384": {
+              "utf8_sha256": "a667199c78ef58e28797077d401d6e33337ecfe35de4db1f85c47e4f2687691c",
+              "text": " che veniva dalla parte della casa, e mut\u00f2 pensiero.\n\nPerpetua, che sapeva tutto, e che, per conseguenza, non poteva\nguardare, senza compassione, il povero Renzo, gli si fece incontro,\ne, con un fare pi\u00f9 affettuoso che mai,"
+            },
+            "16896": {
+              "utf8_sha256": "b2633161205043201bb8de571ef15eaca7df075d4c889bdd30f4f29fd0560705",
+              "text": " prepotenti, che....\u00bb\n\n\u00abChe cosa? che cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto. Ma, se non altro, c'\u00e8 pure di quelli che\nnon vogliono esser contrariati, che....\u00bb\n\n\u00abChe cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto"
+            }
+          }
+        },
+        {
+          "name": "perf-text-b2-B2",
+          "corpus": "text",
+          "block": 2,
+          "arm": "B",
+          "rep": 2,
+          "metrics": {
+            "fresh_prefill_tps": 1701.86,
+            "append_prefill_tps": 1139.73,
+            "fresh_ordinary_decode_tps": 52.54,
+            "append_ordinary_decode_tps": 53.63,
+            "both_frontiers_ordinary_decode_geomean_tps": 53.08220229040992
+          },
+          "measured_generated_tokens": [
+            64,
+            64
+          ],
+          "binary_sha256": "57ac11ae04947842e04047caa0ac3ff0491bcaf090fbb40daa14fb891919a71e",
+          "fixture_sha256": "f53e0d80cb2d4492d24ebd63c7000c397b16ae70f9bf09b3763e5d8323ec209f",
+          "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+          "head": "257e18c80624abdf2d672ffec881f558dd35f509",
+          "command_mtime_ns": 1791558335746193230,
+          "sampled_rss_mib_range": [
+            5.453125,
+            92048.453125
+          ],
+          "cache_stats": {
+            "generation": 1,
+            "allocated_bytes": 268419088,
+            "mapped_bytes": 268419072,
+            "owner_metadata_bytes": 16,
+            "header_bytes": 7384,
+            "set_bytes": 1376,
+            "sets": 195066,
+            "slots": 780264,
+            "hits": 301775,
+            "misses": 222895,
+            "fills": 222895,
+            "evictions": 6914,
+            "stale_fills": 0,
+            "refreshes": 324,
+            "invalidations": 0,
+            "explicit_clears": 0,
+            "clear_on_session_free": 0
+          },
+          "generated_text": {
+            "16384": {
+              "utf8_sha256": "a667199c78ef58e28797077d401d6e33337ecfe35de4db1f85c47e4f2687691c",
+              "text": " che veniva dalla parte della casa, e mut\u00f2 pensiero.\n\nPerpetua, che sapeva tutto, e che, per conseguenza, non poteva\nguardare, senza compassione, il povero Renzo, gli si fece incontro,\ne, con un fare pi\u00f9 affettuoso che mai,"
+            },
+            "16896": {
+              "utf8_sha256": "b2633161205043201bb8de571ef15eaca7df075d4c889bdd30f4f29fd0560705",
+              "text": " prepotenti, che....\u00bb\n\n\u00abChe cosa? che cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto. Ma, se non altro, c'\u00e8 pure di quelli che\nnon vogliono esser contrariati, che....\u00bb\n\n\u00abChe cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto"
+            }
+          }
+        },
+        {
+          "name": "perf-text-b3-A1",
+          "corpus": "text",
+          "block": 3,
+          "arm": "A",
+          "rep": 1,
+          "metrics": {
+            "fresh_prefill_tps": 1612.11,
+            "append_prefill_tps": 1035.27,
+            "fresh_ordinary_decode_tps": 52.83,
+            "append_ordinary_decode_tps": 53.42,
+            "both_frontiers_ordinary_decode_geomean_tps": 53.12418093486243
+          },
+          "measured_generated_tokens": [
+            64,
+            64
+          ],
+          "binary_sha256": "686aad1c4ba7ba3f92355be257b9f8e497b5de406f7e5d3c978d8d1f74077ef2",
+          "fixture_sha256": "f53e0d80cb2d4492d24ebd63c7000c397b16ae70f9bf09b3763e5d8323ec209f",
+          "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+          "head": "257e18c80624abdf2d672ffec881f558dd35f509",
+          "command_mtime_ns": 1791558367190629282,
+          "sampled_rss_mib_range": [
+            5.859375,
+            91792.90625
+          ],
+          "cache_stats": null,
+          "generated_text": {
+            "16384": {
+              "utf8_sha256": "a667199c78ef58e28797077d401d6e33337ecfe35de4db1f85c47e4f2687691c",
+              "text": " che veniva dalla parte della casa, e mut\u00f2 pensiero.\n\nPerpetua, che sapeva tutto, e che, per conseguenza, non poteva\nguardare, senza compassione, il povero Renzo, gli si fece incontro,\ne, con un fare pi\u00f9 affettuoso che mai,"
+            },
+            "16896": {
+              "utf8_sha256": "b2633161205043201bb8de571ef15eaca7df075d4c889bdd30f4f29fd0560705",
+              "text": " prepotenti, che....\u00bb\n\n\u00abChe cosa? che cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto. Ma, se non altro, c'\u00e8 pure di quelli che\nnon vogliono esser contrariati, che....\u00bb\n\n\u00abChe cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto"
+            }
+          }
+        },
+        {
+          "name": "perf-text-b3-A2",
+          "corpus": "text",
+          "block": 3,
+          "arm": "A",
+          "rep": 2,
+          "metrics": {
+            "fresh_prefill_tps": 1611.82,
+            "append_prefill_tps": 1060.67,
+            "fresh_ordinary_decode_tps": 53.41,
+            "append_ordinary_decode_tps": 54.02,
+            "both_frontiers_ordinary_decode_geomean_tps": 53.71413408033309
+          },
+          "measured_generated_tokens": [
+            64,
+            64
+          ],
+          "binary_sha256": "686aad1c4ba7ba3f92355be257b9f8e497b5de406f7e5d3c978d8d1f74077ef2",
+          "fixture_sha256": "f53e0d80cb2d4492d24ebd63c7000c397b16ae70f9bf09b3763e5d8323ec209f",
+          "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+          "head": "257e18c80624abdf2d672ffec881f558dd35f509",
+          "command_mtime_ns": 1791558461511409097,
+          "sampled_rss_mib_range": [
+            5.640625,
+            91792.78125
+          ],
+          "cache_stats": null,
+          "generated_text": {
+            "16384": {
+              "utf8_sha256": "a667199c78ef58e28797077d401d6e33337ecfe35de4db1f85c47e4f2687691c",
+              "text": " che veniva dalla parte della casa, e mut\u00f2 pensiero.\n\nPerpetua, che sapeva tutto, e che, per conseguenza, non poteva\nguardare, senza compassione, il povero Renzo, gli si fece incontro,\ne, con un fare pi\u00f9 affettuoso che mai,"
+            },
+            "16896": {
+              "utf8_sha256": "b2633161205043201bb8de571ef15eaca7df075d4c889bdd30f4f29fd0560705",
+              "text": " prepotenti, che....\u00bb\n\n\u00abChe cosa? che cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto. Ma, se non altro, c'\u00e8 pure di quelli che\nnon vogliono esser contrariati, che....\u00bb\n\n\u00abChe cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto"
+            }
+          }
+        },
+        {
+          "name": "perf-text-b3-B1",
+          "corpus": "text",
+          "block": 3,
+          "arm": "B",
+          "rep": 1,
+          "metrics": {
+            "fresh_prefill_tps": 1700.16,
+            "append_prefill_tps": 1150.29,
+            "fresh_ordinary_decode_tps": 52.84,
+            "append_ordinary_decode_tps": 54.21,
+            "both_frontiers_ordinary_decode_geomean_tps": 53.5206165883765
+          },
+          "measured_generated_tokens": [
+            64,
+            64
+          ],
+          "binary_sha256": "57ac11ae04947842e04047caa0ac3ff0491bcaf090fbb40daa14fb891919a71e",
+          "fixture_sha256": "f53e0d80cb2d4492d24ebd63c7000c397b16ae70f9bf09b3763e5d8323ec209f",
+          "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+          "head": "257e18c80624abdf2d672ffec881f558dd35f509",
+          "command_mtime_ns": 1791558398617400923,
+          "sampled_rss_mib_range": [
+            0.0,
+            92048.390625
+          ],
+          "cache_stats": {
+            "generation": 1,
+            "allocated_bytes": 268419088,
+            "mapped_bytes": 268419072,
+            "owner_metadata_bytes": 16,
+            "header_bytes": 7384,
+            "set_bytes": 1376,
+            "sets": 195066,
+            "slots": 780264,
+            "hits": 301773,
+            "misses": 222897,
+            "fills": 222897,
+            "evictions": 6916,
+            "stale_fills": 0,
+            "refreshes": 324,
+            "invalidations": 0,
+            "explicit_clears": 0,
+            "clear_on_session_free": 0
+          },
+          "generated_text": {
+            "16384": {
+              "utf8_sha256": "a667199c78ef58e28797077d401d6e33337ecfe35de4db1f85c47e4f2687691c",
+              "text": " che veniva dalla parte della casa, e mut\u00f2 pensiero.\n\nPerpetua, che sapeva tutto, e che, per conseguenza, non poteva\nguardare, senza compassione, il povero Renzo, gli si fece incontro,\ne, con un fare pi\u00f9 affettuoso che mai,"
+            },
+            "16896": {
+              "utf8_sha256": "b2633161205043201bb8de571ef15eaca7df075d4c889bdd30f4f29fd0560705",
+              "text": " prepotenti, che....\u00bb\n\n\u00abChe cosa? che cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto. Ma, se non altro, c'\u00e8 pure di quelli che\nnon vogliono esser contrariati, che....\u00bb\n\n\u00abChe cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto"
+            }
+          }
+        },
+        {
+          "name": "perf-text-b3-B2",
+          "corpus": "text",
+          "block": 3,
+          "arm": "B",
+          "rep": 2,
+          "metrics": {
+            "fresh_prefill_tps": 1696.98,
+            "append_prefill_tps": 1140.22,
+            "fresh_ordinary_decode_tps": 52.87,
+            "append_ordinary_decode_tps": 54.06,
+            "both_frontiers_ordinary_decode_geomean_tps": 53.46168908667215
+          },
+          "measured_generated_tokens": [
+            64,
+            64
+          ],
+          "binary_sha256": "57ac11ae04947842e04047caa0ac3ff0491bcaf090fbb40daa14fb891919a71e",
+          "fixture_sha256": "f53e0d80cb2d4492d24ebd63c7000c397b16ae70f9bf09b3763e5d8323ec209f",
+          "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+          "head": "257e18c80624abdf2d672ffec881f558dd35f509",
+          "command_mtime_ns": 1791558430061091810,
+          "sampled_rss_mib_range": [
+            5.59375,
+            92048.40625
+          ],
+          "cache_stats": {
+            "generation": 1,
+            "allocated_bytes": 268419088,
+            "mapped_bytes": 268419072,
+            "owner_metadata_bytes": 16,
+            "header_bytes": 7384,
+            "set_bytes": 1376,
+            "sets": 195066,
+            "slots": 780264,
+            "hits": 301775,
+            "misses": 222895,
+            "fills": 222895,
+            "evictions": 6914,
+            "stale_fills": 0,
+            "refreshes": 324,
+            "invalidations": 0,
+            "explicit_clears": 0,
+            "clear_on_session_free": 0
+          },
+          "generated_text": {
+            "16384": {
+              "utf8_sha256": "a667199c78ef58e28797077d401d6e33337ecfe35de4db1f85c47e4f2687691c",
+              "text": " che veniva dalla parte della casa, e mut\u00f2 pensiero.\n\nPerpetua, che sapeva tutto, e che, per conseguenza, non poteva\nguardare, senza compassione, il povero Renzo, gli si fece incontro,\ne, con un fare pi\u00f9 affettuoso che mai,"
+            },
+            "16896": {
+              "utf8_sha256": "b2633161205043201bb8de571ef15eaca7df075d4c889bdd30f4f29fd0560705",
+              "text": " prepotenti, che....\u00bb\n\n\u00abChe cosa? che cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto. Ma, se non altro, c'\u00e8 pure di quelli che\nnon vogliono esser contrariati, che....\u00bb\n\n\u00abChe cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto"
+            }
+          }
+        },
+        {
+          "name": "perf-text-b4-A1",
+          "corpus": "text",
+          "block": 4,
+          "arm": "A",
+          "rep": 1,
+          "metrics": {
+            "fresh_prefill_tps": 1613.34,
+            "append_prefill_tps": 1034.07,
+            "fresh_ordinary_decode_tps": 53.4,
+            "append_ordinary_decode_tps": 54.05,
+            "both_frontiers_ordinary_decode_geomean_tps": 53.72401697565064
+          },
+          "measured_generated_tokens": [
+            64,
+            64
+          ],
+          "binary_sha256": "686aad1c4ba7ba3f92355be257b9f8e497b5de406f7e5d3c978d8d1f74077ef2",
+          "fixture_sha256": "f53e0d80cb2d4492d24ebd63c7000c397b16ae70f9bf09b3763e5d8323ec209f",
+          "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+          "head": "257e18c80624abdf2d672ffec881f558dd35f509",
+          "command_mtime_ns": 1791558524396658544,
+          "sampled_rss_mib_range": [
+            4.515625,
+            91792.828125
+          ],
+          "cache_stats": null,
+          "generated_text": {
+            "16384": {
+              "utf8_sha256": "a667199c78ef58e28797077d401d6e33337ecfe35de4db1f85c47e4f2687691c",
+              "text": " che veniva dalla parte della casa, e mut\u00f2 pensiero.\n\nPerpetua, che sapeva tutto, e che, per conseguenza, non poteva\nguardare, senza compassione, il povero Renzo, gli si fece incontro,\ne, con un fare pi\u00f9 affettuoso che mai,"
+            },
+            "16896": {
+              "utf8_sha256": "b2633161205043201bb8de571ef15eaca7df075d4c889bdd30f4f29fd0560705",
+              "text": " prepotenti, che....\u00bb\n\n\u00abChe cosa? che cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto. Ma, se non altro, c'\u00e8 pure di quelli che\nnon vogliono esser contrariati, che....\u00bb\n\n\u00abChe cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto"
+            }
+          }
+        },
+        {
+          "name": "perf-text-b4-A2",
+          "corpus": "text",
+          "block": 4,
+          "arm": "A",
+          "rep": 2,
+          "metrics": {
+            "fresh_prefill_tps": 1612.36,
+            "append_prefill_tps": 1035.26,
+            "fresh_ordinary_decode_tps": 53.35,
+            "append_ordinary_decode_tps": 54.03,
+            "both_frontiers_ordinary_decode_geomean_tps": 53.68892343863862
+          },
+          "measured_generated_tokens": [
+            64,
+            64
+          ],
+          "binary_sha256": "686aad1c4ba7ba3f92355be257b9f8e497b5de406f7e5d3c978d8d1f74077ef2",
+          "fixture_sha256": "f53e0d80cb2d4492d24ebd63c7000c397b16ae70f9bf09b3763e5d8323ec209f",
+          "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+          "head": "257e18c80624abdf2d672ffec881f558dd35f509",
+          "command_mtime_ns": 1791558555816732161,
+          "sampled_rss_mib_range": [
+            5.859375,
+            91792.84375
+          ],
+          "cache_stats": null,
+          "generated_text": {
+            "16384": {
+              "utf8_sha256": "a667199c78ef58e28797077d401d6e33337ecfe35de4db1f85c47e4f2687691c",
+              "text": " che veniva dalla parte della casa, e mut\u00f2 pensiero.\n\nPerpetua, che sapeva tutto, e che, per conseguenza, non poteva\nguardare, senza compassione, il povero Renzo, gli si fece incontro,\ne, con un fare pi\u00f9 affettuoso che mai,"
+            },
+            "16896": {
+              "utf8_sha256": "b2633161205043201bb8de571ef15eaca7df075d4c889bdd30f4f29fd0560705",
+              "text": " prepotenti, che....\u00bb\n\n\u00abChe cosa? che cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto. Ma, se non altro, c'\u00e8 pure di quelli che\nnon vogliono esser contrariati, che....\u00bb\n\n\u00abChe cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto"
+            }
+          }
+        },
+        {
+          "name": "perf-text-b4-B1",
+          "corpus": "text",
+          "block": 4,
+          "arm": "B",
+          "rep": 1,
+          "metrics": {
+            "fresh_prefill_tps": 1704.85,
+            "append_prefill_tps": 1143.78,
+            "fresh_ordinary_decode_tps": 52.44,
+            "append_ordinary_decode_tps": 53.52,
+            "both_frontiers_ordinary_decode_geomean_tps": 52.97724794664215
+          },
+          "measured_generated_tokens": [
+            64,
+            64
+          ],
+          "binary_sha256": "57ac11ae04947842e04047caa0ac3ff0491bcaf090fbb40daa14fb891919a71e",
+          "fixture_sha256": "f53e0d80cb2d4492d24ebd63c7000c397b16ae70f9bf09b3763e5d8323ec209f",
+          "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+          "head": "257e18c80624abdf2d672ffec881f558dd35f509",
+          "command_mtime_ns": 1791558492942529101,
+          "sampled_rss_mib_range": [
+            0.0,
+            92048.453125
+          ],
+          "cache_stats": {
+            "generation": 1,
+            "allocated_bytes": 268419088,
+            "mapped_bytes": 268419072,
+            "owner_metadata_bytes": 16,
+            "header_bytes": 7384,
+            "set_bytes": 1376,
+            "sets": 195066,
+            "slots": 780264,
+            "hits": 301772,
+            "misses": 222898,
+            "fills": 222898,
+            "evictions": 6917,
+            "stale_fills": 0,
+            "refreshes": 324,
+            "invalidations": 0,
+            "explicit_clears": 0,
+            "clear_on_session_free": 0
+          },
+          "generated_text": {
+            "16384": {
+              "utf8_sha256": "a667199c78ef58e28797077d401d6e33337ecfe35de4db1f85c47e4f2687691c",
+              "text": " che veniva dalla parte della casa, e mut\u00f2 pensiero.\n\nPerpetua, che sapeva tutto, e che, per conseguenza, non poteva\nguardare, senza compassione, il povero Renzo, gli si fece incontro,\ne, con un fare pi\u00f9 affettuoso che mai,"
+            },
+            "16896": {
+              "utf8_sha256": "b2633161205043201bb8de571ef15eaca7df075d4c889bdd30f4f29fd0560705",
+              "text": " prepotenti, che....\u00bb\n\n\u00abChe cosa? che cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto. Ma, se non altro, c'\u00e8 pure di quelli che\nnon vogliono esser contrariati, che....\u00bb\n\n\u00abChe cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto"
+            }
+          }
+        },
+        {
+          "name": "perf-text-b4-B2",
+          "corpus": "text",
+          "block": 4,
+          "arm": "B",
+          "rep": 2,
+          "metrics": {
+            "fresh_prefill_tps": 1708.27,
+            "append_prefill_tps": 1142.98,
+            "fresh_ordinary_decode_tps": 52.58,
+            "append_ordinary_decode_tps": 53.58,
+            "both_frontiers_ordinary_decode_geomean_tps": 53.07764501181264
+          },
+          "measured_generated_tokens": [
+            64,
+            64
+          ],
+          "binary_sha256": "57ac11ae04947842e04047caa0ac3ff0491bcaf090fbb40daa14fb891919a71e",
+          "fixture_sha256": "f53e0d80cb2d4492d24ebd63c7000c397b16ae70f9bf09b3763e5d8323ec209f",
+          "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+          "head": "257e18c80624abdf2d672ffec881f558dd35f509",
+          "command_mtime_ns": 1791558587250136867,
+          "sampled_rss_mib_range": [
+            5.59375,
+            92048.40625
+          ],
+          "cache_stats": {
+            "generation": 1,
+            "allocated_bytes": 268419088,
+            "mapped_bytes": 268419072,
+            "owner_metadata_bytes": 16,
+            "header_bytes": 7384,
+            "set_bytes": 1376,
+            "sets": 195066,
+            "slots": 780264,
+            "hits": 301772,
+            "misses": 222898,
+            "fills": 222898,
+            "evictions": 6917,
+            "stale_fills": 0,
+            "refreshes": 324,
+            "invalidations": 0,
+            "explicit_clears": 0,
+            "clear_on_session_free": 0
+          },
+          "generated_text": {
+            "16384": {
+              "utf8_sha256": "a667199c78ef58e28797077d401d6e33337ecfe35de4db1f85c47e4f2687691c",
+              "text": " che veniva dalla parte della casa, e mut\u00f2 pensiero.\n\nPerpetua, che sapeva tutto, e che, per conseguenza, non poteva\nguardare, senza compassione, il povero Renzo, gli si fece incontro,\ne, con un fare pi\u00f9 affettuoso che mai,"
+            },
+            "16896": {
+              "utf8_sha256": "b2633161205043201bb8de571ef15eaca7df075d4c889bdd30f4f29fd0560705",
+              "text": " prepotenti, che....\u00bb\n\n\u00abChe cosa? che cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto. Ma, se non altro, c'\u00e8 pure di quelli che\nnon vogliono esser contrariati, che....\u00bb\n\n\u00abChe cosa?\u00bb\n\n\u00abOh! non si pu\u00f2 dir tutto"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Conditional empirical block-bootstrap intervals reflect only these observed balanced blocks; they do not cover host/thermal uncertainty or unseen workloads.",
+    "Bootstrap percentile endpoints use linear interpolation between exact ordered-draw outcomes.",
+    "Two-block bootstrap has only four ordered draws and cannot establish a precise general population interval.",
+    "CSV rates are rounded; geomeans weight each run and each block equally, not total elapsed time.",
+    "Ordinary decode is gen_tps from the serial benchmark; no opportunistic MTP throughput inference.",
+    "Cache stats are cumulative over warmup, measured fresh/append, decode and any restore/replay; they are not isolated prefill cache counters.",
+    "RSS is sampled once per second over the entire process, including load/warmup; run maxima are sampled maxima, not allocation or a proven peak.",
+    "Generated token IDs are unavailable: show-output emits decoded text only. Decoded text equality does not prove identical token IDs.",
+    "Raw decoded text uses stderr quote delimiters, not structured escaping; unusual content resembling a closing diagnostic boundary can make parsing ambiguous.",
+    "Full frontier equality covers the two saved vocabulary rows, not all decode-step rows or complete internal state; separate state guards supply that evidence.",
+    "Triage, cleared-cache and cross-document runs are excluded from every acceptance statistic."
+  ],
+  "campaign_complete": false,
+  "missing_planned_runs": [
+    "perf-agent-b1-A1",
+    "perf-agent-b1-A2",
+    "perf-agent-b1-B1",
+    "perf-agent-b1-B2",
+    "perf-agent-b2-A1",
+    "perf-agent-b2-A2",
+    "perf-agent-b2-B1",
+    "perf-agent-b2-B2"
+  ]
+}

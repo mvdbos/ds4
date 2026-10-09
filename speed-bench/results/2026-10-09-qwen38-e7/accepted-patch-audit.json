@@ -1,0 +1,82 @@
+[
+  {
+    "pr": 1154,
+    "public": "1ce2be806d66ee43ced3e95eb0fcb92ec66414c1",
+    "local": "3b314360e6834ca27b63a4d1e6ccece28035f66f",
+    "in_branch": true,
+    "files": [
+      {
+        "path": ".gitignore",
+        "added_removed_lines_match": true
+      },
+      {
+        "path": "Makefile",
+        "added_removed_lines_match": true
+      },
+      {
+        "path": "ds4.c",
+        "added_removed_lines_match": true
+      },
+      {
+        "path": "tests/test_qwen4_ple_prefetch.c",
+        "added_removed_lines_match": true
+      }
+    ]
+  },
+  {
+    "pr": 1198,
+    "public": "401855a36ab966e73fad5b7b7328bcb6e3221aff",
+    "local": "257e18c80624abdf2d672ffec881f558dd35f509",
+    "in_branch": true,
+    "files": [
+      {
+        "path": "docs/QWEN38_Q4_REGISTER_REUSE.md",
+        "added_removed_lines_match": true
+      },
+      {
+        "path": "metal/qwen4.metal",
+        "added_removed_lines_match": true
+      },
+      {
+        "path": "tests/test_qwen4_kernels.c",
+        "added_removed_lines_match": true
+      }
+    ]
+  },
+  {
+    "pr": 1200,
+    "public": "d18057e96b0fc6a7092979d845d3d6e5a0c8f6c7",
+    "local": "cbf386ccf6d2b2235235015e8acc7e1ff39d147f",
+    "in_branch": true,
+    "files": [
+      {
+        "path": ".gitignore",
+        "added_removed_lines_match": true
+      },
+      {
+        "path": "Makefile",
+        "added_removed_lines_match": true
+      },
+      {
+        "path": "ds4_kvstore.c",
+        "added_removed_lines_match": true
+      },
+      {
+        "path": "ds4_kvstore.h",
+        "added_removed_lines_match": true
+      },
+      {
+        "path": "ds4_server.c",
+        "added_removed_lines_match": true
+      },
+      {
+        "path": "tests/test_kvstore_near_tail.c",
+        "added_removed_lines_match": true
+      },
+      {
+        "path": "tests/test_qwen4_prompt_checkpoint.c",
+        "added_removed_lines_match": true
+      }
+    ]
+  }
+]

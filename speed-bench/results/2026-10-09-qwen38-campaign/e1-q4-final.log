@@ -1,0 +1,41 @@
+Artifacts: /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-q4-final
+Disk: 492G free at /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-q4-final/kv (min 10G) — OK
+ds4-server started (Qwen3.8 Flash Next Q4 + vision)
+PID:  53605
+Log:  /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-q4-final/logs/ds4-q38fn-server.log
+URL:  http://127.0.0.1:53586/v1
+Ctx:  262144
+Max output: 512
+KV:   8192 MB at /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-q4-final/kv
+Batched sessions: off
+MTP:  on
+Continued interval: 10000 tokens
+Trace: /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-q4-final/before.trace
+A-initial: source=none input=17066 cached=0 reported-prefill=17066 wall=11.918s
+A-live: source=memory-token input=17198 cached=17160 reported-prefill=38 wall=0.432s
+B-initial: source=none input=16472 cached=0 reported-prefill=16472 wall=10.852s
+A-return-1: source=disk-text input=17234 cached=16384 reported-prefill=850 wall=1.197s
+B-return: source=disk-text input=16523 cached=16384 reported-prefill=139 wall=0.781s
+A-return-2: source=disk-text input=17270 cached=16384 reported-prefill=886 wall=1.234s
+No PID file found: /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-q4-final/run/ds4-server.pid
+Stopped ds4-q38fn-server
+Disk: 488G free at /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-q4-final/kv (min 10G) — OK
+ds4-server started (Qwen3.8 Flash Next Q4 + vision)
+PID:  53663
+Log:  /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-q4-final/logs/ds4-q38fn-server.log
+URL:  http://127.0.0.1:53586/v1
+Ctx:  262144
+Max output: 512
+KV:   8192 MB at /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-q4-final/kv
+Batched sessions: off
+MTP:  on
+Continued interval: 10000 tokens
+Trace: /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-q4-final/after.trace
+A-restart: source=disk-text input=17305 cached=16384 reported-prefill=921 wall=1.274s
+A-restart-live: source=memory-token input=17341 cached=17321 reported-prefill=20 wall=0.341s
+A-edited: source=none input=17383 cached=0 reported-prefill=17383 wall=12.084s
+A-edited-live-1: source=memory-token input=17420 cached=17399 reported-prefill=21 wall=0.328s
+A-edited-live-2: source=memory-token input=17457 cached=17436 reported-prefill=21 wall=0.327s
+No PID file found: /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-q4-final/run/ds4-server.pid
+Stopped ds4-q38fn-server
+Completed 11 requests; 0 observations require review. MTP: 102 verify cycles, 94 drafts accepted. Inspect /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-q4-final/summary.json. No exact-state claim.

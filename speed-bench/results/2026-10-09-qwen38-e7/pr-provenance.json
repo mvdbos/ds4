@@ -1,0 +1,31 @@
+{
+  "pr_url": "https://github.com/antirez/ds4/pull/1200",
+  "pr_commit": "d18057e96b0fc6a7092979d845d3d6e5a0c8f6c7",
+  "local_commit": "cbf386ccf6d2b2235235015e8acc7e1ff39d147f",
+  "checks": {
+    "ds4_server.c": true,
+    "ds4_kvstore.c": true,
+    "ds4_kvstore.h": true,
+    "tests/test_kvstore_near_tail.c": true,
+    "public_model_test_identical_to_PR": true
+  },
+  "preexisting_files_preserved": [
+    "docs/QWEN38_FLASH_NEXT.md",
+    "docs/QWEN38_PERFORMANCE_HEADROOM.md",
+    "ds4_qwen38_m5max_prefill_plan_2026-10-09.docx",
+    "tests/test_server_agent_switch.py"
+  ],
+  "source_engine_sha256": "373b795376b1a9cdc636bf5497fb036907235fd4df8a46b2d6199829e718d753",
+  "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+  "import_conflicts": "Makefile clean entries and .gitignore tail resolved to frozen local manifests; pre-existing local entries retained. No upstream synchronization or merge.",
+  "added_removed_lines_identical_all_PR_files": {
+    ".gitignore": true,
+    "Makefile": true,
+    "ds4_kvstore.c": true,
+    "ds4_kvstore.h": true,
+    "ds4_server.c": true,
+    "tests/test_kvstore_near_tail.c": true,
+    "tests/test_qwen4_prompt_checkpoint.c": true
+  },
+  "patch_id_note": "Stable patch IDs differ due to existing local hunk context. Every added/removed line in all7 PR files is identical, both test files match, and all3 production sources match the qualified local release manifests."
+}

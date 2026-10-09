@@ -1,0 +1,48 @@
+Starting fresh-initialized-text-v2/b1-A1
+fresh-initialized-text-v2/b1-A1 exit=0 wall=31.22
+ctx_tokens,prefill_tokens,prefill_tps,gen_tokens,gen_tps,gen_first_ms,gen_steady_tokens,gen_steady_tps,kvcache_bytes
+16384,16384,1585.65,64,53.21,31.647,63,53.89,635258972
+16896,512,1035.08,64,53.90,20.642,63,54.09,0
+
+Starting fresh-initialized-text-v2/b1-B1
+fresh-initialized-text-v2/b1-B1 exit=0 wall=35.273
+ctx_tokens,prefill_tokens,prefill_tps,gen_tokens,gen_tps,gen_first_ms,gen_steady_tokens,gen_steady_tps,kvcache_bytes
+16384,16384,1479.29,64,53.15,34.094,63,53.95,635258972
+16896,512,1017.60,64,53.49,21.109,63,53.70,0
+
+Starting fresh-initialized-text-v2/b1-B2
+fresh-initialized-text-v2/b1-B2 exit=0 wall=32.24
+ctx_tokens,prefill_tokens,prefill_tps,gen_tokens,gen_tps,gen_first_ms,gen_steady_tokens,gen_steady_tps,kvcache_bytes
+16384,16384,1524.25,64,53.06,35.076,63,53.90,635258972
+16896,512,1047.03,64,53.81,19.878,63,53.97,0
+
+Starting fresh-initialized-text-v2/b1-A2
+fresh-initialized-text-v2/b1-A2 exit=0 wall=32.245
+ctx_tokens,prefill_tokens,prefill_tps,gen_tokens,gen_tps,gen_first_ms,gen_steady_tokens,gen_steady_tps,kvcache_bytes
+16384,16384,1576.10,64,53.15,35.702,63,54.01,635258972
+16896,512,1037.70,64,53.88,20.399,63,54.06,0
+
+Starting fresh-initialized-text-v2/b2-B1
+fresh-initialized-text-v2/b2-B1 exit=0 wall=31.236
+ctx_tokens,prefill_tokens,prefill_tps,gen_tokens,gen_tps,gen_first_ms,gen_steady_tokens,gen_steady_tps,kvcache_bytes
+16384,16384,1612.36,64,53.14,37.563,63,54.09,635258972
+16896,512,1058.40,64,53.96,21.289,63,54.19,0
+
+Starting fresh-initialized-text-v2/b2-A1
+fresh-initialized-text-v2/b2-A1 exit=0 wall=31.243
+ctx_tokens,prefill_tokens,prefill_tps,gen_tokens,gen_tps,gen_first_ms,gen_steady_tokens,gen_steady_tps,kvcache_bytes
+16384,16384,1608.55,64,53.38,34.584,63,54.20,635258972
+16896,512,1029.47,64,53.88,23.886,63,54.23,0
+
+Starting fresh-initialized-text-v2/b2-A2
+fresh-initialized-text-v2/b2-A2 exit=0 wall=31.326
+ctx_tokens,prefill_tokens,prefill_tps,gen_tokens,gen_tps,gen_first_ms,gen_steady_tokens,gen_steady_tps,kvcache_bytes
+16384,16384,1601.48,64,53.40,33.498,63,54.18,635258972
+16896,512,1030.75,64,53.96,21.044,63,54.18,0
+
+Starting fresh-initialized-text-v2/b2-B2
+fresh-initialized-text-v2/b2-B2 exit=0 wall=31.385
+ctx_tokens,prefill_tokens,prefill_tps,gen_tokens,gen_tps,gen_first_ms,gen_steady_tokens,gen_steady_tps,kvcache_bytes
+16384,16384,1612.62,64,53.32,34.752,63,54.15,635258972
+16896,512,1053.34,64,53.77,21.853,63,54.02,0
+

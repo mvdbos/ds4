@@ -1,0 +1,39 @@
+{
+  "captured_at": "2026-10-09T13:31:08.572423+02:00",
+  "source_sha": "b51ae1ce23a59e5e5f7031c0144e76ac35f13e6c",
+  "branch": "local-changes",
+  "baseline_required": [
+    "PLE prefetch #1154",
+    "exact tool spans #1169-equivalent",
+    "parent-history guard #1175-equivalent"
+  ],
+  "sampling": "opportunistic --mtp, no --mtp-exact-sampling",
+  "prefill_chunk": 8192,
+  "context": 262144,
+  "model_identity_policy": "reuse existing artifact; historical SHA recorded separately, not reverified full-file yet",
+  "files": {
+    "ds4-server": {
+      "bytes": 3088888,
+      "mtime_ns": 1791037105676872400,
+      "inode": 40836443,
+      "sha256": "9753cb8379a25577a905e5280cb82cb93d99cc8a823b5da40bb76feab7ee737a"
+    },
+    "ds4-bench": {
+      "bytes": 2668856,
+      "mtime_ns": 1790784065545554605,
+      "inode": 40020232,
+      "sha256": "8c710c233efcd6623090735df098c367395d66604cdf422a8dcc23022ef82b40"
+    },
+    "gguf/Qwen3.8-Flash-Next-Q4.gguf": {
+      "bytes": 177280286720,
+      "mtime_ns": 1789487925226815863,
+      "inode": 33203599
+    },
+    "gguf/mmproj-Qwen3.8-Flash-Next-Q8_0.gguf": {
+      "bytes": 616703104,
+      "mtime_ns": 1789488014979528984,
+      "inode": 33219090
+    }
+  },
+  "historical_model_sha256": "SHA2-256(gguf/Qwen3.8-Flash-Next-Q4.gguf)= 680944460a8cbe93ba8b6d7b6107213ffb7e22320bd913000e563ca0a0f25a8a"
+}

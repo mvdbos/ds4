@@ -1,0 +1,33 @@
+{
+  "diagnostic_only": true,
+  "synchronization_changes_execution": true,
+  "measured_session_chunks": [
+    {
+      "pos": 0,
+      "tokens": 8192,
+      "stage_ms": 529.684,
+      "wholeforward_ms": 5554.604,
+      "inputs_staged": true,
+      "ok": true
+    },
+    {
+      "pos": 8192,
+      "tokens": 8192,
+      "stage_ms": 18.576,
+      "wholeforward_ms": 5066.085,
+      "inputs_staged": true,
+      "ok": true
+    },
+    {
+      "pos": 16384,
+      "tokens": 512,
+      "stage_ms": 10.898,
+      "wholeforward_ms": 552.248,
+      "inputs_staged": false,
+      "ok": true
+    }
+  ],
+  "first_host_stage_upper_bound_note": "Includes PLE, embedding, positioning, transfers and worker launch; not all removable by row caching.",
+  "ideal_remove_all_host_stage_gain_percent_fresh16k": 5.4431756232781625,
+  "ideal_remove_all_host_stage_gain_percent_append512": 2.013115359748774
+}

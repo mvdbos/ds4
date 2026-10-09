@@ -1,0 +1,17 @@
+[1/16] arm=A repeat=1 slot=1
+[2/16] arm=B repeat=1 slot=2
+[3/16] arm=B repeat=1 slot=3
+[4/16] arm=A repeat=1 slot=4
+[5/16] arm=B repeat=2 slot=1
+[6/16] arm=A repeat=2 slot=2
+[7/16] arm=A repeat=2 slot=3
+[8/16] arm=B repeat=2 slot=4
+[9/16] arm=A repeat=3 slot=1
+[10/16] arm=B repeat=3 slot=2
+[11/16] arm=B repeat=3 slot=3
+[12/16] arm=A repeat=3 slot=4
+[13/16] arm=B repeat=4 slot=1
+[14/16] arm=A repeat=4 slot=2
+[15/16] arm=A repeat=4 slot=3
+[16/16] arm=B repeat=4 slot=4
+SUCCESS: /Users/matthijs/Projects/ds4/work/qwen38-campaign/e2-q4-ab/summary.json

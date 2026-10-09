@@ -1,0 +1,12 @@
+{
+  "production_files_unchanged": {
+    "ds4.c": true,
+    "ds4_metal.m": true,
+    "metal/qwen4.metal": true,
+    "ds4-server": true
+  },
+  "head": "257e18c80624abdf2d672ffec881f558dd35f509",
+  "no_E5_inference_patch_commit_or_PR": true,
+  "server_pid": 74755,
+  "no_E6_runs": true
+}

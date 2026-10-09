@@ -1,0 +1,9 @@
+[1/8] arm=A repeat=1 slot=1
+[2/8] arm=B repeat=1 slot=2
+[3/8] arm=B repeat=1 slot=3
+[4/8] arm=A repeat=1 slot=4
+[5/8] arm=B repeat=2 slot=1
+[6/8] arm=A repeat=2 slot=2
+[7/8] arm=A repeat=2 slot=3
+[8/8] arm=B repeat=2 slot=4
+SUCCESS: /Users/matthijs/Projects/ds4/work/qwen38-campaign/e2-mx-ab/summary.json

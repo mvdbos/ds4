@@ -1,0 +1,7 @@
+Near-native guard: baseline
+[1/1] arm=A repeat=1 slot=1
+SUCCESS: /Users/matthijs/Projects/ds4/work/qwen38-campaign/e2-native-baseline/summary.json
+Near-native guard: q4
+[1/1] arm=A repeat=1 slot=1
+SUCCESS: /Users/matthijs/Projects/ds4/work/qwen38-campaign/e2-native-q4/summary.json
+EXACT near-native frontiers: ['131072', '245760', '246272']

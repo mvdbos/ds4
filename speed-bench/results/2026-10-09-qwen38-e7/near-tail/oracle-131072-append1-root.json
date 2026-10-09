@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e7/near-tail/near-tail-oracle",
+    "--root-run",
+    "/Users/matthijs/Projects/ds4/gguf/Qwen3.8-Flash-Next-Q4.gguf",
+    "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/fixtures/code-ds4.c",
+    "131072",
+    "1",
+    "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e7/near-tail/oracle-131072-append1"
+  ],
+  "returncode": 0,
+  "wall_seconds": 101.10099604167044,
+  "binary_sha256": "da2ff73f8e739a1e8dde0888e6a331716c2c7855cec51adc9247a88bd119a559",
+  "engine_source_sha256": "373b795376b1a9cdc636bf5497fb036907235fd4df8a46b2d6199829e718d753",
+  "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+  "candidate_source_manifest": {
+    "kind": "held source-only near-tail prototype",
+    "production_changes": false,
+    "inputs": {
+      "ds4_server.c": "5645893abd9ff15cd295f5e48aba4064a30decb45167a60838941ce285807f22",
+      "ds4_kvstore.c": "2a5e0df13832161fee0364ef631d9923696b4cf625b900566fd26241982cd930",
+      "ds4_kvstore.h": "8ee5e845d356c25c5e2993d84654c9feb6f76c616e335cd2cabdc343ef5da8b3"
+    },
+    "outputs": {
+      "ds4_server.c": "0fa1850c89259b2fbed247730b79dccdfffbe8521b794a1641e53e5333b4b5a4",
+      "ds4_kvstore.c": "3748061f561ce5d8f398ea514ee71306d6ad27a6f34af5cdc49db63bde048c9b",
+      "ds4_kvstore.h": "2b2f0c504c34b0e3bfca1d95fa0577fba0e982339556ffa884c2b61a583df7fe"
+    },
+    "reverse_byte_identical": true
+  },
+  "scope": "One active session, exact actual full payload/logit save/load transport + matched append and next ordinary decode. Sampled MTPhistory32; synthetic visiblekey and trailer; managed renderer tested separately. Correctness-only, no throughput claim.",
+  "payload_files": {
+    "restored.payload": 4593935108,
+    "before.payload": 4593873628,
+    "expected.payload": 4593935108,
+    "after.payload": 4593873628
+  }
+}

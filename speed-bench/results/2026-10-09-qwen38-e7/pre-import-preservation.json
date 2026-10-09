@@ -1,0 +1,6 @@
+{
+  "docs/QWEN38_FLASH_NEXT.md": "f40cf21a94daad70847d96f25a9c28b2ad728d51304b16eb5bd23bf93ee8111a",
+  "docs/QWEN38_PERFORMANCE_HEADROOM.md": "d03b980dc496ae67ddec6e7f45c09ed0439b1448382b8e15754f44bd78d84993",
+  "ds4_qwen38_m5max_prefill_plan_2026-10-09.docx": "de94d2a18cecb1ce6286cbf5753dc3ea44c06f4bd30f1ea8429ab35c0a700d82",
+  "tests/test_server_agent_switch.py": "a75d6d284afa6eb7e3a0cff8f5cb234eaf0f4911fc46dc9d10e29876382d820c"
+}

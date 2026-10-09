@@ -1,0 +1,48 @@
+Starting cold-pages-text/b1-A1
+cold-pages-text/b1-A1 exit=0 wall=31.353
+ctx_tokens,prefill_tokens,prefill_tps,gen_tokens,gen_tps,gen_first_ms,gen_steady_tokens,gen_steady_tps,kvcache_bytes
+16384,16384,1586.12,64,53.53,31.441,63,54.22,635258972
+16896,512,1030.31,64,53.90,23.749,63,54.24,0
+
+Starting cold-pages-text/b1-B1
+cold-pages-text/b1-B1 exit=0 wall=35.389
+ctx_tokens,prefill_tokens,prefill_tps,gen_tokens,gen_tps,gen_first_ms,gen_steady_tokens,gen_steady_tps,kvcache_bytes
+16384,16384,1445.41,64,53.19,32.757,63,53.93,635258972
+16896,512,988.78,64,53.67,21.908,63,53.91,0
+
+Starting cold-pages-text/b1-B2
+cold-pages-text/b1-B2 exit=0 wall=32.367
+ctx_tokens,prefill_tokens,prefill_tps,gen_tokens,gen_tps,gen_first_ms,gen_steady_tokens,gen_steady_tps,kvcache_bytes
+16384,16384,1517.85,64,53.19,33.346,63,53.96,635258972
+16896,512,1039.89,64,53.73,21.540,63,53.96,0
+
+Starting cold-pages-text/b1-A2
+cold-pages-text/b1-A2 exit=0 wall=32.376
+ctx_tokens,prefill_tokens,prefill_tps,gen_tokens,gen_tps,gen_first_ms,gen_steady_tokens,gen_steady_tps,kvcache_bytes
+16384,16384,1557.97,64,53.19,35.514,63,54.05,635258972
+16896,512,1029.68,64,53.83,22.166,63,54.10,0
+
+Starting cold-pages-text/b2-B1
+cold-pages-text/b2-B1 exit=0 wall=33.375
+ctx_tokens,prefill_tokens,prefill_tps,gen_tokens,gen_tps,gen_first_ms,gen_steady_tokens,gen_steady_tps,kvcache_bytes
+16384,16384,1449.80,64,52.62,39.983,63,53.70,635258972
+16896,512,1025.71,64,52.06,24.275,63,52.43,0
+
+Starting cold-pages-text/b2-A1
+cold-pages-text/b2-A1 exit=0 wall=34.37
+ctx_tokens,prefill_tokens,prefill_tps,gen_tokens,gen_tps,gen_first_ms,gen_steady_tokens,gen_steady_tps,kvcache_bytes
+16384,16384,1463.94,64,52.65,38.899,63,53.69,635258972
+16896,512,1003.70,64,51.70,24.419,63,52.05,0
+
+Starting cold-pages-text/b2-A2
+cold-pages-text/b2-A2 exit=0 wall=33.381
+ctx_tokens,prefill_tokens,prefill_tps,gen_tokens,gen_tps,gen_first_ms,gen_steady_tokens,gen_steady_tps,kvcache_bytes
+16384,16384,1470.41,64,52.99,32.789,63,53.75,635258972
+16896,512,1007.09,64,52.75,25.335,63,53.19,0
+
+Starting cold-pages-text/b2-B2
+cold-pages-text/b2-B2 exit=0 wall=34.289
+ctx_tokens,prefill_tokens,prefill_tps,gen_tokens,gen_tps,gen_first_ms,gen_steady_tokens,gen_steady_tps,kvcache_bytes
+16384,16384,1465.55,64,52.76,35.052,63,53.63,635258972
+16896,512,1009.38,64,49.36,24.485,63,49.61,0
+

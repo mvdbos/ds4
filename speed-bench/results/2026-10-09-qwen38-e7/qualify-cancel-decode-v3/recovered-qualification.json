@@ -1,0 +1,51 @@
+{
+  "status": "PASS recovered qualification",
+  "original_failed_summary_preserved": true,
+  "fixture_error": "Unconditional completed requirement rejected the intended bounded512 max_tokens retry.",
+  "scope": "Already executed sampled API cancellation/restart/tool-prefix qualification; no replayed model execution or numerical equality claim.",
+  "retry_decision": {
+    "live_tokens_before": "0",
+    "prompt_tokens": "73528",
+    "live_prompt_common": "0",
+    "memory_token_reusable": "0",
+    "memory_miss_reason": "no-live-checkpoint",
+    "tool_replay": "mem=0 disk=1 canonical=0 missing_ids=0",
+    "cache_source": "disk-text",
+    "cached_tokens": "73456",
+    "disk_cached_tokens": "73456",
+    "disk_cache_file": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e7/qualify-cancel-decode-v3/kv/a3c87c4dedbb3f51d1ca5118f276391a5fdc1a2f.kv"
+  },
+  "retry_usage": {
+    "input_tokens": 73528,
+    "input_tokens_details": {
+      "cached_tokens": 73456,
+      "cache_write_tokens": 72
+    },
+    "output_tokens": 512,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 74040
+  },
+  "retry_status": "incomplete",
+  "incomplete_details": {
+    "reason": "max_tokens"
+  },
+  "timing_limit": "Original fixture did not persist retry wall/first-delta after status assertion; these client timings are unavailable and are not reconstructed.",
+  "source_files": {
+    "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e7/near-tail/recover_cancel_decode.py": "d31ff4d5e038852f7c25413c03a8e0c1f45b6347b25898015e9f33ddf65a2ec3",
+    "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e7/near-tail/qualify_managed.py": "1b3cd50b593017ec97ad5bbc406072a5d2390ae9c288894e88a55e0414f97abf"
+  },
+  "artifacts": {
+    "summary.json": "dfc8d1ce17a195b44245d56a48de44aed841e4bf8d4189e215b3f3a3c9d81405",
+    "cancel-decode.request.json": "14965d1768ad779761da82e27dc2168adf67ab5f771b412af00271834f56f4cc",
+    "retry-discarded-answer.request.json": "14965d1768ad779761da82e27dc2168adf67ab5f771b412af00271834f56f4cc",
+    "retry-discarded-answer.response.json": "8db8ca79c2bfe3a03a4ffb50ee4a8a8db69a4764cbb4ccb887295bc01b8e2dcc",
+    "retry-discarded-answer.events.jsonl": "9004f09fcc9464e27f61d4c6a4d605bb04d7ab7e0d4419acdd6f19039b02a96a",
+    "boot-1.trace.txt": "6f4a8e99f9e125c58d8b571540617b690c39b82e57e8042cc6470cd6b8e7b1d5",
+    "boot-2.trace.txt": "1d2f554aeefe3dc30756ef64297bf56b5be8883f346d140bfbc081924da8db79",
+    "logs/ds4-q38fn-server.log": "c4b3fd477ca7cea1d0587cedfe76f14550006422ad8e39077d6baf019d09ea40"
+  },
+  "original_executed_runner_sha256": "5a95c9f4842f285a3fc8c9083939040b4842e1678d44e0002bb39c8f167ce0b4",
+  "executed_runner_identity_scope": "Frozen source copy before the terminal assertion correction; original run summary remains failed."
+}

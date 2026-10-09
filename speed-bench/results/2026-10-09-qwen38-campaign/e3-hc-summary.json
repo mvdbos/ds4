@@ -1,0 +1,67 @@
+{
+  "runs": [
+    {
+      "run": 1,
+      "block": 1,
+      "arm": "control",
+      "tokens": 16384,
+      "seconds": 11.778495
+    },
+    {
+      "run": 2,
+      "block": 1,
+      "arm": "candidate",
+      "tokens": 16384,
+      "seconds": 12.468669
+    },
+    {
+      "run": 3,
+      "block": 1,
+      "arm": "candidate",
+      "tokens": 16384,
+      "seconds": 12.106686
+    },
+    {
+      "run": 4,
+      "block": 1,
+      "arm": "control",
+      "tokens": 16384,
+      "seconds": 11.950772
+    },
+    {
+      "run": 5,
+      "block": 2,
+      "arm": "candidate",
+      "tokens": 16384,
+      "seconds": 12.035162
+    },
+    {
+      "run": 6,
+      "block": 2,
+      "arm": "control",
+      "tokens": 16384,
+      "seconds": 11.96703
+    },
+    {
+      "run": 7,
+      "block": 2,
+      "arm": "control",
+      "tokens": 16384,
+      "seconds": 11.854323
+    },
+    {
+      "run": 8,
+      "block": 2,
+      "arm": "candidate",
+      "tokens": 16384,
+      "seconds": 11.662776
+    }
+  ],
+  "balanced_block_candidate_control_time_ratios": [
+    1.0356558843558041,
+    0.994819143983971
+  ],
+  "reported_aggregate_delta_percent": -1.497,
+  "all_frontier_logits_exact": true,
+  "decision": "do not adopt: no consistent speed win; full lifecycle promotion checks not attempted"
+}

@@ -1,0 +1,6 @@
+server:
+ds4-server: thinking not closed, ignoring incomplete Qwen tool calls in reasoning
+[measure] 1MiB blank run / 64KiB raw leading bytes: 0.05 ms
+[measure] 100k-id map, 500 sampled two-call spans: text=630050 trailer=1270788 measure=0.83 ms write=2.25 ms
+server: OK
+ds4 tests: ok

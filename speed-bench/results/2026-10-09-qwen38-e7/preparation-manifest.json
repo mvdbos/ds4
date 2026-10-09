@@ -1,0 +1,16 @@
+{
+  "status": "source/CPU evidence only; scripts not built or run against model/server",
+  "hashes": {
+    "analyze_reachability.py": "5054d57b61383bba8cb2485c5598b08d492d52595d71185764b485aaf59b7ab9",
+    "root_long_probe.py": "2105531149dbe12f40c2e4e27c57f1a2d473b488d6a59f34d5699cc571dd5e90",
+    "cache-placement-audit.md": "0e5a37e748696ffe7bd7eada9d06046e6205e5820eb493089867464a13822640",
+    "conditional-matrix.json": "796c56036a32b66980b2aa732a20d3b8d37af544481ba4074f1cbb48c7336bd4",
+    "source-evidence.json": "34fc8dd62a072e1455b1af74fdab2621032b641ae06d05ea2aea5b5731047c34"
+  },
+  "verification": [
+    "Python AST syntax",
+    "JSON parse",
+    "15 reachability cases with gcd assertion",
+    "existing E1 summary/save log extraction"
+  ]
+}

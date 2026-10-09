@@ -1,0 +1,23 @@
+{
+  "observer": "speed-bench/results/2026-10-09-qwen38-e8/oracle-code16-mtp2-v1",
+  "original": "speed-bench/results/2026-10-09-qwen38-e8/oracle-code16-mtp2-original-v1",
+  "all_checked_equal": true,
+  "checks": {
+    "oracle_matching_stop_policy_valid": true,
+    "oracle_token_first_mismatch": true,
+    "oracle_same_prefix_rows": true,
+    "oracle_different_prefix_rows": true,
+    "oracle_different_prefix_differing_rows": true,
+    "oracle_mismatch_rows": true,
+    "oracle_first_mismatch": true,
+    "oracle_max_abs": true,
+    "generated_tokens": true,
+    "cycles": true,
+    "api_returned_tokens": true,
+    "internal_stop_tokens": true,
+    "internal_eos_tokens": true,
+    "session_pos_after": true,
+    "token_bytes_equal": true
+  },
+  "scope": "Checks oracle mismatch metrics/counts and generated token bytes; does not compare observer timing as acceptance or prove a particular layer cause."
+}

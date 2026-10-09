@@ -1,0 +1,243 @@
+{
+  "scope": "sampled Responses/cache-placement observation, not a state/logit equality oracle",
+  "interval_requested": 10000,
+  "interval_effective": 10240,
+  "chunk": 8192,
+  "ctx": 262144,
+  "kv_MiB": 256000,
+  "mtp": "opportunistic/non-exact",
+  "template_sha256": "abdda9bcf566d25afcb2701dc7c3f82ef505084d7fcc1cfde35536093f740c21",
+  "server_sha256": "c2992a1fc6d241f374c329c47966dc398bde7075cce1aabdb3603e3bf77e050a",
+  "requests": [
+    {
+      "label": "A-initial",
+      "input_tokens": 17066,
+      "cached_tokens": 0,
+      "reported_evaluated": 17066,
+      "decision": {
+        "live_tokens_before": "0",
+        "prompt_tokens": "17066",
+        "live_prompt_common": "0",
+        "memory_token_reusable": "0",
+        "memory_miss_reason": "no-live-checkpoint",
+        "tool_replay": "mem=0 disk=0 canonical=0 missing_ids=0",
+        "cache_source": "none",
+        "cached_tokens": "0",
+        "disk_cached_tokens": "0"
+      },
+      "seconds": 11.786672750022262,
+      "first_useful_delta_seconds": 11.786557875107974,
+      "cache_before": {
+        "bytes": 0,
+        "files": []
+      },
+      "cache_after": {
+        "bytes": 635338230,
+        "files": [
+          {
+            "file": "9c2b36cedd1e6868ef9cf8a6e715c5ce9fffb5e9.kv",
+            "bytes": 635338230
+          }
+        ]
+      },
+      "save_lines": [
+        "1009 21:19:23 ds4-server: kv cache stored tokens=16384 trimmed=682 reason=cold key=token-text size=605.91 MiB save=63.3 ms"
+      ],
+      "eviction_lines": [],
+      "progress_lines": [
+        "1009 21:19:18 ds4-server: chat ctx=0..17066:17066 RESPPROTO TOOLS prefill chunk 8192/17066 (48.0%) chunk=0.00 t/s avg=1687.29 t/s 4.855s",
+        "1009 21:19:22 ds4-server: chat ctx=0..17066:17066 RESPPROTO TOOLS prefill chunk 16384/17066 (96.0%) chunk=1731.90 t/s avg=1709.31 t/s 9.585s",
+        "1009 21:19:23 ds4-server: chat ctx=0..17066:17066 RESPPROTO TOOLS prefill chunk 17066/17066 (100.0%) chunk=796.87 t/s avg=1634.51 t/s 10.441s"
+      ]
+    },
+    {
+      "label": "A-long-append",
+      "input_tokens": 73456,
+      "cached_tokens": 17162,
+      "reported_evaluated": 56294,
+      "decision": {
+        "live_tokens_before": "17162",
+        "prompt_tokens": "73456",
+        "live_prompt_common": "17162",
+        "memory_token_reusable": "1",
+        "memory_miss_reason": "live-prefix-match",
+        "tool_replay": "mem=1 disk=0 canonical=0 missing_ids=0",
+        "cache_source": "memory-token",
+        "cached_tokens": "17162",
+        "disk_cached_tokens": "0"
+      },
+      "seconds": 37.206669750157744,
+      "first_useful_delta_seconds": 37.18665720894933,
+      "cache_before": {
+        "bytes": 635338230,
+        "files": [
+          {
+            "file": "9c2b36cedd1e6868ef9cf8a6e715c5ce9fffb5e9.kv",
+            "bytes": 635338230
+          }
+        ]
+      },
+      "cache_after": {
+        "bytes": 635338230,
+        "files": [
+          {
+            "file": "9c2b36cedd1e6868ef9cf8a6e715c5ce9fffb5e9.kv",
+            "bytes": 635338230
+          }
+        ]
+      },
+      "save_lines": [],
+      "eviction_lines": [],
+      "progress_lines": [
+        "1009 21:19:30 ds4-server: chat ctx=17162..73456:56294 RESPPROTO TOOLS prefill chunk 8192/56294 (14.6%) chunk=0.00 t/s avg=1663.84 t/s 4.924s",
+        "1009 21:19:35 ds4-server: chat ctx=17162..73456:56294 RESPPROTO TOOLS prefill chunk 16384/56294 (29.1%) chunk=1647.94 t/s avg=1655.85 t/s 9.895s",
+        "1009 21:19:40 ds4-server: chat ctx=17162..73456:56294 RESPPROTO TOOLS prefill chunk 24576/56294 (43.7%) chunk=1605.76 t/s avg=1638.81 t/s 14.996s",
+        "1009 21:19:45 ds4-server: chat ctx=17162..73456:56294 RESPPROTO TOOLS prefill chunk 32768/56294 (58.2%) chunk=1571.42 t/s avg=1621.43 t/s 20.209s",
+        "1009 21:19:50 ds4-server: chat ctx=17162..73456:56294 RESPPROTO TOOLS prefill chunk 40960/56294 (72.8%) chunk=1520.57 t/s avg=1600.20 t/s 25.597s",
+        "1009 21:19:56 ds4-server: chat ctx=17162..73456:56294 RESPPROTO TOOLS prefill chunk 49152/56294 (87.3%) chunk=1507.26 t/s avg=1583.92 t/s 31.032s",
+        "1009 21:20:01 ds4-server: chat ctx=17162..73456:56294 RESPPROTO TOOLS prefill chunk 56294/56294 (100.0%) chunk=1260.58 t/s avg=1534.00 t/s 36.697s"
+      ]
+    },
+    {
+      "label": "B-switch",
+      "input_tokens": 16472,
+      "cached_tokens": 0,
+      "reported_evaluated": 16472,
+      "decision": {
+        "live_tokens_before": "73482",
+        "prompt_tokens": "16472",
+        "live_prompt_common": "15304",
+        "memory_token_reusable": "0",
+        "memory_miss_reason": "token-mismatch",
+        "tool_replay": "mem=0 disk=0 canonical=0 missing_ids=0",
+        "cache_source": "none",
+        "cached_tokens": "0",
+        "disk_cached_tokens": "0"
+      },
+      "seconds": 12.373206207994372,
+      "first_useful_delta_seconds": 12.35334337502718,
+      "cache_before": {
+        "bytes": 635338230,
+        "files": [
+          {
+            "file": "9c2b36cedd1e6868ef9cf8a6e715c5ce9fffb5e9.kv",
+            "bytes": 635338230
+          }
+        ]
+      },
+      "cache_after": {
+        "bytes": 3898144902,
+        "files": [
+          {
+            "file": "9c2b36cedd1e6868ef9cf8a6e715c5ce9fffb5e9.kv",
+            "bytes": 635338230
+          },
+          {
+            "file": "a2468a69e5ed5621bf83518a15ba54dfd7073b18.kv",
+            "bytes": 635338178
+          },
+          {
+            "file": "ea74fbe8a5a0fdf237b177a5648431f0d01e0b18.kv",
+            "bytes": 2627468494
+          }
+        ]
+      },
+      "save_lines": [
+        "1009 21:20:03 ds4-server: kv cache stored tokens=73482 trimmed=0 reason=evict key=responses-visible size=2505.75 MiB save=709.8 ms",
+        "1009 21:20:13 ds4-server: kv cache stored tokens=16384 trimmed=88 reason=cold key=token-text size=605.91 MiB save=55.3 ms"
+      ],
+      "eviction_lines": [],
+      "progress_lines": [
+        "1009 21:20:08 ds4-server: chat ctx=0..16472:16472 RESPPROTO TOOLS prefill chunk 8192/16472 (49.7%) chunk=0.00 t/s avg=1572.62 t/s 5.209s",
+        "1009 21:20:13 ds4-server: chat ctx=0..16472:16472 RESPPROTO TOOLS prefill chunk 16384/16472 (99.5%) chunk=1587.39 t/s avg=1579.97 t/s 10.370s",
+        "1009 21:20:14 ds4-server: chat ctx=0..16472:16472 RESPPROTO TOOLS prefill chunk 16472/16472 (100.0%) chunk=216.97 t/s avg=1528.67 t/s 10.775s"
+      ]
+    },
+    {
+      "label": "A-return",
+      "input_tokens": 73504,
+      "cached_tokens": 16384,
+      "reported_evaluated": 57120,
+      "decision": {
+        "live_tokens_before": "16503",
+        "prompt_tokens": "73504",
+        "live_prompt_common": "15304",
+        "memory_token_reusable": "0",
+        "memory_miss_reason": "token-mismatch",
+        "tool_replay": "mem=1 disk=0 canonical=0 missing_ids=0",
+        "cache_source": "disk-text",
+        "cached_tokens": "16384",
+        "disk_cached_tokens": "16384",
+        "disk_cache_file": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e7/release-abba-0-control/kv/9c2b36cedd1e6868ef9cf8a6e715c5ce9fffb5e9.kv"
+      },
+      "seconds": 38.892700374592096,
+      "first_useful_delta_seconds": 38.872266958002,
+      "cache_before": {
+        "bytes": 3898144902,
+        "files": [
+          {
+            "file": "9c2b36cedd1e6868ef9cf8a6e715c5ce9fffb5e9.kv",
+            "bytes": 635338230
+          },
+          {
+            "file": "a2468a69e5ed5621bf83518a15ba54dfd7073b18.kv",
+            "bytes": 635338178
+          },
+          {
+            "file": "ea74fbe8a5a0fdf237b177a5648431f0d01e0b18.kv",
+            "bytes": 2627468494
+          }
+        ]
+      },
+      "cache_after": {
+        "bytes": 5990328516,
+        "files": [
+          {
+            "file": "001957a534447c5c2100e91a1bd86dc793cc1981.kv",
+            "bytes": 1409796732
+          },
+          {
+            "file": "04f64d75d9d15d1a2e84077e3236306328fcadc2.kv",
+            "bytes": 682386882
+          },
+          {
+            "file": "9c2b36cedd1e6868ef9cf8a6e715c5ce9fffb5e9.kv",
+            "bytes": 635338230
+          },
+          {
+            "file": "a2468a69e5ed5621bf83518a15ba54dfd7073b18.kv",
+            "bytes": 635338178
+          },
+          {
+            "file": "ea74fbe8a5a0fdf237b177a5648431f0d01e0b18.kv",
+            "bytes": 2627468494
+          }
+        ]
+      },
+      "save_lines": [
+        "1009 21:20:14 ds4-server: kv cache stored tokens=16503 trimmed=0 reason=evict key=responses-visible size=650.77 MiB save=58.9 ms",
+        "1009 21:20:31 ds4-server: kv cache stored tokens=40960 trimmed=0 reason=continued key=token-text size=1344.49 MiB save=132.4 ms"
+      ],
+      "eviction_lines": [],
+      "progress_lines": [
+        "1009 21:20:20 ds4-server: chat ctx=16384..73504:57120 RESPPROTO TOOLS prefill chunk 8192/57120 (14.3%) chunk=0.00 t/s avg=1546.20 t/s 5.298s",
+        "1009 21:20:25 ds4-server: chat ctx=16384..73504:57120 RESPPROTO TOOLS prefill chunk 16384/57120 (28.7%) chunk=1584.91 t/s avg=1565.31 t/s 10.467s",
+        "1009 21:20:30 ds4-server: chat ctx=16384..73504:57120 RESPPROTO TOOLS prefill chunk 24576/57120 (43.0%) chunk=1546.15 t/s avg=1558.87 t/s 15.765s",
+        "1009 21:20:36 ds4-server: chat ctx=16384..73504:57120 RESPPROTO TOOLS prefill chunk 32768/57120 (57.4%) chunk=1464.59 t/s avg=1534.18 t/s 21.359s",
+        "1009 21:20:41 ds4-server: chat ctx=16384..73504:57120 RESPPROTO TOOLS prefill chunk 40960/57120 (71.7%) chunk=1514.84 t/s avg=1530.28 t/s 26.766s",
+        "1009 21:20:47 ds4-server: chat ctx=16384..73504:57120 RESPPROTO TOOLS prefill chunk 49152/57120 (86.1%) chunk=1522.76 t/s avg=1529.02 t/s 32.146s",
+        "1009 21:20:53 ds4-server: chat ctx=16384..73504:57120 RESPPROTO TOOLS prefill chunk 57120/57120 (100.0%) chunk=1282.88 t/s avg=1489.16 t/s 38.357s"
+      ]
+    }
+  ],
+  "substantial_gap": true,
+  "status": "complete",
+  "observed_long_append_start": 17162,
+  "observed_long_append_start_mod2048": 778,
+  "observed_long_append_start_mod8192": 778,
+  "checkpoint_gap_tokens": 57072,
+  "placement_gate": "conditional follow-up warranted",
+  "server_binary": "/Users/matthijs/Projects/ds4/ds4-server",
+  "arm": "control",
+  "comparison_scope": "Fixed protocol/input, own sampled histories; no generated-token equality claim."
+}

@@ -1,0 +1,15 @@
+{
+  "bench/ds4_bench_e5.c": "fd0634a5c42e34cc048cbcc03bb3ba69ce1bd07aa0733755c55ebb6d50904bc1",
+  "bench/ds4_bench_e5.o": "b15d0e491da6c36979228402dfe4190ca79dac10aa42e1f55abb3fda744f1c5e",
+  "bench/ds4-bench-e5-control": "deadc91c4c6ea5e8303713368031fdf7f4bc84601f16e179faa748c3954bd5cd",
+  "bench/ds4-bench-e5-capture": "5af8d2561f7f77f958198b8414b3db79265f952a33bf4333074889de574dac47",
+  "diagnostics/source-manifest.json": "136c7796571a20a110b51afa6bad7f6208143db61ad858b37c2dbe9a8e70e3d5",
+  "diagnostics/e5_capture.h": "3965ec670384ee902b2fad12ea1fadbce2f23b6be0ce99a663bdb7750bf10ab9",
+  "diagnostics/e5_metal_capture.h": "c169c420692416847dfeda5cf3604e78241a9c53b2de86509fe5f6643a138a1e",
+  "diagnostics/e5_api.h": "7c36aeafe269a9942d29dc2bd9e4346c0a630730456906e6d3b1c7c9e07380ad",
+  "diagnostics/ds4_e5_probe.o": "59306808cbadbe66e128b790d52ff41d123f8f3a07ef2bb39d3f5d8b3922d393",
+  "diagnostics/ds4_metal_e5_probe.o": "bde084aa9c3888962c20de7e10624ec6996c2d07937fbc34dbd532836632b341",
+  "diagnostics/build.log": "4dae084cdd2c782b23c5fafc3bd659fb743ed9e8065a4d62207a768d32f9255b",
+  "analysis/expert_analysis.py": "2f51f9e80d764880b494da853876efc2503c706e9e48db86bf6219a236d1bfc8",
+  "analysis/test_expert_analysis.py": "5b190785ca0979a53d2b81928769c1f481c4f837851026e5945a9f2d0b1479db"
+}

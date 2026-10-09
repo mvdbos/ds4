@@ -1,0 +1,423 @@
+{
+  "valid_measured_records": 1632,
+  "warnings": [],
+  "profile_runs": 4,
+  "independent_performance_repetitions": 0,
+  "long_prefix_chunks": 16,
+  "long_prefix_chunks_are_independent_replicates": false,
+  "first_two_chunks_counts_identical_to_short_code": true,
+  "observer_correctness": {
+    "frontiers": 16,
+    "bytes": 15892480,
+    "all_finite_and_exact": true,
+    "records": [
+      {
+        "corpus": "code",
+        "file": "frontier_016384.logits.json",
+        "vocab": 248320,
+        "bytes": 993280,
+        "sha256_f32": "514082cf7a93c48dde34fcfed373f9c7dfb24d21476d8eab4c39f94f29bc7a09",
+        "exact": true
+      },
+      {
+        "corpus": "code",
+        "file": "frontier_016896.logits.json",
+        "vocab": 248320,
+        "bytes": 993280,
+        "sha256_f32": "fa0fbeb2032f81ecebce9272949b4770e9078f600d2365d04a97e6ad45b5d2a8",
+        "exact": true
+      },
+      {
+        "corpus": "code",
+        "file": "frontier_018944.logits.json",
+        "vocab": 248320,
+        "bytes": 993280,
+        "sha256_f32": "6eb104fa71b3bd814ff95b545a4e80e4eddd9deab141bb260a1ebcdf9bb5a1a2",
+        "exact": true
+      },
+      {
+        "corpus": "code",
+        "file": "frontier_027136.logits.json",
+        "vocab": 248320,
+        "bytes": 993280,
+        "sha256_f32": "8a828f5f861534f2ee54fb0db459d9fc317d5429f23d5648fd18322eba2d5849",
+        "exact": true
+      },
+      {
+        "corpus": "text",
+        "file": "frontier_016384.logits.json",
+        "vocab": 248320,
+        "bytes": 993280,
+        "sha256_f32": "9af9b045ab840b87e427acfb7c5ccdfcd0ede73e9ed95b31b7121cd0c668761f",
+        "exact": true
+      },
+      {
+        "corpus": "text",
+        "file": "frontier_016896.logits.json",
+        "vocab": 248320,
+        "bytes": 993280,
+        "sha256_f32": "622420f939c2871e744b48ba914c35eb6acfb72dd11c74185748993d7b90f466",
+        "exact": true
+      },
+      {
+        "corpus": "text",
+        "file": "frontier_018944.logits.json",
+        "vocab": 248320,
+        "bytes": 993280,
+        "sha256_f32": "14b8a462c7bf9fa240b17b89995fade67b9a35a877aca62912e1d956a7fb6202",
+        "exact": true
+      },
+      {
+        "corpus": "text",
+        "file": "frontier_027136.logits.json",
+        "vocab": 248320,
+        "bytes": 993280,
+        "sha256_f32": "b0a4735edc862f0a689537ebb2e65ab351100b6727d140d604108b619dfe6afd",
+        "exact": true
+      },
+      {
+        "corpus": "agent",
+        "file": "frontier_016384.logits.json",
+        "vocab": 248320,
+        "bytes": 993280,
+        "sha256_f32": "2aa3ac3f0e853b2802d6fd3f805ac86359275ee289b17a76c2bce1b4ddb2a969",
+        "exact": true
+      },
+      {
+        "corpus": "agent",
+        "file": "frontier_016896.logits.json",
+        "vocab": 248320,
+        "bytes": 993280,
+        "sha256_f32": "74215c9648ff0a0cf27b7f39efaf54f1be0464c2dcba5df1b39c54d7b9d3a08a",
+        "exact": true
+      },
+      {
+        "corpus": "agent",
+        "file": "frontier_018944.logits.json",
+        "vocab": 248320,
+        "bytes": 993280,
+        "sha256_f32": "8c7a887b48603d7bf65b78a16b64b8fb169b678ee60fdf4646ab421874d12a82",
+        "exact": true
+      },
+      {
+        "corpus": "agent",
+        "file": "frontier_027136.logits.json",
+        "vocab": 248320,
+        "bytes": 993280,
+        "sha256_f32": "25809d725c1b2b8fd9f296e27a9b125f23faf3a5f551095ed92c471d204980a5",
+        "exact": true
+      },
+      {
+        "corpus": "code-128k",
+        "file": "frontier_131072.logits.json",
+        "vocab": 248320,
+        "bytes": 993280,
+        "sha256_f32": "b55cd540ce1c7d7099c05901c63c6ce62cd9bfd2e54d0c4630fef2cdcf2a332d",
+        "exact": true
+      },
+      {
+        "corpus": "code-128k",
+        "file": "frontier_131584.logits.json",
+        "vocab": 248320,
+        "bytes": 993280,
+        "sha256_f32": "95214b18fabb1a06c9e5a98470d2b87f99e3a62c31a63b13137ae26f8fea0c0d",
+        "exact": true
+      },
+      {
+        "corpus": "code-128k",
+        "file": "frontier_133632.logits.json",
+        "vocab": 248320,
+        "bytes": 993280,
+        "sha256_f32": "f8aaf03ef9a5914e8d8ebbefddbd4fa5eb2a413088f744d47af630fd7128543f",
+        "exact": true
+      },
+      {
+        "corpus": "code-128k",
+        "file": "frontier_141824.logits.json",
+        "vocab": 248320,
+        "bytes": 993280,
+        "sha256_f32": "818e6bacaf4801b886bd1b5faf172b8fd4d202ab438abae2ca9603b1dc96e9ac",
+        "exact": true
+      }
+    ]
+  },
+  "append_comparisons": [
+    {
+      "T": 512,
+      "short_prefix": {
+        "pos": 16384,
+        "T": 512,
+        "layers": 48,
+        "routed_mid_down_ms": 188.22199999999998,
+        "all_seven_moe_buckets_ms": 269.28599999999994,
+        "bucket_ms": {
+          "router": 20.291000000000004,
+          "lists": 10.274,
+          "mid": 115.84299999999998,
+          "shared_mid": 21.4,
+          "down": 72.37899999999999,
+          "shared_down": 11.642999999999997,
+          "reduce": 17.456
+        },
+        "cv_range": [
+          2.1976994363424676,
+          4.172730483448458
+        ],
+        "empty_expert_observations": 12949,
+        "active_count_median_range": [
+          3.0,
+          24.0
+        ],
+        "maximum_count_range": [
+          186,
+          429
+        ],
+        "token_lane_utilization": 0.4708767627222563,
+        "main_effective_multi_iteration_work_share_range": {
+          "mid": [
+            0.0,
+            0.0
+          ],
+          "down": [
+            0.0,
+            0.0
+          ]
+        },
+        "max_stripe_iterations": {
+          "mid": 1,
+          "down": 1
+        }
+      },
+      "long_prefix": {
+        "pos": 131072,
+        "T": 512,
+        "layers": 48,
+        "routed_mid_down_ms": 232.702,
+        "all_seven_moe_buckets_ms": 316.468,
+        "bucket_ms": {
+          "router": 20.925,
+          "lists": 8.915999999999997,
+          "mid": 142.506,
+          "shared_mid": 23.343999999999994,
+          "down": 90.196,
+          "shared_down": 12.620999999999997,
+          "reduce": 17.960000000000004
+        },
+        "cv_range": [
+          1.369634417463288,
+          3.8294806273174955
+        ],
+        "empty_expert_observations": 7411,
+        "active_count_median_range": [
+          4.0,
+          12.0
+        ],
+        "maximum_count_range": [
+          83,
+          488
+        ],
+        "token_lane_utilization": 0.38125496425734706,
+        "main_effective_multi_iteration_work_share_range": {
+          "mid": [
+            0.0,
+            0.0
+          ],
+          "down": [
+            0.0,
+            0.0
+          ]
+        },
+        "max_stripe_iterations": {
+          "mid": 1,
+          "down": 1
+        }
+      },
+      "comparison_limitation": "Different appended content/history and separate diagnostic sessions; not a controlled context-length effect or independent performance replication."
+    },
+    {
+      "T": 2048,
+      "short_prefix": {
+        "pos": 16896,
+        "T": 2048,
+        "layers": 48,
+        "routed_mid_down_ms": 423.3979999999999,
+        "all_seven_moe_buckets_ms": 587.6139999999999,
+        "bucket_ms": {
+          "router": 47.446,
+          "lists": 9.977999999999996,
+          "mid": 262.98699999999997,
+          "shared_mid": 36.50000000000001,
+          "down": 160.41099999999997,
+          "shared_down": 19.229000000000003,
+          "reduce": 51.062999999999995
+        },
+        "cv_range": [
+          2.0824766467778213,
+          4.206027982160693
+        ],
+        "empty_expert_observations": 9612,
+        "active_count_median_range": [
+          4.0,
+          78.0
+        ],
+        "maximum_count_range": [
+          734,
+          1730
+        ],
+        "token_lane_utilization": 0.7535691507628907,
+        "main_effective_multi_iteration_work_share_range": {
+          "mid": [
+            0.10488466006527632,
+            0.6349206349206349
+          ],
+          "down": [
+            0.10488466006527632,
+            0.6349206349206349
+          ]
+        },
+        "max_stripe_iterations": {
+          "mid": 4,
+          "down": 4
+        }
+      },
+      "long_prefix": {
+        "pos": 131584,
+        "T": 2048,
+        "layers": 48,
+        "routed_mid_down_ms": 465.447,
+        "all_seven_moe_buckets_ms": 631.6700000000001,
+        "bucket_ms": {
+          "router": 49.68600000000001,
+          "lists": 10.147,
+          "mid": 286.44000000000005,
+          "shared_mid": 37.951000000000015,
+          "down": 179.00699999999995,
+          "shared_down": 19.668,
+          "reduce": 48.77100000000001
+        },
+        "cv_range": [
+          1.0832419332436776,
+          3.3791131620173287
+        ],
+        "empty_expert_observations": 2735,
+        "active_count_median_range": [
+          11.0,
+          32.5
+        ],
+        "maximum_count_range": [
+          253,
+          1821
+        ],
+        "token_lane_utilization": 0.7017383557575896,
+        "main_effective_multi_iteration_work_share_range": {
+          "mid": [
+            0.0,
+            0.42598810154915473
+          ],
+          "down": [
+            0.0,
+            0.42598810154915473
+          ]
+        },
+        "max_stripe_iterations": {
+          "mid": 4,
+          "down": 4
+        }
+      },
+      "comparison_limitation": "Different appended content/history and separate diagnostic sessions; not a controlled context-length effect or independent performance replication."
+    },
+    {
+      "T": 8192,
+      "short_prefix": {
+        "pos": 18944,
+        "T": 8192,
+        "layers": 48,
+        "routed_mid_down_ms": 1411.1570000000002,
+        "all_seven_moe_buckets_ms": 1873.933,
+        "bucket_ms": {
+          "router": 151.15799999999996,
+          "lists": 13.219000000000001,
+          "mid": 860.585,
+          "shared_mid": 86.89600000000002,
+          "down": 550.572,
+          "shared_down": 44.301999999999985,
+          "reduce": 167.20100000000002
+        },
+        "cv_range": [
+          0.9405945833173905,
+          2.6404752176454904
+        ],
+        "empty_expert_observations": 563,
+        "active_count_median_range": [
+          39.0,
+          122.0
+        ],
+        "maximum_count_range": [
+          1137,
+          4855
+        ],
+        "token_lane_utilization": 0.9083651201987049,
+        "main_effective_multi_iteration_work_share_range": {
+          "mid": [
+            0.0,
+            0.253513848697809
+          ],
+          "down": [
+            0.13118506326509619,
+            0.610957523770153
+          ]
+        },
+        "max_stripe_iterations": {
+          "mid": 3,
+          "down": 10
+        }
+      },
+      "long_prefix": {
+        "pos": 133632,
+        "T": 8192,
+        "layers": 48,
+        "routed_mid_down_ms": 1471.409,
+        "all_seven_moe_buckets_ms": 1943.768,
+        "bucket_ms": {
+          "router": 156.833,
+          "lists": 13.293000000000001,
+          "mid": 896.382,
+          "shared_mid": 89.325,
+          "down": 575.027,
+          "shared_down": 46.12199999999998,
+          "reduce": 166.78599999999994
+        },
+        "cv_range": [
+          1.0770761712215535,
+          3.195918675310625
+        ],
+        "empty_expert_observations": 1173,
+        "active_count_median_range": [
+          39.0,
+          123.0
+        ],
+        "maximum_count_range": [
+          1170,
+          6930
+        ],
+        "token_lane_utilization": 0.9086002026012822,
+        "main_effective_multi_iteration_work_share_range": {
+          "mid": [
+            0.0,
+            0.336965579129543
+          ],
+          "down": [
+            0.16435574859610122,
+            0.6464457406576501
+          ]
+        },
+        "max_stripe_iterations": {
+          "mid": 4,
+          "down": 14
+        }
+      },
+      "comparison_limitation": "Different appended content/history and separate diagnostic sessions; not a controlled context-length effect or independent performance replication."
+    }
+  ],
+  "candidate_gate": "Counts identify representative replay cases, but do not establish occupancy loss or scheduler headroom. No usable scheduling prototype or measured candidate comparison exists; do not promote a production scheduling change on these profiles."
+}

@@ -1,0 +1,20 @@
+{
+  "status": "source-only prepared; not executed; conditional on observed substantial long return gap",
+  "production_kv": "never read-write; use fresh test-owned KV/run/log directories only",
+  "model_owner": "root; managed ds4-q38fn-start/ds4-stop only; one huge process at a time",
+  "fixed": {"ctx": 262144, "prefill_chunk": 8192, "boundary_align": 2048, "boundary_trim": 32, "kv_MiB": 256000, "temperature": 0.6, "reasoning": "low", "MTP": "opportunistic/non-exact", "batching": false},
+  "initial_gate": "root_long_probe.py control10000: sampled17K A -> append>=32K -> B switch -> A return; capture actual gap/cadence; no candidate implementation",
+  "cases": [
+    {"id": "reachability", "when": "control shows substantial gap", "requested_intervals": [10000,20000,30000], "starting_offsets_mod8192": [0,2048,4096,6144], "also": "actual sampled live frontier with offset not divisible by2048", "oracle": "log each reached valid frontier and actual continued save; distinguish full chunks/final tails/decode; no chunk split"},
+    {"id": "branch-boundary", "when": "gap attributable to missing useful reached frontier", "history": "branch immediately before/after an observed checkpoint using exact canonical parent histories", "oracle": "longest eligible prefix; no cached tokens beyond divergence; same-boundary next logits/state and actual decode if testing a policy candidate"},
+    {"id": "periodic-near-tail-overlap", "when": "near-tail prototype is subsequently authorized", "history": "same frontier useful to periodic and supplementary policy", "oracle": "one snapshot per key/frontier; supplementary tail evicted before valuable shared/periodic anchors; no extra geometry"},
+    {"id": "restart", "when": "substantial control gap established", "operation": "graceful managed stop then restart same isolated KV directory with new trace path", "oracle": "measured disk restoration/frontier/tool-map identity and suffix; do not count live memory reuse"},
+    {"id": "cancel-prefill", "when": "gap established or candidate introduced", "operation": "close streaming request after a logged completed8192 chunk; wait for backend-safe cancellation", "oracle": "only valid completed frontier can survive/save; retry request does not publish an in-flight recurrent checkpoint"},
+    {"id": "cancel-decode", "when": "gap established; existing tool replay is supplemental", "operation": "discard streamed sampled generation, retry from exact retained client history", "oracle": "canonical/tool suffix semantics; same-boundary restore oracle for any candidate; no stale hidden-state live hit"},
+    {"id": "partial-publication", "when": "candidate changes persistence or a concrete failure is observed", "operation": "after managed stop, create/truncate ONLY a copied isolated checkpoint and leave an ignored .kv.tmp fixture; restart isolated copy", "oracle": "partial file rejected, intact older checkpoint usable, no published invalid payload; never truncate production cache or inject failure into model files"},
+    {"id": "incoming-outgoing-capacity", "when": "only if sufficient-budget case shows incoming victim signature", "operation": "record both snapshot sizes then set a separate isolated budget that admits each file but stresses coexistence", "oracle": "distinguish capacity churn from outgoing store evicting incoming selected file; retain measured pre/final manifests and failed-write side effects"}
+  ],
+  "record": ["source/binary/model identity", "canonical request/history digest", "live/common/restored/evaluated token counts", "save reason/frontier/file size/latency", "load time", "written/deleted bytes", "peak disk use", "first useful delta", "request wall time", "eviction victim", "same-boundary state/next-logit oracle limitation"],
+  "keep": "only lower captured-agent replay-plus-save cost with exact intended history/state and no regression; savings include writes/loads",
+  "hold": "no observed substantial gap, geometry-changing requirement, wrong source signature, or value below persistence/state risk"
+}

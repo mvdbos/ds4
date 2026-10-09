@@ -1,0 +1,67 @@
+2026-10-09 13:56:42.023 test_qwen4_kernels[50200:34292029] Metal API Validation Enabled
+ds4: Metal device Apple M5 Max, 128.00 GiB RAM
+ds4: Metal 4 tensor API enabled for Tensor kernels
+ds4: drift-patch flags hc_stable=on norm_unify=on kv_raw_f32=off rope_exp2_log2=off math_safe=off tensor_matmul=on
+ds4: Metal model views created in 0.895 ms, residency requested in 32.249 ms, warmup 6.765 ms (mapped 1536.00 MiB from offset 0.00 MiB)
+ds4: Metal mapped mmaped model as 1 overlapping shared buffers
+  hc defer type=0 E=2560 T=1 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=0 E=2560 T=2 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=0 E=2560 T=3 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=0 E=2560 T=4 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=0 E=2560 T=8 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=0 E=2560 T=9 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=0 E=2560 T=256 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=0 E=40 T=5 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=0 E=264 T=3 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=0 E=2560 T=4 shared=0: exact R/xn/inj/blk and guards
+  hc defer type=0 E=2560 T=9 shared=0: exact R/xn/inj/blk and guards
+  hc defer type=0 E=2560 T=256 shared=0: exact R/xn/inj/blk and guards
+  hc defer type=0 E=2560 T=4 shared=1: exact R/xn/inj/blk and guards
+  hc defer type=0 E=2560 T=9 shared=1: exact R/xn/inj/blk and guards
+  hc defer type=0 E=2560 T=256 shared=1: exact R/xn/inj/blk and guards
+  hc defer type=0 E=2560 T=4 shared=2: exact R/xn/inj/blk and guards
+  hc defer type=0 E=2560 T=9 shared=2: exact R/xn/inj/blk and guards
+  hc defer type=0 E=2560 T=256 shared=2: exact R/xn/inj/blk and guards
+  hc defer type=0 E=2560 T=8192 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=0 E=2560 T=8192 shared=2: exact R/xn/inj/blk and guards
+  hc defer type=1 E=2560 T=1 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=1 E=2560 T=2 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=1 E=2560 T=3 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=1 E=2560 T=4 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=1 E=2560 T=8 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=1 E=2560 T=9 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=1 E=2560 T=256 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=1 E=40 T=5 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=1 E=264 T=3 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=1 E=2560 T=4 shared=0: exact R/xn/inj/blk and guards
+  hc defer type=1 E=2560 T=9 shared=0: exact R/xn/inj/blk and guards
+  hc defer type=1 E=2560 T=256 shared=0: exact R/xn/inj/blk and guards
+  hc defer type=1 E=2560 T=4 shared=1: exact R/xn/inj/blk and guards
+  hc defer type=1 E=2560 T=9 shared=1: exact R/xn/inj/blk and guards
+  hc defer type=1 E=2560 T=256 shared=1: exact R/xn/inj/blk and guards
+  hc defer type=1 E=2560 T=4 shared=2: exact R/xn/inj/blk and guards
+  hc defer type=1 E=2560 T=9 shared=2: exact R/xn/inj/blk and guards
+  hc defer type=1 E=2560 T=256 shared=2: exact R/xn/inj/blk and guards
+  hc defer type=1 E=2560 T=8192 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=1 E=2560 T=8192 shared=2: exact R/xn/inj/blk and guards
+  hc defer type=8 E=2560 T=1 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=8 E=2560 T=2 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=8 E=2560 T=3 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=8 E=2560 T=4 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=8 E=2560 T=8 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=8 E=2560 T=9 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=8 E=2560 T=256 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=8 E=40 T=5 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=8 E=264 T=3 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=8 E=2560 T=4 shared=0: exact R/xn/inj/blk and guards
+  hc defer type=8 E=2560 T=9 shared=0: exact R/xn/inj/blk and guards
+  hc defer type=8 E=2560 T=256 shared=0: exact R/xn/inj/blk and guards
+  hc defer type=8 E=2560 T=4 shared=1: exact R/xn/inj/blk and guards
+  hc defer type=8 E=2560 T=9 shared=1: exact R/xn/inj/blk and guards
+  hc defer type=8 E=2560 T=256 shared=1: exact R/xn/inj/blk and guards
+  hc defer type=8 E=2560 T=4 shared=2: exact R/xn/inj/blk and guards
+  hc defer type=8 E=2560 T=9 shared=2: exact R/xn/inj/blk and guards
+  hc defer type=8 E=2560 T=256 shared=2: exact R/xn/inj/blk and guards
+  hc defer type=8 E=2560 T=8192 shared=-1: exact R/xn/inj/blk and guards
+  hc defer type=8 E=2560 T=8192 shared=2: exact R/xn/inj/blk and guards
+HC deferred-write tests passed
