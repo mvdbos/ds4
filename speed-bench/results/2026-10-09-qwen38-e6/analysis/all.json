@@ -1,0 +1,919 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "label": "code16",
+      "start": 16384,
+      "control": "speed-bench/results/2026-10-09-qwen38-e5/control-code",
+      "capture": "speed-bench/results/2026-10-09-qwen38-e6/capture-code16-v1",
+      "fixture_sha256": "373b795376b1a9cdc636bf5497fb036907235fd4df8a46b2d6199829e718d753",
+      "records": 180,
+      "groups": [
+        {
+          "pos": 0,
+          "T": 8192,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 339.77,
+            "gate_dense": 204.106,
+            "alpha_dense": 20.354,
+            "beta_dense": 18.73,
+            "conv": 128.843,
+            "prep": 27.539,
+            "scan": 368.294,
+            "norm_gate": 49.949,
+            "out_dense": 207.891
+          },
+          "total_gdn_ms": 1365.4759999999999,
+          "dense_projection_ms": 790.851,
+          "conv_prep_ms": 156.382,
+          "scan_fraction_of_diagnostic_gdn": 0.2697183985657749,
+          "prior_wait_ms": 3348.807,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 8192,
+          "T": 8192,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 345.759,
+            "gate_dense": 210.464,
+            "alpha_dense": 21.199,
+            "beta_dense": 20.197,
+            "conv": 124.378,
+            "prep": 28.77,
+            "scan": 369.793,
+            "norm_gate": 50.943,
+            "out_dense": 214.746
+          },
+          "total_gdn_ms": 1386.249,
+          "dense_projection_ms": 812.365,
+          "conv_prep_ms": 153.148,
+          "scan_fraction_of_diagnostic_gdn": 0.26675799225103136,
+          "prior_wait_ms": 3378.833,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 16384,
+          "T": 512,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 31.285,
+            "gate_dense": 23.763,
+            "alpha_dense": 8.518,
+            "beta_dense": 7.288,
+            "conv": 13.552,
+            "prep": 7.224,
+            "scan": 30.176,
+            "norm_gate": 8.978,
+            "out_dense": 19.546
+          },
+          "total_gdn_ms": 150.33,
+          "dense_projection_ms": 90.4,
+          "conv_prep_ms": 20.776,
+          "scan_fraction_of_diagnostic_gdn": 0.20073172354154192,
+          "prior_wait_ms": 393.772,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 16896,
+          "T": 2048,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 102.507,
+            "gate_dense": 61.19,
+            "alpha_dense": 12.642,
+            "beta_dense": 11.829,
+            "conv": 51.352,
+            "prep": 11.974,
+            "scan": 90.771,
+            "norm_gate": 17.582,
+            "out_dense": 58.745
+          },
+          "total_gdn_ms": 418.592,
+          "dense_projection_ms": 246.913,
+          "conv_prep_ms": 63.32599999999999,
+          "scan_fraction_of_diagnostic_gdn": 0.21684838697347297,
+          "prior_wait_ms": 989.528,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 18944,
+          "T": 8192,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 355.379,
+            "gate_dense": 218.203,
+            "alpha_dense": 21.689999999999998,
+            "beta_dense": 20.529,
+            "conv": 126.766,
+            "prep": 28.148,
+            "scan": 370.678,
+            "norm_gate": 50.827,
+            "out_dense": 214.231
+          },
+          "total_gdn_ms": 1406.451,
+          "dense_projection_ms": 830.032,
+          "conv_prep_ms": 154.91400000000002,
+          "scan_fraction_of_diagnostic_gdn": 0.2635555735677958,
+          "prior_wait_ms": 3435.645,
+          "scan_dispatch_nsg": 1
+        }
+      ],
+      "frontiers": [
+        {
+          "file": "frontier_016384.logits.json",
+          "vocab": 248320,
+          "bytes": 993280,
+          "sha256_f32": "514082cf7a93c48dde34fcfed373f9c7dfb24d21476d8eab4c39f94f29bc7a09",
+          "finite_and_exact": true
+        },
+        {
+          "file": "frontier_016896.logits.json",
+          "vocab": 248320,
+          "bytes": 993280,
+          "sha256_f32": "fa0fbeb2032f81ecebce9272949b4770e9078f600d2365d04a97e6ad45b5d2a8",
+          "finite_and_exact": true
+        },
+        {
+          "file": "frontier_018944.logits.json",
+          "vocab": 248320,
+          "bytes": 993280,
+          "sha256_f32": "6eb104fa71b3bd814ff95b545a4e80e4eddd9deab141bb260a1ebcdf9bb5a1a2",
+          "finite_and_exact": true
+        },
+        {
+          "file": "frontier_027136.logits.json",
+          "vocab": 248320,
+          "bytes": 993280,
+          "sha256_f32": "8a828f5f861534f2ee54fb0db459d9fc317d5429f23d5648fd18322eba2d5849",
+          "finite_and_exact": true
+        }
+      ]
+    },
+    {
+      "label": "agent16",
+      "start": 16384,
+      "control": "speed-bench/results/2026-10-09-qwen38-e5/control-agent",
+      "capture": "speed-bench/results/2026-10-09-qwen38-e6/capture-agent16-v1",
+      "fixture_sha256": "185d04c64bfb91c7e308d9ea1ff28fca44281522084da8bd363a2fa4f8723422",
+      "records": 180,
+      "groups": [
+        {
+          "pos": 0,
+          "T": 8192,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 366.514,
+            "gate_dense": 225.329,
+            "alpha_dense": 21.421,
+            "beta_dense": 20.389,
+            "conv": 127.077,
+            "prep": 27.364,
+            "scan": 368.313,
+            "norm_gate": 50.091,
+            "out_dense": 216.469
+          },
+          "total_gdn_ms": 1422.967,
+          "dense_projection_ms": 850.122,
+          "conv_prep_ms": 154.441,
+          "scan_fraction_of_diagnostic_gdn": 0.2588345337593914,
+          "prior_wait_ms": 3421.062,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 8192,
+          "T": 8192,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 387.946,
+            "gate_dense": 246.941,
+            "alpha_dense": 23.272000000000002,
+            "beta_dense": 21.664,
+            "conv": 134.902,
+            "prep": 27.629,
+            "scan": 386.26800000000003,
+            "norm_gate": 50.928,
+            "out_dense": 227.486
+          },
+          "total_gdn_ms": 1507.036,
+          "dense_projection_ms": 907.309,
+          "conv_prep_ms": 162.53099999999998,
+          "scan_fraction_of_diagnostic_gdn": 0.25630973646283167,
+          "prior_wait_ms": 3547.284,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 16384,
+          "T": 512,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 33.66,
+            "gate_dense": 24.966,
+            "alpha_dense": 8.4,
+            "beta_dense": 7.286,
+            "conv": 16.819,
+            "prep": 7.241,
+            "scan": 31.534,
+            "norm_gate": 9.01,
+            "out_dense": 20.581
+          },
+          "total_gdn_ms": 159.49699999999999,
+          "dense_projection_ms": 94.893,
+          "conv_prep_ms": 24.06,
+          "scan_fraction_of_diagnostic_gdn": 0.19770904781908125,
+          "prior_wait_ms": 427.013,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 16896,
+          "T": 2048,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 106.867,
+            "gate_dense": 63.831,
+            "alpha_dense": 12.545,
+            "beta_dense": 11.511,
+            "conv": 47.28,
+            "prep": 11.197,
+            "scan": 97.814,
+            "norm_gate": 17.95,
+            "out_dense": 61.136
+          },
+          "total_gdn_ms": 430.13100000000003,
+          "dense_projection_ms": 255.89000000000001,
+          "conv_prep_ms": 58.477000000000004,
+          "scan_fraction_of_diagnostic_gdn": 0.22740513936451914,
+          "prior_wait_ms": 1054.943,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 18944,
+          "T": 8192,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 399.32,
+            "gate_dense": 249.44,
+            "alpha_dense": 23.644,
+            "beta_dense": 22.624,
+            "conv": 136.356,
+            "prep": 28.028,
+            "scan": 384.279,
+            "norm_gate": 51.04,
+            "out_dense": 231.025
+          },
+          "total_gdn_ms": 1525.756,
+          "dense_projection_ms": 926.053,
+          "conv_prep_ms": 164.384,
+          "scan_fraction_of_diagnostic_gdn": 0.25186137232952055,
+          "prior_wait_ms": 3654.058,
+          "scan_dispatch_nsg": 1
+        }
+      ],
+      "frontiers": [
+        {
+          "file": "frontier_016384.logits.json",
+          "vocab": 248320,
+          "bytes": 993280,
+          "sha256_f32": "2aa3ac3f0e853b2802d6fd3f805ac86359275ee289b17a76c2bce1b4ddb2a969",
+          "finite_and_exact": true
+        },
+        {
+          "file": "frontier_016896.logits.json",
+          "vocab": 248320,
+          "bytes": 993280,
+          "sha256_f32": "74215c9648ff0a0cf27b7f39efaf54f1be0464c2dcba5df1b39c54d7b9d3a08a",
+          "finite_and_exact": true
+        },
+        {
+          "file": "frontier_018944.logits.json",
+          "vocab": 248320,
+          "bytes": 993280,
+          "sha256_f32": "8c7a887b48603d7bf65b78a16b64b8fb169b678ee60fdf4646ab421874d12a82",
+          "finite_and_exact": true
+        },
+        {
+          "file": "frontier_027136.logits.json",
+          "vocab": 248320,
+          "bytes": 993280,
+          "sha256_f32": "25809d725c1b2b8fd9f296e27a9b125f23faf3a5f551095ed92c471d204980a5",
+          "finite_and_exact": true
+        }
+      ]
+    },
+    {
+      "label": "text16",
+      "start": 16384,
+      "control": "speed-bench/results/2026-10-09-qwen38-e5/control-text",
+      "capture": "speed-bench/results/2026-10-09-qwen38-e6/capture-text16-v1",
+      "fixture_sha256": "f53e0d80cb2d4492d24ebd63c7000c397b16ae70f9bf09b3763e5d8323ec209f",
+      "records": 180,
+      "groups": [
+        {
+          "pos": 0,
+          "T": 8192,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 371.129,
+            "gate_dense": 240.15200000000002,
+            "alpha_dense": 22.52,
+            "beta_dense": 20.475,
+            "conv": 127.883,
+            "prep": 27.64,
+            "scan": 371.122,
+            "norm_gate": 50.526,
+            "out_dense": 218.74
+          },
+          "total_gdn_ms": 1450.1870000000001,
+          "dense_projection_ms": 873.0160000000001,
+          "conv_prep_ms": 155.523,
+          "scan_fraction_of_diagnostic_gdn": 0.2559132029179685,
+          "prior_wait_ms": 3489.312,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 8192,
+          "T": 8192,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 383.166,
+            "gate_dense": 246.949,
+            "alpha_dense": 22.63,
+            "beta_dense": 21.806,
+            "conv": 130.391,
+            "prep": 27.972,
+            "scan": 375.735,
+            "norm_gate": 50.667,
+            "out_dense": 225.15
+          },
+          "total_gdn_ms": 1484.4660000000001,
+          "dense_projection_ms": 899.701,
+          "conv_prep_ms": 158.363,
+          "scan_fraction_of_diagnostic_gdn": 0.25311121979216766,
+          "prior_wait_ms": 3540.571,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 16384,
+          "T": 512,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 33.732,
+            "gate_dense": 25.134,
+            "alpha_dense": 8.435,
+            "beta_dense": 7.255,
+            "conv": 14.416,
+            "prep": 6.917,
+            "scan": 32.202,
+            "norm_gate": 8.977,
+            "out_dense": 20.955000000000002
+          },
+          "total_gdn_ms": 158.023,
+          "dense_projection_ms": 95.511,
+          "conv_prep_ms": 21.333,
+          "scan_fraction_of_diagnostic_gdn": 0.20378046233776095,
+          "prior_wait_ms": 378.645,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 16896,
+          "T": 2048,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 102.768,
+            "gate_dense": 62.698,
+            "alpha_dense": 12.039,
+            "beta_dense": 11.095,
+            "conv": 57.926,
+            "prep": 10.878,
+            "scan": 97.484,
+            "norm_gate": 17.598,
+            "out_dense": 59.372
+          },
+          "total_gdn_ms": 431.858,
+          "dense_projection_ms": 247.972,
+          "conv_prep_ms": 68.804,
+          "scan_fraction_of_diagnostic_gdn": 0.2257316062224157,
+          "prior_wait_ms": 1005.047,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 18944,
+          "T": 8192,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 377.109,
+            "gate_dense": 236.973,
+            "alpha_dense": 22.499,
+            "beta_dense": 21.003,
+            "conv": 129.436,
+            "prep": 27.912,
+            "scan": 375.512,
+            "norm_gate": 50.131,
+            "out_dense": 220.754
+          },
+          "total_gdn_ms": 1461.329,
+          "dense_projection_ms": 878.338,
+          "conv_prep_ms": 157.348,
+          "scan_fraction_of_diagnostic_gdn": 0.2569660904560164,
+          "prior_wait_ms": 3525.773,
+          "scan_dispatch_nsg": 1
+        }
+      ],
+      "frontiers": [
+        {
+          "file": "frontier_016384.logits.json",
+          "vocab": 248320,
+          "bytes": 993280,
+          "sha256_f32": "9af9b045ab840b87e427acfb7c5ccdfcd0ede73e9ed95b31b7121cd0c668761f",
+          "finite_and_exact": true
+        },
+        {
+          "file": "frontier_016896.logits.json",
+          "vocab": 248320,
+          "bytes": 993280,
+          "sha256_f32": "622420f939c2871e744b48ba914c35eb6acfb72dd11c74185748993d7b90f466",
+          "finite_and_exact": true
+        },
+        {
+          "file": "frontier_018944.logits.json",
+          "vocab": 248320,
+          "bytes": 993280,
+          "sha256_f32": "14b8a462c7bf9fa240b17b89995fade67b9a35a877aca62912e1d956a7fb6202",
+          "finite_and_exact": true
+        },
+        {
+          "file": "frontier_027136.logits.json",
+          "vocab": 248320,
+          "bytes": 993280,
+          "sha256_f32": "b0a4735edc862f0a689537ebb2e65ab351100b6727d140d604108b619dfe6afd",
+          "finite_and_exact": true
+        }
+      ]
+    },
+    {
+      "label": "code128",
+      "start": 131072,
+      "control": "speed-bench/results/2026-10-09-qwen38-e5/control-code-128k",
+      "capture": "speed-bench/results/2026-10-09-qwen38-e6/capture-code128-v1",
+      "fixture_sha256": "373b795376b1a9cdc636bf5497fb036907235fd4df8a46b2d6199829e718d753",
+      "records": 684,
+      "groups": [
+        {
+          "pos": 0,
+          "T": 8192,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 345.103,
+            "gate_dense": 208.938,
+            "alpha_dense": 21.149,
+            "beta_dense": 19.71,
+            "conv": 122.968,
+            "prep": 28.254,
+            "scan": 366.449,
+            "norm_gate": 49.669,
+            "out_dense": 212.057
+          },
+          "total_gdn_ms": 1374.297,
+          "dense_projection_ms": 806.957,
+          "conv_prep_ms": 151.222,
+          "scan_fraction_of_diagnostic_gdn": 0.26664469179515055,
+          "prior_wait_ms": 3362.352,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 8192,
+          "T": 8192,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 366.959,
+            "gate_dense": 224.986,
+            "alpha_dense": 22.749,
+            "beta_dense": 22.487,
+            "conv": 129.55,
+            "prep": 28.986,
+            "scan": 391.973,
+            "norm_gate": 51.583,
+            "out_dense": 228.643
+          },
+          "total_gdn_ms": 1467.916,
+          "dense_projection_ms": 865.824,
+          "conv_prep_ms": 158.536,
+          "scan_fraction_of_diagnostic_gdn": 0.26702685984756624,
+          "prior_wait_ms": 3527.734,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 16384,
+          "T": 8192,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 368.988,
+            "gate_dense": 224.092,
+            "alpha_dense": 23.474,
+            "beta_dense": 21.69,
+            "conv": 128.984,
+            "prep": 28.81,
+            "scan": 393.784,
+            "norm_gate": 52.206,
+            "out_dense": 227.569
+          },
+          "total_gdn_ms": 1469.597,
+          "dense_projection_ms": 865.813,
+          "conv_prep_ms": 157.794,
+          "scan_fraction_of_diagnostic_gdn": 0.2679537315332026,
+          "prior_wait_ms": 3553.953,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 24576,
+          "T": 8192,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 370.119,
+            "gate_dense": 222.894,
+            "alpha_dense": 23.283,
+            "beta_dense": 22.703,
+            "conv": 130.212,
+            "prep": 29.261,
+            "scan": 392.731,
+            "norm_gate": 52.403,
+            "out_dense": 226.81
+          },
+          "total_gdn_ms": 1470.416,
+          "dense_projection_ms": 865.8090000000001,
+          "conv_prep_ms": 159.47299999999998,
+          "scan_fraction_of_diagnostic_gdn": 0.26708836138888586,
+          "prior_wait_ms": 3572.698,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 32768,
+          "T": 8192,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 363.79699999999997,
+            "gate_dense": 220.483,
+            "alpha_dense": 21.948,
+            "beta_dense": 21.493,
+            "conv": 128.291,
+            "prep": 29.135,
+            "scan": 391.199,
+            "norm_gate": 51.849,
+            "out_dense": 226.101
+          },
+          "total_gdn_ms": 1454.296,
+          "dense_projection_ms": 853.822,
+          "conv_prep_ms": 157.426,
+          "scan_fraction_of_diagnostic_gdn": 0.26899544521885504,
+          "prior_wait_ms": 3595.731,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 40960,
+          "T": 8192,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 368.158,
+            "gate_dense": 223.432,
+            "alpha_dense": 23.076999999999998,
+            "beta_dense": 21.207,
+            "conv": 128.853,
+            "prep": 28.736,
+            "scan": 402.462,
+            "norm_gate": 52.287,
+            "out_dense": 227.90699999999998
+          },
+          "total_gdn_ms": 1476.119,
+          "dense_projection_ms": 863.781,
+          "conv_prep_ms": 157.589,
+          "scan_fraction_of_diagnostic_gdn": 0.2726487498636628,
+          "prior_wait_ms": 3605.973,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 49152,
+          "T": 8192,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 368.398,
+            "gate_dense": 223.05,
+            "alpha_dense": 23.105999999999998,
+            "beta_dense": 21.638,
+            "conv": 129.236,
+            "prep": 29.34,
+            "scan": 394.799,
+            "norm_gate": 51.811,
+            "out_dense": 226.133
+          },
+          "total_gdn_ms": 1467.511,
+          "dense_projection_ms": 862.325,
+          "conv_prep_ms": 158.576,
+          "scan_fraction_of_diagnostic_gdn": 0.26902626283550857,
+          "prior_wait_ms": 3621.046,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 57344,
+          "T": 8192,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 365.82,
+            "gate_dense": 223.415,
+            "alpha_dense": 22.688,
+            "beta_dense": 21.582,
+            "conv": 129.222,
+            "prep": 28.944,
+            "scan": 392.04,
+            "norm_gate": 51.537,
+            "out_dense": 228.608
+          },
+          "total_gdn_ms": 1463.856,
+          "dense_projection_ms": 862.1129999999999,
+          "conv_prep_ms": 158.166,
+          "scan_fraction_of_diagnostic_gdn": 0.2678132275305768,
+          "prior_wait_ms": 3662.734,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 65536,
+          "T": 8192,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 368.676,
+            "gate_dense": 222.017,
+            "alpha_dense": 23.067999999999998,
+            "beta_dense": 21.714,
+            "conv": 130.272,
+            "prep": 29.839,
+            "scan": 397.286,
+            "norm_gate": 52.031,
+            "out_dense": 226.272
+          },
+          "total_gdn_ms": 1471.175,
+          "dense_projection_ms": 861.747,
+          "conv_prep_ms": 160.111,
+          "scan_fraction_of_diagnostic_gdn": 0.27004673135418966,
+          "prior_wait_ms": 3691.98,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 73728,
+          "T": 8192,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 366.842,
+            "gate_dense": 222.721,
+            "alpha_dense": 23.472,
+            "beta_dense": 21.631,
+            "conv": 133.529,
+            "prep": 29.005,
+            "scan": 390.604,
+            "norm_gate": 51.357,
+            "out_dense": 225.912
+          },
+          "total_gdn_ms": 1465.0729999999999,
+          "dense_projection_ms": 860.578,
+          "conv_prep_ms": 162.534,
+          "scan_fraction_of_diagnostic_gdn": 0.2666106057513858,
+          "prior_wait_ms": 3699.073,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 81920,
+          "T": 8192,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 366.455,
+            "gate_dense": 222.465,
+            "alpha_dense": 23.187,
+            "beta_dense": 22.362,
+            "conv": 128.582,
+            "prep": 29.05,
+            "scan": 394.631,
+            "norm_gate": 52.097,
+            "out_dense": 225.663
+          },
+          "total_gdn_ms": 1464.492,
+          "dense_projection_ms": 860.132,
+          "conv_prep_ms": 157.632,
+          "scan_fraction_of_diagnostic_gdn": 0.2694661356975661,
+          "prior_wait_ms": 3716.326,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 90112,
+          "T": 8192,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 369.53,
+            "gate_dense": 224.067,
+            "alpha_dense": 23.354,
+            "beta_dense": 21.886,
+            "conv": 130.008,
+            "prep": 29.069,
+            "scan": 395.786,
+            "norm_gate": 52.062,
+            "out_dense": 227.859
+          },
+          "total_gdn_ms": 1473.621,
+          "dense_projection_ms": 866.696,
+          "conv_prep_ms": 159.077,
+          "scan_fraction_of_diagnostic_gdn": 0.268580591617519,
+          "prior_wait_ms": 3737.711,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 98304,
+          "T": 8192,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 364.196,
+            "gate_dense": 219.37,
+            "alpha_dense": 23.137,
+            "beta_dense": 21.925,
+            "conv": 128.78,
+            "prep": 29.394,
+            "scan": 397.295,
+            "norm_gate": 52.374,
+            "out_dense": 225.778
+          },
+          "total_gdn_ms": 1462.249,
+          "dense_projection_ms": 854.4060000000001,
+          "conv_prep_ms": 158.174,
+          "scan_fraction_of_diagnostic_gdn": 0.27170133130540697,
+          "prior_wait_ms": 3759.119,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 106496,
+          "T": 8192,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 366.889,
+            "gate_dense": 222.05,
+            "alpha_dense": 23.548,
+            "beta_dense": 22.017,
+            "conv": 128.544,
+            "prep": 29.293,
+            "scan": 396.094,
+            "norm_gate": 51.876,
+            "out_dense": 227.715
+          },
+          "total_gdn_ms": 1468.026,
+          "dense_projection_ms": 862.219,
+          "conv_prep_ms": 157.83700000000002,
+          "scan_fraction_of_diagnostic_gdn": 0.2698140223674512,
+          "prior_wait_ms": 3781.663,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 114688,
+          "T": 8192,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 363.779,
+            "gate_dense": 222.055,
+            "alpha_dense": 22.822,
+            "beta_dense": 22.26,
+            "conv": 129.207,
+            "prep": 28.773,
+            "scan": 389.585,
+            "norm_gate": 51.977,
+            "out_dense": 227.399
+          },
+          "total_gdn_ms": 1457.857,
+          "dense_projection_ms": 858.315,
+          "conv_prep_ms": 157.98,
+          "scan_fraction_of_diagnostic_gdn": 0.2672312853729824,
+          "prior_wait_ms": 3794.773,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 122880,
+          "T": 8192,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 363.904,
+            "gate_dense": 223.12,
+            "alpha_dense": 23.776,
+            "beta_dense": 21.615,
+            "conv": 129.421,
+            "prep": 29.312,
+            "scan": 384.754,
+            "norm_gate": 51.763,
+            "out_dense": 225.252
+          },
+          "total_gdn_ms": 1452.917,
+          "dense_projection_ms": 857.667,
+          "conv_prep_ms": 158.733,
+          "scan_fraction_of_diagnostic_gdn": 0.26481485177749314,
+          "prior_wait_ms": 3766.273,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 131072,
+          "T": 512,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 31.982,
+            "gate_dense": 23.53,
+            "alpha_dense": 8.151,
+            "beta_dense": 7.044,
+            "conv": 14.195,
+            "prep": 7.144,
+            "scan": 30.418,
+            "norm_gate": 8.868,
+            "out_dense": 20.206
+          },
+          "total_gdn_ms": 151.538,
+          "dense_projection_ms": 90.913,
+          "conv_prep_ms": 21.339,
+          "scan_fraction_of_diagnostic_gdn": 0.2007285301376552,
+          "prior_wait_ms": 448.443,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 131584,
+          "T": 2048,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 99.06700000000001,
+            "gate_dense": 61.827,
+            "alpha_dense": 12.971,
+            "beta_dense": 11.612,
+            "conv": 36.713,
+            "prep": 11.488999999999999,
+            "scan": 92.068,
+            "norm_gate": 18.354,
+            "out_dense": 58.488
+          },
+          "total_gdn_ms": 402.589,
+          "dense_projection_ms": 243.965,
+          "conv_prep_ms": 48.202,
+          "scan_fraction_of_diagnostic_gdn": 0.2286898052356125,
+          "prior_wait_ms": 1083.308,
+          "scan_dispatch_nsg": 1
+        },
+        {
+          "pos": 133632,
+          "T": 8192,
+          "layers": 36,
+          "stages_ms": {
+            "qkv_dense": 348.086,
+            "gate_dense": 211.987,
+            "alpha_dense": 21.769000000000002,
+            "beta_dense": 20.799,
+            "conv": 125.064,
+            "prep": 28.633,
+            "scan": 380.472,
+            "norm_gate": 50.681,
+            "out_dense": 216.617
+          },
+          "total_gdn_ms": 1404.108,
+          "dense_projection_ms": 819.258,
+          "conv_prep_ms": 153.697,
+          "scan_fraction_of_diagnostic_gdn": 0.2709706090984454,
+          "prior_wait_ms": 3720.807,
+          "scan_dispatch_nsg": 1
+        }
+      ],
+      "frontiers": [
+        {
+          "file": "frontier_131072.logits.json",
+          "vocab": 248320,
+          "bytes": 993280,
+          "sha256_f32": "b55cd540ce1c7d7099c05901c63c6ce62cd9bfd2e54d0c4630fef2cdcf2a332d",
+          "finite_and_exact": true
+        },
+        {
+          "file": "frontier_131584.logits.json",
+          "vocab": 248320,
+          "bytes": 993280,
+          "sha256_f32": "95214b18fabb1a06c9e5a98470d2b87f99e3a62c31a63b13137ae26f8fea0c0d",
+          "finite_and_exact": true
+        },
+        {
+          "file": "frontier_133632.logits.json",
+          "vocab": 248320,
+          "bytes": 993280,
+          "sha256_f32": "f8aaf03ef9a5914e8d8ebbefddbd4fa5eb2a413088f744d47af630fd7128543f",
+          "finite_and_exact": true
+        },
+        {
+          "file": "frontier_141824.logits.json",
+          "vocab": 248320,
+          "bytes": 993280,
+          "sha256_f32": "818e6bacaf4801b886bd1b5faf172b8fd4d202ab438abae2ca9603b1dc96e9ac",
+          "finite_and_exact": true
+        }
+      ]
+    }
+  ],
+  "records": 1224,
+  "frontiers": 16,
+  "frontier_bytes": 15892480,
+  "all_finite_and_exact": true,
+  "acceptance_timing": false,
+  "physical_load_stalls_measured": false
+}

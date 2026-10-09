@@ -1,0 +1,40 @@
+Starting long-decode-code/b1-A1
+long-decode-code/b1-A1 exit=0 wall=45.502
+ctx_tokens,prefill_tokens,prefill_tps,gen_tokens,gen_tps,gen_first_ms,gen_steady_tokens,gen_steady_tps,kvcache_bytes
+16384,16384,1602.21,512,53.90,28.258,511,54.05,0
+
+Starting long-decode-code/b1-B1
+long-decode-code/b1-B1 exit=0 wall=45.52
+ctx_tokens,prefill_tokens,prefill_tps,gen_tokens,gen_tps,gen_first_ms,gen_steady_tokens,gen_steady_tps,kvcache_bytes
+16384,16384,1701.30,512,53.96,29.456,511,54.12,0
+
+Starting long-decode-code/b1-B2
+long-decode-code/b1-B2 exit=0 wall=45.515
+ctx_tokens,prefill_tokens,prefill_tps,gen_tokens,gen_tps,gen_first_ms,gen_steady_tokens,gen_steady_tps,kvcache_bytes
+16384,16384,1703.97,512,54.01,29.675,511,54.17,0
+
+Starting long-decode-code/b1-A2
+long-decode-code/b1-A2 exit=0 wall=45.53
+ctx_tokens,prefill_tokens,prefill_tps,gen_tokens,gen_tps,gen_first_ms,gen_steady_tokens,gen_steady_tps,kvcache_bytes
+16384,16384,1606.52,512,54.03,30.038,511,54.20,0
+
+Starting long-decode-code/b2-B1
+long-decode-code/b2-B1 exit=0 wall=45.509
+ctx_tokens,prefill_tokens,prefill_tps,gen_tokens,gen_tps,gen_first_ms,gen_steady_tokens,gen_steady_tps,kvcache_bytes
+16384,16384,1707.64,512,54.06,31.040,511,54.23,0
+
+Starting long-decode-code/b2-A1
+long-decode-code/b2-A1 exit=0 wall=45.509
+ctx_tokens,prefill_tokens,prefill_tps,gen_tokens,gen_tps,gen_first_ms,gen_steady_tokens,gen_steady_tps,kvcache_bytes
+16384,16384,1597.96,512,54.09,28.552,511,54.25,0
+
+Starting long-decode-code/b2-A2
+long-decode-code/b2-A2 exit=0 wall=45.549
+ctx_tokens,prefill_tokens,prefill_tps,gen_tokens,gen_tps,gen_first_ms,gen_steady_tokens,gen_steady_tps,kvcache_bytes
+16384,16384,1614.61,512,53.58,25.741,511,53.71,0
+
+Starting long-decode-code/b2-B2
+long-decode-code/b2-B2 exit=0 wall=45.556
+ctx_tokens,prefill_tokens,prefill_tps,gen_tokens,gen_tps,gen_first_ms,gen_steady_tokens,gen_steady_tps,kvcache_bytes
+16384,16384,1701.28,512,53.48,30.733,511,53.65,0
+

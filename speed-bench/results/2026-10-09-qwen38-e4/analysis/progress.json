@@ -1,0 +1,154 @@
+{
+  "code": {
+    "complete_blocks": 2,
+    "campaign_complete": true,
+    "summaries": {
+      "fresh_prefill_tps": {
+        "blocks": 2,
+        "aggregate_ratio": 1.0364493810564488,
+        "aggregate_gain_pct": 3.6449381056448793,
+        "block_gain_range_pct": [
+          3.6027996638474225,
+          3.6870936864413117
+        ],
+        "conditional_block_bootstrap_95_gain_pct": [
+          3.6059600469822373,
+          3.683932017881575
+        ],
+        "exact_ordered_bootstrap_draws": 4
+      },
+      "append_prefill_tps": {
+        "blocks": 2,
+        "aggregate_ratio": 1.0144343600723613,
+        "aggregate_gain_pct": 1.4434360072361319,
+        "block_gain_range_pct": [
+          0.7369324577464864,
+          2.1548945146867116
+        ],
+        "conditional_block_bootstrap_95_gain_pct": [
+          0.789920223958207,
+          2.101535126627918
+        ],
+        "exact_ordered_bootstrap_draws": 4
+      },
+      "fresh_ordinary_decode_tps": {
+        "blocks": 2,
+        "aggregate_ratio": 1.0140169133894457,
+        "aggregate_gain_pct": 1.4016913389445662,
+        "block_gain_range_pct": [
+          1.193567600489609,
+          1.6102431232875691
+        ],
+        "conditional_block_bootstrap_95_gain_pct": [
+          1.2091768808737413,
+          1.5946017394618428
+        ],
+        "exact_ordered_bootstrap_draws": 4
+      },
+      "append_ordinary_decode_tps": {
+        "blocks": 2,
+        "aggregate_ratio": 1.0132458657508714,
+        "aggregate_gain_pct": 1.3245865750871388,
+        "block_gain_range_pct": [
+          1.2961548131206868,
+          1.3530263172685242
+        ],
+        "conditional_block_bootstrap_95_gain_pct": [
+          1.2982871952681663,
+          1.3508933366049192
+        ],
+        "exact_ordered_bootstrap_draws": 4
+      },
+      "both_frontiers_ordinary_decode_geomean_tps": {
+        "blocks": 2,
+        "aggregate_ratio": 1.0136313162552326,
+        "aggregate_gain_pct": 1.3631316255232617,
+        "block_gain_range_pct": [
+          1.2448482133841532,
+          1.4815532270698872
+        ],
+        "conditional_block_bootstrap_95_gain_pct": [
+          1.2537194692945786,
+          1.4726716069538792
+        ],
+        "exact_ordered_bootstrap_draws": 4
+      }
+    }
+  },
+  "text": {
+    "complete_blocks": 4,
+    "campaign_complete": true,
+    "summaries": {
+      "fresh_prefill_tps": {
+        "blocks": 4,
+        "aggregate_ratio": 1.0433547023831473,
+        "aggregate_gain_pct": 4.335470238314731,
+        "block_gain_range_pct": [
+          0.44782428145511144,
+          5.811370197330112
+        ],
+        "conditional_block_bootstrap_95_gain_pct": [
+          1.7623779990595168,
+          5.810766847711579
+        ],
+        "exact_ordered_bootstrap_draws": 256
+      },
+      "append_prefill_tps": {
+        "blocks": 4,
+        "aggregate_ratio": 1.092513300732053,
+        "aggregate_gain_pct": 9.25133007320531,
+        "block_gain_range_pct": [
+          6.968644692960124,
+          10.507277146711559
+        ],
+        "conditional_block_bootstrap_95_gain_pct": [
+          7.785911702679216,
+          10.39126200479037
+        ],
+        "exact_ordered_bootstrap_draws": 256
+      },
+      "fresh_ordinary_decode_tps": {
+        "blocks": 4,
+        "aggregate_ratio": 0.9868161036577667,
+        "aggregate_gain_pct": -1.318389634223327,
+        "block_gain_range_pct": [
+          -1.62068552297302,
+          -0.4973916717845195
+        ],
+        "conditional_block_bootstrap_95_gain_pct": [
+          -1.6107261326073874,
+          -0.7743897141059941
+        ],
+        "exact_ordered_bootstrap_draws": 256
+      },
+      "append_ordinary_decode_tps": {
+        "blocks": 4,
+        "aggregate_ratio": 0.9971414399423767,
+        "aggregate_gain_pct": -0.2858560057623305,
+        "block_gain_range_pct": [
+          -0.9067496049427026,
+          0.7739989083388688
+        ],
+        "conditional_block_bootstrap_95_gain_pct": [
+          -0.8290259385837384,
+          0.3905053357105004
+        ],
+        "exact_ordered_bootstrap_draws": 256
+      },
+      "both_frontiers_ordinary_decode_geomean_tps": {
+        "blocks": 4,
+        "aggregate_ratio": 0.9919653373780916,
+        "aggregate_gain_pct": -0.8034662621908439,
+        "block_gain_range_pct": [
+          -1.2643628512677307,
+          0.1362858460630889
+        ],
+        "conditional_block_bootstrap_95_gain_pct": [
+          -1.207955905412983,
+          -0.18722921836134
+        ],
+        "exact_ordered_bootstrap_draws": 256
+      }
+    }
+  }
+}

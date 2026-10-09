@@ -1,0 +1,24 @@
+{
+  "files_sha256": {
+    "decode_bench.c": "2db60106954857c51df32fbd271c5a026883725e85484d49787c9a258c681d43",
+    "e8_hooks.h": "da9d3bb128b2b2bf6ac1c4ba2dab4f77ea2830310b581a23564ebd0d9a351612",
+    "e8.mk": "9fd5ae38db19b5c55512ddcd38121ea66c01b924f0431614ee09f5dae8ea1c35",
+    "prepare_diagnostics.py": "9dabb2dc5e36792ee5f3c2a500ebd8eeb0cb772312fe33f20a045fa748d9adfc",
+    "run_decode.py": "8741118b9b2f765f3d058346f58ae4c62c4f7af7332b93fbfd2d6298b078de3a",
+    "analysis/decode_analysis.py": "1435f8f1db220fde6c2830c5bd6687e4f5146d5a30227979314c7b04ef325720",
+    "source-inventory.md": "013216adc340b813ddd6b7774ff516ecf29310aeef6f999f133ebeba35f3b50f",
+    "README.md": "1f0876f68d70e70822955d0b9134a008bf6a602c4ec21cf8e3df22e3d7dd529c",
+    "analysis/cycle_report.py": "6581a62321e5e73cc6b96644a26101846169e46dedfc9a35c872b595e6b1334f"
+  },
+  "generated_source_manifest": {
+    "source_sha256": "373b795376b1a9cdc636bf5497fb036907235fd4df8a46b2d6199829e718d753",
+    "generated_sha256": "41e832109bb468a9100a5d4e62514a31836557ae799229bc6dca551513c33522",
+    "hooks_sha256": "da9d3bb128b2b2bf6ac1c4ba2dab4f77ea2830310b581a23564ebd0d9a351612",
+    "reverse_byte_identical": true,
+    "note": "Diagnostic walls use existing synchronization only. CPU embedding nested in draft/chain, not additive. No arithmetic/policy change. No compilation/model run performed by generator."
+  },
+  "validation": "Six light CPU parser tests pass; Python syntax checks pass; source reverse proof byte-identical. No builds/model/GPU runs performed.",
+  "oracle_scope": "Compare first token mismatch separately. Only cycle boundaries before token divergence are same-prefix numerical comparisons; later logit rows are different histories.",
+  "stop_scope": "Boundary masking uses all ds4_token_is_stop IDs; internal accepted EOS/endoftext counts and API-returned/emitted tokens recorded. Any internal stop invalidates ignore-stop matching-policy oracle claims. Kept-stop server rewind not modeled; fresh benchmark session is freed.",
+  "analysis_update": "Post-capture CPU analysis corrects auto-depth conditional second acceptance to deep first-accepted cycles; adds ordering, returned-token, sampling and finite-wall guards. Seven light CPU parser tests pass. Frozen runtime sources unchanged."
+}

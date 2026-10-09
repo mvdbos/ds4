@@ -1,0 +1,707 @@
+{
+  "schema": 1,
+  "campaign": "release ABBA only",
+  "runs": [
+    {
+      "name": "release-abba-0-control",
+      "arm": "control",
+      "binary_sha256": "c2992a1fc6d241f374c329c47966dc398bde7075cce1aabdb3603e3bf77e050a",
+      "source_identity": {
+        "ds4_server.c": "5645893abd9ff15cd295f5e48aba4064a30decb45167a60838941ce285807f22",
+        "ds4_kvstore.c": "2a5e0df13832161fee0364ef631d9923696b4cf625b900566fd26241982cd930",
+        "ds4_kvstore.h": "8ee5e845d356c25c5e2993d84654c9feb6f76c616e335cd2cabdc343ef5da8b3",
+        "tests/test_kvstore_near_tail.c": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "Makefile": "c515a4efbbc5c92e8ac463bcc9418eacfd6e2956fb34155bb9b28540e928e339"
+      },
+      "source_manifest": {
+        "status": "held source only; no production changes or builds",
+        "reviewed_experiment_pins": {
+          "ds4_server.c": "0fa1850c89259b2fbed247730b79dccdfffbe8521b794a1641e53e5333b4b5a4",
+          "ds4_kvstore.c": "3748061f561ce5d8f398ea514ee71306d6ad27a6f34af5cdc49db63bde048c9b",
+          "ds4_kvstore.h": "2b2f0c504c34b0e3bfca1d95fa0577fba0e982339556ffa884c2b61a583df7fe"
+        },
+        "experiment_normalization_reverse_proof": true,
+        "functional_delta": "Remove diagnostic activation; privately scope server activation to Metal; preflight estimated payload/file/cap/inventory admission before staging, retaining all actual/final checks.",
+        "other_deltas": "Rename experiment-private identifiers and comments. Portable fixture omits extracted server-helper mock cases, retaining real kvstore faults/state/namespace cases; model/API gates retained separately.",
+        "inputs": {
+          "ds4_server.c": "5645893abd9ff15cd295f5e48aba4064a30decb45167a60838941ce285807f22",
+          "ds4_kvstore.c": "2a5e0df13832161fee0364ef631d9923696b4cf625b900566fd26241982cd930",
+          "ds4_kvstore.h": "8ee5e845d356c25c5e2993d84654c9feb6f76c616e335cd2cabdc343ef5da8b3",
+          "tests/test_kvstore_near_tail.c": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "Makefile": "c515a4efbbc5c92e8ac463bcc9418eacfd6e2956fb34155bb9b28540e928e339"
+        },
+        "outputs": {
+          "ds4_server.c": "c22a0366e87a576aea6b29a9e32f4859abb11cca18cb9d197f6ee6e5b0631494",
+          "ds4_kvstore.c": "ea5eac1e001709d9c02ab0a12d174b6e8aa8469738e94f471b8a45816fb874e9",
+          "ds4_kvstore.h": "577b033baf521f8c2e76cfcd1d110e8f2f5e23df81a4d96ed41091578e56a460",
+          "tests/test_kvstore_near_tail.c": "a6abb59d2f31e47073b01cc49f1da8ceca6f04b75eeb8c8e777a8d139c51788b",
+          "Makefile": "4ec955f1ddb6e386a0f575a779f32a96e22f43981fcced64d566dd78afa2f44f"
+        },
+        "patch_sha256": "ebe56fef4cc76abc19b5ecd6503f1c4d0123a945012b1d582063d4104dc07e24"
+      },
+      "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+      "frozen_A_initial_sha256": "abdda9bcf566d25afcb2701dc7c3f82ef505084d7fcc1cfde35536093f740c21",
+      "frozen_B_initial_sha256": "435c1fb4cfef42dd5c226fdb80b908d5efae9012c63e355419874910b1f03c28",
+      "protocol": {
+        "interval_requested": 10000,
+        "interval_effective": 10240,
+        "chunk": 8192,
+        "ctx": 262144,
+        "kv_MiB": 256000,
+        "mtp": "opportunistic/non-exact"
+      },
+      "workflow_seconds": 100.25924908276647,
+      "requests": [
+        {
+          "label": "A-initial",
+          "seconds": 11.786672750022262,
+          "first_useful_delta_seconds": 11.786557875107974,
+          "input_tokens": 17066,
+          "cached_tokens": 0,
+          "evaluated_tokens": 17066,
+          "cache_source": "none",
+          "saves": [
+            {
+              "tokens": 16384,
+              "trimmed": 682,
+              "reason": "cold",
+              "reported_MiB": 605.91,
+              "save_ms_excluding_staging": 63.3
+            }
+          ],
+          "save_count": 1,
+          "reported_save_ms_excluding_staging": 63.3,
+          "reported_write_bytes_approx": 635342684.16,
+          "new_file_bytes_exact": 635338230,
+          "inventory_net_bytes_exact": 635338230
+        },
+        {
+          "label": "A-long-append",
+          "seconds": 37.206669750157744,
+          "first_useful_delta_seconds": 37.18665720894933,
+          "input_tokens": 73456,
+          "cached_tokens": 17162,
+          "evaluated_tokens": 56294,
+          "cache_source": "memory-token",
+          "saves": [],
+          "save_count": 0,
+          "reported_save_ms_excluding_staging": 0,
+          "reported_write_bytes_approx": 0,
+          "new_file_bytes_exact": 0,
+          "inventory_net_bytes_exact": 0
+        },
+        {
+          "label": "B-switch",
+          "seconds": 12.373206207994372,
+          "first_useful_delta_seconds": 12.35334337502718,
+          "input_tokens": 16472,
+          "cached_tokens": 0,
+          "evaluated_tokens": 16472,
+          "cache_source": "none",
+          "saves": [
+            {
+              "tokens": 73482,
+              "trimmed": 0,
+              "reason": "evict",
+              "reported_MiB": 2505.75,
+              "save_ms_excluding_staging": 709.8
+            },
+            {
+              "tokens": 16384,
+              "trimmed": 88,
+              "reason": "cold",
+              "reported_MiB": 605.91,
+              "save_ms_excluding_staging": 55.3
+            }
+          ],
+          "save_count": 2,
+          "reported_save_ms_excluding_staging": 765.0999999999999,
+          "reported_write_bytes_approx": 3262811996.16,
+          "new_file_bytes_exact": 3262806672,
+          "inventory_net_bytes_exact": 3262806672
+        },
+        {
+          "label": "A-return",
+          "seconds": 38.892700374592096,
+          "first_useful_delta_seconds": 38.872266958002,
+          "input_tokens": 73504,
+          "cached_tokens": 16384,
+          "evaluated_tokens": 57120,
+          "cache_source": "disk-text",
+          "saves": [
+            {
+              "tokens": 16503,
+              "trimmed": 0,
+              "reason": "evict",
+              "reported_MiB": 650.77,
+              "save_ms_excluding_staging": 58.9
+            },
+            {
+              "tokens": 40960,
+              "trimmed": 0,
+              "reason": "continued",
+              "reported_MiB": 1344.49,
+              "save_ms_excluding_staging": 132.4
+            }
+          ],
+          "save_count": 2,
+          "reported_save_ms_excluding_staging": 191.3,
+          "reported_write_bytes_approx": 2092181749.76,
+          "new_file_bytes_exact": 2092183614,
+          "inventory_net_bytes_exact": 2092183614
+        }
+      ],
+      "checkpoint_gap_tokens": 57072,
+      "save_ms_excluding_staging": 1019.6999999999999,
+      "write_bytes_approx": 5990336430.08,
+      "new_file_bytes_exact": 5990328516
+    },
+    {
+      "name": "release-abba-1-candidate",
+      "arm": "candidate",
+      "binary_sha256": "faff74998b20a711934acf7cdbf8a4dffeaf6af2dddacf37bb23de54e13c70c7",
+      "source_identity": {
+        "ds4_server.c": "c22a0366e87a576aea6b29a9e32f4859abb11cca18cb9d197f6ee6e5b0631494",
+        "ds4_kvstore.c": "ea5eac1e001709d9c02ab0a12d174b6e8aa8469738e94f471b8a45816fb874e9",
+        "ds4_kvstore.h": "577b033baf521f8c2e76cfcd1d110e8f2f5e23df81a4d96ed41091578e56a460",
+        "tests/test_kvstore_near_tail.c": "a6abb59d2f31e47073b01cc49f1da8ceca6f04b75eeb8c8e777a8d139c51788b",
+        "Makefile": "4ec955f1ddb6e386a0f575a779f32a96e22f43981fcced64d566dd78afa2f44f"
+      },
+      "source_manifest": {
+        "status": "held source only; no production changes or builds",
+        "reviewed_experiment_pins": {
+          "ds4_server.c": "0fa1850c89259b2fbed247730b79dccdfffbe8521b794a1641e53e5333b4b5a4",
+          "ds4_kvstore.c": "3748061f561ce5d8f398ea514ee71306d6ad27a6f34af5cdc49db63bde048c9b",
+          "ds4_kvstore.h": "2b2f0c504c34b0e3bfca1d95fa0577fba0e982339556ffa884c2b61a583df7fe"
+        },
+        "experiment_normalization_reverse_proof": true,
+        "functional_delta": "Remove diagnostic activation; privately scope server activation to Metal; preflight estimated payload/file/cap/inventory admission before staging, retaining all actual/final checks.",
+        "other_deltas": "Rename experiment-private identifiers and comments. Portable fixture omits extracted server-helper mock cases, retaining real kvstore faults/state/namespace cases; model/API gates retained separately.",
+        "inputs": {
+          "ds4_server.c": "5645893abd9ff15cd295f5e48aba4064a30decb45167a60838941ce285807f22",
+          "ds4_kvstore.c": "2a5e0df13832161fee0364ef631d9923696b4cf625b900566fd26241982cd930",
+          "ds4_kvstore.h": "8ee5e845d356c25c5e2993d84654c9feb6f76c616e335cd2cabdc343ef5da8b3",
+          "tests/test_kvstore_near_tail.c": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "Makefile": "c515a4efbbc5c92e8ac463bcc9418eacfd6e2956fb34155bb9b28540e928e339"
+        },
+        "outputs": {
+          "ds4_server.c": "c22a0366e87a576aea6b29a9e32f4859abb11cca18cb9d197f6ee6e5b0631494",
+          "ds4_kvstore.c": "ea5eac1e001709d9c02ab0a12d174b6e8aa8469738e94f471b8a45816fb874e9",
+          "ds4_kvstore.h": "577b033baf521f8c2e76cfcd1d110e8f2f5e23df81a4d96ed41091578e56a460",
+          "tests/test_kvstore_near_tail.c": "a6abb59d2f31e47073b01cc49f1da8ceca6f04b75eeb8c8e777a8d139c51788b",
+          "Makefile": "4ec955f1ddb6e386a0f575a779f32a96e22f43981fcced64d566dd78afa2f44f"
+        },
+        "patch_sha256": "ebe56fef4cc76abc19b5ecd6503f1c4d0123a945012b1d582063d4104dc07e24"
+      },
+      "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+      "frozen_A_initial_sha256": "abdda9bcf566d25afcb2701dc7c3f82ef505084d7fcc1cfde35536093f740c21",
+      "frozen_B_initial_sha256": "435c1fb4cfef42dd5c226fdb80b908d5efae9012c63e355419874910b1f03c28",
+      "protocol": {
+        "interval_requested": 10000,
+        "interval_effective": 10240,
+        "chunk": 8192,
+        "ctx": 262144,
+        "kv_MiB": 256000,
+        "mtp": "opportunistic/non-exact"
+      },
+      "workflow_seconds": 62.36437908373773,
+      "requests": [
+        {
+          "label": "A-initial",
+          "seconds": 11.96233308268711,
+          "first_useful_delta_seconds": 11.962191374972463,
+          "input_tokens": 17066,
+          "cached_tokens": 0,
+          "evaluated_tokens": 17066,
+          "cache_source": "none",
+          "saves": [
+            {
+              "tokens": 16384,
+              "trimmed": 682,
+              "reason": "cold",
+              "reported_MiB": 605.91,
+              "save_ms_excluding_staging": 64.8
+            }
+          ],
+          "save_count": 1,
+          "reported_save_ms_excluding_staging": 64.8,
+          "reported_write_bytes_approx": 635342684.16,
+          "new_file_bytes_exact": 635338230,
+          "inventory_net_bytes_exact": 635338230
+        },
+        {
+          "label": "A-long-append",
+          "seconds": 37.460643500089645,
+          "first_useful_delta_seconds": 37.43990916572511,
+          "input_tokens": 73456,
+          "cached_tokens": 17162,
+          "evaluated_tokens": 56294,
+          "cache_source": "memory-token",
+          "saves": [
+            {
+              "tokens": 73456,
+              "trimmed": 0,
+              "reason": "near-tail",
+              "reported_MiB": 2364.03,
+              "save_ms_excluding_staging": 627.3
+            }
+          ],
+          "save_count": 1,
+          "reported_save_ms_excluding_staging": 627.3,
+          "reported_write_bytes_approx": 2478865121.28,
+          "new_file_bytes_exact": 2478867118,
+          "inventory_net_bytes_exact": 2478867118
+        },
+        {
+          "label": "B-switch",
+          "seconds": 11.992994959000498,
+          "first_useful_delta_seconds": 11.972136792261153,
+          "input_tokens": 16472,
+          "cached_tokens": 0,
+          "evaluated_tokens": 16472,
+          "cache_source": "none",
+          "saves": [
+            {
+              "tokens": 73482,
+              "trimmed": 0,
+              "reason": "evict",
+              "reported_MiB": 2505.75,
+              "save_ms_excluding_staging": 727.1
+            },
+            {
+              "tokens": 16384,
+              "trimmed": 88,
+              "reason": "cold",
+              "reported_MiB": 605.91,
+              "save_ms_excluding_staging": 63.2
+            }
+          ],
+          "save_count": 2,
+          "reported_save_ms_excluding_staging": 790.3000000000001,
+          "reported_write_bytes_approx": 3262811996.16,
+          "new_file_bytes_exact": 3262806672,
+          "inventory_net_bytes_exact": 3262806672
+        },
+        {
+          "label": "A-return",
+          "seconds": 0.9484075419604778,
+          "first_useful_delta_seconds": 0.9253592919558287,
+          "input_tokens": 73504,
+          "cached_tokens": 73456,
+          "evaluated_tokens": 48,
+          "cache_source": "disk-text",
+          "saves": [
+            {
+              "tokens": 16503,
+              "trimmed": 0,
+              "reason": "evict",
+              "reported_MiB": 650.77,
+              "save_ms_excluding_staging": 58.5
+            }
+          ],
+          "save_count": 1,
+          "reported_save_ms_excluding_staging": 58.5,
+          "reported_write_bytes_approx": 682381803.52,
+          "new_file_bytes_exact": 682386882,
+          "inventory_net_bytes_exact": 682386882
+        }
+      ],
+      "checkpoint_gap_tokens": 0,
+      "save_ms_excluding_staging": 1540.9,
+      "write_bytes_approx": 7059401605.12,
+      "new_file_bytes_exact": 7059398902
+    },
+    {
+      "name": "release-abba-2-candidate",
+      "arm": "candidate",
+      "binary_sha256": "faff74998b20a711934acf7cdbf8a4dffeaf6af2dddacf37bb23de54e13c70c7",
+      "source_identity": {
+        "ds4_server.c": "c22a0366e87a576aea6b29a9e32f4859abb11cca18cb9d197f6ee6e5b0631494",
+        "ds4_kvstore.c": "ea5eac1e001709d9c02ab0a12d174b6e8aa8469738e94f471b8a45816fb874e9",
+        "ds4_kvstore.h": "577b033baf521f8c2e76cfcd1d110e8f2f5e23df81a4d96ed41091578e56a460",
+        "tests/test_kvstore_near_tail.c": "a6abb59d2f31e47073b01cc49f1da8ceca6f04b75eeb8c8e777a8d139c51788b",
+        "Makefile": "4ec955f1ddb6e386a0f575a779f32a96e22f43981fcced64d566dd78afa2f44f"
+      },
+      "source_manifest": {
+        "status": "held source only; no production changes or builds",
+        "reviewed_experiment_pins": {
+          "ds4_server.c": "0fa1850c89259b2fbed247730b79dccdfffbe8521b794a1641e53e5333b4b5a4",
+          "ds4_kvstore.c": "3748061f561ce5d8f398ea514ee71306d6ad27a6f34af5cdc49db63bde048c9b",
+          "ds4_kvstore.h": "2b2f0c504c34b0e3bfca1d95fa0577fba0e982339556ffa884c2b61a583df7fe"
+        },
+        "experiment_normalization_reverse_proof": true,
+        "functional_delta": "Remove diagnostic activation; privately scope server activation to Metal; preflight estimated payload/file/cap/inventory admission before staging, retaining all actual/final checks.",
+        "other_deltas": "Rename experiment-private identifiers and comments. Portable fixture omits extracted server-helper mock cases, retaining real kvstore faults/state/namespace cases; model/API gates retained separately.",
+        "inputs": {
+          "ds4_server.c": "5645893abd9ff15cd295f5e48aba4064a30decb45167a60838941ce285807f22",
+          "ds4_kvstore.c": "2a5e0df13832161fee0364ef631d9923696b4cf625b900566fd26241982cd930",
+          "ds4_kvstore.h": "8ee5e845d356c25c5e2993d84654c9feb6f76c616e335cd2cabdc343ef5da8b3",
+          "tests/test_kvstore_near_tail.c": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "Makefile": "c515a4efbbc5c92e8ac463bcc9418eacfd6e2956fb34155bb9b28540e928e339"
+        },
+        "outputs": {
+          "ds4_server.c": "c22a0366e87a576aea6b29a9e32f4859abb11cca18cb9d197f6ee6e5b0631494",
+          "ds4_kvstore.c": "ea5eac1e001709d9c02ab0a12d174b6e8aa8469738e94f471b8a45816fb874e9",
+          "ds4_kvstore.h": "577b033baf521f8c2e76cfcd1d110e8f2f5e23df81a4d96ed41091578e56a460",
+          "tests/test_kvstore_near_tail.c": "a6abb59d2f31e47073b01cc49f1da8ceca6f04b75eeb8c8e777a8d139c51788b",
+          "Makefile": "4ec955f1ddb6e386a0f575a779f32a96e22f43981fcced64d566dd78afa2f44f"
+        },
+        "patch_sha256": "ebe56fef4cc76abc19b5ecd6503f1c4d0123a945012b1d582063d4104dc07e24"
+      },
+      "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+      "frozen_A_initial_sha256": "abdda9bcf566d25afcb2701dc7c3f82ef505084d7fcc1cfde35536093f740c21",
+      "frozen_B_initial_sha256": "435c1fb4cfef42dd5c226fdb80b908d5efae9012c63e355419874910b1f03c28",
+      "protocol": {
+        "interval_requested": 10000,
+        "interval_effective": 10240,
+        "chunk": 8192,
+        "ctx": 262144,
+        "kv_MiB": 256000,
+        "mtp": "opportunistic/non-exact"
+      },
+      "workflow_seconds": 63.38034191634506,
+      "requests": [
+        {
+          "label": "A-initial",
+          "seconds": 12.433381041977555,
+          "first_useful_delta_seconds": 12.433242832776159,
+          "input_tokens": 17066,
+          "cached_tokens": 0,
+          "evaluated_tokens": 17066,
+          "cache_source": "none",
+          "saves": [
+            {
+              "tokens": 16384,
+              "trimmed": 682,
+              "reason": "cold",
+              "reported_MiB": 605.91,
+              "save_ms_excluding_staging": 59.1
+            }
+          ],
+          "save_count": 1,
+          "reported_save_ms_excluding_staging": 59.1,
+          "reported_write_bytes_approx": 635342684.16,
+          "new_file_bytes_exact": 635338230,
+          "inventory_net_bytes_exact": 635338230
+        },
+        {
+          "label": "A-long-append",
+          "seconds": 37.977716291788965,
+          "first_useful_delta_seconds": 37.95808254182339,
+          "input_tokens": 73454,
+          "cached_tokens": 17160,
+          "evaluated_tokens": 56294,
+          "cache_source": "memory-token",
+          "saves": [
+            {
+              "tokens": 73454,
+              "trimmed": 0,
+              "reason": "near-tail",
+              "reported_MiB": 2363.97,
+              "save_ms_excluding_staging": 630.1
+            }
+          ],
+          "save_count": 1,
+          "reported_save_ms_excluding_staging": 630.1,
+          "reported_write_bytes_approx": 2478802206.72,
+          "new_file_bytes_exact": 2478797176,
+          "inventory_net_bytes_exact": 2478797176
+        },
+        {
+          "label": "B-switch",
+          "seconds": 11.966547707561404,
+          "first_useful_delta_seconds": 11.94705370767042,
+          "input_tokens": 16472,
+          "cached_tokens": 0,
+          "evaluated_tokens": 16472,
+          "cache_source": "none",
+          "saves": [
+            {
+              "tokens": 73483,
+              "trimmed": 0,
+              "reason": "evict",
+              "reported_MiB": 2505.78,
+              "save_ms_excluding_staging": 784.2
+            },
+            {
+              "tokens": 16384,
+              "trimmed": 88,
+              "reason": "cold",
+              "reported_MiB": 605.91,
+              "save_ms_excluding_staging": 67.2
+            }
+          ],
+          "save_count": 2,
+          "reported_save_ms_excluding_staging": 851.4000000000001,
+          "reported_write_bytes_approx": 3262843453.44,
+          "new_file_bytes_exact": 3262839958,
+          "inventory_net_bytes_exact": 3262839958
+        },
+        {
+          "label": "A-return",
+          "seconds": 1.0026968750171363,
+          "first_useful_delta_seconds": 0.9824714590795338,
+          "input_tokens": 73505,
+          "cached_tokens": 73454,
+          "evaluated_tokens": 51,
+          "cache_source": "disk-text",
+          "saves": [
+            {
+              "tokens": 16501,
+              "trimmed": 0,
+              "reason": "evict",
+              "reported_MiB": 650.71,
+              "save_ms_excluding_staging": 59.4
+            }
+          ],
+          "save_count": 1,
+          "reported_save_ms_excluding_staging": 59.4,
+          "reported_write_bytes_approx": 682318888.96,
+          "new_file_bytes_exact": 682320282,
+          "inventory_net_bytes_exact": 682320282
+        }
+      ],
+      "checkpoint_gap_tokens": 0,
+      "save_ms_excluding_staging": 1600.0,
+      "write_bytes_approx": 7059307233.28,
+      "new_file_bytes_exact": 7059295646
+    },
+    {
+      "name": "release-abba-3-control",
+      "arm": "control",
+      "binary_sha256": "c2992a1fc6d241f374c329c47966dc398bde7075cce1aabdb3603e3bf77e050a",
+      "source_identity": {
+        "ds4_server.c": "5645893abd9ff15cd295f5e48aba4064a30decb45167a60838941ce285807f22",
+        "ds4_kvstore.c": "2a5e0df13832161fee0364ef631d9923696b4cf625b900566fd26241982cd930",
+        "ds4_kvstore.h": "8ee5e845d356c25c5e2993d84654c9feb6f76c616e335cd2cabdc343ef5da8b3",
+        "tests/test_kvstore_near_tail.c": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "Makefile": "c515a4efbbc5c92e8ac463bcc9418eacfd6e2956fb34155bb9b28540e928e339"
+      },
+      "source_manifest": {
+        "status": "held source only; no production changes or builds",
+        "reviewed_experiment_pins": {
+          "ds4_server.c": "0fa1850c89259b2fbed247730b79dccdfffbe8521b794a1641e53e5333b4b5a4",
+          "ds4_kvstore.c": "3748061f561ce5d8f398ea514ee71306d6ad27a6f34af5cdc49db63bde048c9b",
+          "ds4_kvstore.h": "2b2f0c504c34b0e3bfca1d95fa0577fba0e982339556ffa884c2b61a583df7fe"
+        },
+        "experiment_normalization_reverse_proof": true,
+        "functional_delta": "Remove diagnostic activation; privately scope server activation to Metal; preflight estimated payload/file/cap/inventory admission before staging, retaining all actual/final checks.",
+        "other_deltas": "Rename experiment-private identifiers and comments. Portable fixture omits extracted server-helper mock cases, retaining real kvstore faults/state/namespace cases; model/API gates retained separately.",
+        "inputs": {
+          "ds4_server.c": "5645893abd9ff15cd295f5e48aba4064a30decb45167a60838941ce285807f22",
+          "ds4_kvstore.c": "2a5e0df13832161fee0364ef631d9923696b4cf625b900566fd26241982cd930",
+          "ds4_kvstore.h": "8ee5e845d356c25c5e2993d84654c9feb6f76c616e335cd2cabdc343ef5da8b3",
+          "tests/test_kvstore_near_tail.c": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "Makefile": "c515a4efbbc5c92e8ac463bcc9418eacfd6e2956fb34155bb9b28540e928e339"
+        },
+        "outputs": {
+          "ds4_server.c": "c22a0366e87a576aea6b29a9e32f4859abb11cca18cb9d197f6ee6e5b0631494",
+          "ds4_kvstore.c": "ea5eac1e001709d9c02ab0a12d174b6e8aa8469738e94f471b8a45816fb874e9",
+          "ds4_kvstore.h": "577b033baf521f8c2e76cfcd1d110e8f2f5e23df81a4d96ed41091578e56a460",
+          "tests/test_kvstore_near_tail.c": "a6abb59d2f31e47073b01cc49f1da8ceca6f04b75eeb8c8e777a8d139c51788b",
+          "Makefile": "4ec955f1ddb6e386a0f575a779f32a96e22f43981fcced64d566dd78afa2f44f"
+        },
+        "patch_sha256": "ebe56fef4cc76abc19b5ecd6503f1c4d0123a945012b1d582063d4104dc07e24"
+      },
+      "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+      "frozen_A_initial_sha256": "abdda9bcf566d25afcb2701dc7c3f82ef505084d7fcc1cfde35536093f740c21",
+      "frozen_B_initial_sha256": "435c1fb4cfef42dd5c226fdb80b908d5efae9012c63e355419874910b1f03c28",
+      "protocol": {
+        "interval_requested": 10000,
+        "interval_effective": 10240,
+        "chunk": 8192,
+        "ctx": 262144,
+        "kv_MiB": 256000,
+        "mtp": "opportunistic/non-exact"
+      },
+      "workflow_seconds": 99.06962575111538,
+      "requests": [
+        {
+          "label": "A-initial",
+          "seconds": 12.339427541941404,
+          "first_useful_delta_seconds": 12.339301167055964,
+          "input_tokens": 17066,
+          "cached_tokens": 0,
+          "evaluated_tokens": 17066,
+          "cache_source": "none",
+          "saves": [
+            {
+              "tokens": 16384,
+              "trimmed": 682,
+              "reason": "cold",
+              "reported_MiB": 605.91,
+              "save_ms_excluding_staging": 64.2
+            }
+          ],
+          "save_count": 1,
+          "reported_save_ms_excluding_staging": 64.2,
+          "reported_write_bytes_approx": 635342684.16,
+          "new_file_bytes_exact": 635338230,
+          "inventory_net_bytes_exact": 635338230
+        },
+        {
+          "label": "A-long-append",
+          "seconds": 37.034000833984464,
+          "first_useful_delta_seconds": 37.0131743340753,
+          "input_tokens": 73454,
+          "cached_tokens": 17160,
+          "evaluated_tokens": 56294,
+          "cache_source": "memory-token",
+          "saves": [],
+          "save_count": 0,
+          "reported_save_ms_excluding_staging": 0,
+          "reported_write_bytes_approx": 0,
+          "new_file_bytes_exact": 0,
+          "inventory_net_bytes_exact": 0
+        },
+        {
+          "label": "B-switch",
+          "seconds": 11.781181083060801,
+          "first_useful_delta_seconds": 11.76059408299625,
+          "input_tokens": 16472,
+          "cached_tokens": 0,
+          "evaluated_tokens": 16472,
+          "cache_source": "none",
+          "saves": [
+            {
+              "tokens": 73486,
+              "trimmed": 0,
+              "reason": "evict",
+              "reported_MiB": 2505.88,
+              "save_ms_excluding_staging": 422.0
+            },
+            {
+              "tokens": 16384,
+              "trimmed": 88,
+              "reason": "cold",
+              "reported_MiB": 605.91,
+              "save_ms_excluding_staging": 58.8
+            }
+          ],
+          "save_count": 2,
+          "reported_save_ms_excluding_staging": 480.8,
+          "reported_write_bytes_approx": 3262948311.04,
+          "new_file_bytes_exact": 3262943193,
+          "inventory_net_bytes_exact": 3262943193
+        },
+        {
+          "label": "A-return",
+          "seconds": 37.91501629212871,
+          "first_useful_delta_seconds": 37.895215374883264,
+          "input_tokens": 73508,
+          "cached_tokens": 16384,
+          "evaluated_tokens": 57124,
+          "cache_source": "disk-text",
+          "saves": [
+            {
+              "tokens": 16511,
+              "trimmed": 0,
+              "reason": "evict",
+              "reported_MiB": 651.04,
+              "save_ms_excluding_staging": 62.6
+            },
+            {
+              "tokens": 40960,
+              "trimmed": 0,
+              "reason": "continued",
+              "reported_MiB": 1344.49,
+              "save_ms_excluding_staging": 139.2
+            }
+          ],
+          "save_count": 2,
+          "reported_save_ms_excluding_staging": 201.79999999999998,
+          "reported_write_bytes_approx": 2092464865.28,
+          "new_file_bytes_exact": 2092456676,
+          "inventory_net_bytes_exact": 2092456676
+        }
+      ],
+      "checkpoint_gap_tokens": 57070,
+      "save_ms_excluding_staging": 746.8,
+      "write_bytes_approx": 5990755860.48,
+      "new_file_bytes_exact": 5990738099
+    }
+  ],
+  "whole_workflow": {
+    "control_mean_seconds": 99.66443741694093,
+    "candidate_mean_seconds": 62.872360500041395,
+    "candidate_wall_reduction_fraction": 0.3691595304248978,
+    "geomean_candidate_over_control_wall_ratio": 0.6308311136009365,
+    "control_last_over_first_wall_ratio": 0.9881345278113042,
+    "candidate_last_over_first_wall_ratio": 1.016290755196058
+  },
+  "per_request": [
+    {
+      "label": "A-initial",
+      "control_mean_seconds": 12.063050145981833,
+      "candidate_mean_seconds": 12.197857062332332,
+      "candidate_wall_reduction_fraction": -0.011175193232153102,
+      "control_cached_tokens": [
+        0,
+        0
+      ],
+      "candidate_cached_tokens": [
+        0,
+        0
+      ]
+    },
+    {
+      "label": "A-long-append",
+      "control_mean_seconds": 37.120335292071104,
+      "candidate_mean_seconds": 37.719179895939305,
+      "candidate_wall_reduction_fraction": -0.016132521410605838,
+      "control_cached_tokens": [
+        17162,
+        17160
+      ],
+      "candidate_cached_tokens": [
+        17162,
+        17160
+      ]
+    },
+    {
+      "label": "B-switch",
+      "control_mean_seconds": 12.077193645527586,
+      "candidate_mean_seconds": 11.97977133328095,
+      "candidate_wall_reduction_fraction": 0.008066634940701922,
+      "control_cached_tokens": [
+        0,
+        0
+      ],
+      "candidate_cached_tokens": [
+        0,
+        0
+      ]
+    },
+    {
+      "label": "A-return",
+      "control_mean_seconds": 38.403858333360404,
+      "candidate_mean_seconds": 0.9755522084888071,
+      "candidate_wall_reduction_fraction": 0.9745975469438348,
+      "control_cached_tokens": [
+        16384,
+        16384
+      ],
+      "candidate_cached_tokens": [
+        73456,
+        73454
+      ]
+    }
+  ],
+  "save_costs": {
+    "control_mean_new_file_bytes_exact": 5990533307.5,
+    "candidate_mean_new_file_bytes_exact": 7059347274,
+    "control_mean_write_bytes_approx": 5990546145.28,
+    "candidate_mean_write_bytes_approx": 7059354419.2,
+    "control_mean_save_ms_excluding_staging": 883.25,
+    "candidate_mean_save_ms_excluding_staging": 1570.45
+  },
+  "limits": [
+    "One balanced ABBA block, two workflows per arm; no independent-block uncertainty estimate or CI.",
+    "Fixed initial A/B input hashes and source/shader policies match; each run retains its own sampled generated history.",
+    "Whole workflow sums all four client request walls, including checkpoint staging and saves; engine startup is excluded.",
+    "Save log timings exclude staging; rounded MiB are approximate logical per-write volume, not physical device bytes.",
+    "New-file and net inventory byte counts are exact directory observations, not total writes including replacement.",
+    "Cache-source/work avoidance evidence is not raw prefill/decode tokens-per-second improvement or generated-output equivalence.",
+    "Initial prototype pair, pure-text upstream smoke and release ABBA are separate campaigns."
+  ]
+}

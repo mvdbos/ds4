@@ -1,0 +1,588 @@
+{
+  "schema_version": 1,
+  "sources": [
+    "speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl"
+  ],
+  "totals": {
+    "pread_calls": 270208,
+    "pread_requested_bytes": 86466560,
+    "pread_returned_bytes": 86466560,
+    "requests": 540672,
+    "row_calls": 270208,
+    "boundary_duplicate_read_calls": 0,
+    "read_wall_ms": 1823.7209999999993,
+    "stage_sync_read_wall_ms": 1041.0189999999998,
+    "background_read_wall_ms": 782.702,
+    "unique_requested_rows": 68957,
+    "unique_actually_read_rows": 68957,
+    "dedup_requests_avoided": 270464
+  },
+  "groups": {
+    "trace.jsonl / warm / probe-code-1 / pos=0,count=8192,sync": {
+      "requests": 131072,
+      "row_calls": 77296,
+      "pread_calls": 77296,
+      "pread_requested_bytes": 24734720,
+      "pread_returned_bytes": 24734720,
+      "read_wall_ms": 511.739,
+      "unique_requests": 48510,
+      "unique_read_rows": 48510,
+      "reused_from_previous_reads": 28786,
+      "boundary_duplicate_read_calls": 0,
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 77296,
+          "budget_mib": 0
+        },
+        {
+          "hits": 28775,
+          "misses": 48521,
+          "budget_mib": 64
+        },
+        {
+          "hits": 28786,
+          "misses": 48510,
+          "budget_mib": 256
+        },
+        {
+          "hits": 28786,
+          "misses": 48510,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 53776
+    },
+    "trace.jsonl / warm / probe-code-1 / pos=8192,count=8192,background": {
+      "requests": 131072,
+      "row_calls": 56968,
+      "pread_calls": 56968,
+      "pread_requested_bytes": 18229760,
+      "pread_returned_bytes": 18229760,
+      "read_wall_ms": 391.3109999999999,
+      "unique_requests": 28480,
+      "unique_read_rows": 28480,
+      "reused_from_previous_reads": 36521,
+      "boundary_duplicate_read_calls": 0,
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 56968,
+          "budget_mib": 0
+        },
+        {
+          "hits": 36506,
+          "misses": 20462,
+          "budget_mib": 64
+        },
+        {
+          "hits": 36521,
+          "misses": 20447,
+          "budget_mib": 256
+        },
+        {
+          "hits": 36521,
+          "misses": 20447,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 74104
+    },
+    "trace.jsonl / warm / probe-code-1 / pos=16384,count=512,sync": {
+      "requests": 8192,
+      "row_calls": 840,
+      "pread_calls": 840,
+      "pread_requested_bytes": 268800,
+      "pread_returned_bytes": 268800,
+      "read_wall_ms": 9.469,
+      "unique_requests": 440,
+      "unique_read_rows": 440,
+      "reused_from_previous_reads": 840,
+      "boundary_duplicate_read_calls": 0,
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 840,
+          "budget_mib": 0
+        },
+        {
+          "hits": 840,
+          "misses": 0,
+          "budget_mib": 64
+        },
+        {
+          "hits": 840,
+          "misses": 0,
+          "budget_mib": 256
+        },
+        {
+          "hits": 840,
+          "misses": 0,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 7352
+    },
+    "trace.jsonl / measured / probe-code-1 / pos=0,count=8192,sync": {
+      "requests": 131072,
+      "row_calls": 77296,
+      "pread_calls": 77296,
+      "pread_requested_bytes": 24734720,
+      "pread_returned_bytes": 24734720,
+      "read_wall_ms": 512.424,
+      "unique_requests": 48510,
+      "unique_read_rows": 48510,
+      "reused_from_previous_reads": 77296,
+      "boundary_duplicate_read_calls": 0,
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 77296,
+          "budget_mib": 0
+        },
+        {
+          "hits": 74937,
+          "misses": 2359,
+          "budget_mib": 64
+        },
+        {
+          "hits": 77260,
+          "misses": 36,
+          "budget_mib": 256
+        },
+        {
+          "hits": 77296,
+          "misses": 0,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 53776
+    },
+    "trace.jsonl / measured / probe-code-1 / pos=8192,count=8192,background": {
+      "requests": 131072,
+      "row_calls": 56968,
+      "pread_calls": 56968,
+      "pread_requested_bytes": 18229760,
+      "pread_returned_bytes": 18229760,
+      "read_wall_ms": 391.39099999999996,
+      "unique_requests": 28480,
+      "unique_read_rows": 28480,
+      "reused_from_previous_reads": 56968,
+      "boundary_duplicate_read_calls": 0,
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 56968,
+          "budget_mib": 0
+        },
+        {
+          "hits": 55863,
+          "misses": 1105,
+          "budget_mib": 64
+        },
+        {
+          "hits": 56948,
+          "misses": 20,
+          "budget_mib": 256
+        },
+        {
+          "hits": 56968,
+          "misses": 0,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 74104
+    },
+    "trace.jsonl / measured / probe-code-1 / pos=16384,count=512,sync": {
+      "requests": 8192,
+      "row_calls": 840,
+      "pread_calls": 840,
+      "pread_requested_bytes": 268800,
+      "pread_returned_bytes": 268800,
+      "read_wall_ms": 7.3870000000000005,
+      "unique_requests": 440,
+      "unique_read_rows": 440,
+      "reused_from_previous_reads": 840,
+      "boundary_duplicate_read_calls": 0,
+      "simulations": [
+        {
+          "hits": 0,
+          "misses": 840,
+          "budget_mib": 0
+        },
+        {
+          "hits": 840,
+          "misses": 0,
+          "budget_mib": 64
+        },
+        {
+          "hits": 840,
+          "misses": 0,
+          "budget_mib": 256
+        },
+        {
+          "hits": 840,
+          "misses": 0,
+          "budget_mib": 512
+        }
+      ],
+      "dedup_requests_avoided": 7352
+    }
+  },
+  "caches": [
+    {
+      "budget_bytes": 0,
+      "sets": 0,
+      "ways": 4,
+      "slots": 0,
+      "payload_bytes": 0,
+      "estimated_metadata_bytes": 0,
+      "estimated_total_bytes": 0,
+      "hypothetical_hits": 0,
+      "hypothetical_misses": 270208,
+      "hypothetical_row_reads_avoided": 0,
+      "hypothetical_raw_bytes_avoided": 0,
+      "hypothetical_evictions": 0,
+      "namespace_resets": 0
+    },
+    {
+      "budget_bytes": 67108864,
+      "sets": 47659,
+      "ways": 4,
+      "slots": 190636,
+      "payload_bytes": 61003520,
+      "estimated_metadata_bytes": 6104448,
+      "estimated_total_bytes": 67107968,
+      "hypothetical_hits": 197761,
+      "hypothetical_misses": 72447,
+      "hypothetical_row_reads_avoided": 197761,
+      "hypothetical_raw_bytes_avoided": 63283520,
+      "hypothetical_evictions": 4437,
+      "namespace_resets": 0
+    },
+    {
+      "budget_bytes": 268435456,
+      "sets": 190647,
+      "ways": 4,
+      "slots": 762588,
+      "payload_bytes": 244028160,
+      "estimated_metadata_bytes": 24406912,
+      "estimated_total_bytes": 268435072,
+      "hypothetical_hits": 201195,
+      "hypothetical_misses": 69013,
+      "hypothetical_row_reads_avoided": 201195,
+      "hypothetical_raw_bytes_avoided": 64382400,
+      "hypothetical_evictions": 68,
+      "namespace_resets": 0
+    },
+    {
+      "budget_bytes": 536870912,
+      "sets": 381297,
+      "ways": 4,
+      "slots": 1525188,
+      "payload_bytes": 488060160,
+      "estimated_metadata_bytes": 48810112,
+      "estimated_total_bytes": 536870272,
+      "hypothetical_hits": 201251,
+      "hypothetical_misses": 68957,
+      "hypothetical_row_reads_avoided": 201251,
+      "hypothetical_raw_bytes_avoided": 64400320,
+      "hypothetical_evictions": 0,
+      "namespace_resets": 0
+    }
+  ],
+  "spans": [
+    {
+      "event": "stage",
+      "begin_ns": 2961141818090000,
+      "end_ns": 2961142368246000,
+      "pos": 0,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 511739000,
+      "process_diskio_bytesread_begin": 8192,
+      "process_diskio_bytesread_end": 1286610944,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xa0b400010",
+      "emit_ns": 2000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "background",
+      "begin_ns": 2961142368320000,
+      "end_ns": 2961142767650000,
+      "pos": 0,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 391311000,
+      "process_diskio_bytesread_begin": 1286610944,
+      "process_diskio_bytesread_end": 2235686912,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xa0b400010",
+      "emit_ns": 1000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "join",
+      "begin_ns": 2961147079990000,
+      "end_ns": 2961147080000000,
+      "pos": 8192,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": -1,
+      "process_diskio_bytesread_end": -1,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xa0b400010",
+      "emit_ns": 11000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961147080083000,
+      "end_ns": 2961147106511000,
+      "pos": 8192,
+      "count": 8192,
+      "prefetched": 1,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": 2235686912,
+      "process_diskio_bytesread_end": 2235686912,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xa0b400010",
+      "emit_ns": 7000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961151953321000,
+      "end_ns": 2961151964420000,
+      "pos": 16384,
+      "count": 512,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 9469000,
+      "process_diskio_bytesread_begin": 2235686912,
+      "process_diskio_bytesread_end": 2249744384,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xa0b400010",
+      "emit_ns": 2000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "inferred_pass": "warm"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961152895169000,
+      "end_ns": 2961153432931000,
+      "pos": 0,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 512424000,
+      "process_diskio_bytesread_begin": 2249744384,
+      "process_diskio_bytesread_end": 3536347136,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xa0b400010",
+      "emit_ns": 2000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "background",
+      "begin_ns": 2961153432965000,
+      "end_ns": 2961153831706000,
+      "pos": 0,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 391391000,
+      "process_diskio_bytesread_begin": 3536347136,
+      "process_diskio_bytesread_end": 4485423104,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xa0b400010",
+      "emit_ns": 1000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "join",
+      "begin_ns": 2961158147654000,
+      "end_ns": 2961158147664000,
+      "pos": 8192,
+      "count": 8192,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": -1,
+      "process_diskio_bytesread_end": -1,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xa0b400010",
+      "emit_ns": 9000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961158150251000,
+      "end_ns": 2961158168743000,
+      "pos": 8192,
+      "count": 8192,
+      "prefetched": 1,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 0,
+      "process_diskio_bytesread_begin": 4485427200,
+      "process_diskio_bytesread_end": 4485427200,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xa0b400010",
+      "emit_ns": 17000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "inferred_pass": "measured"
+    },
+    {
+      "event": "stage",
+      "begin_ns": 2961163151365000,
+      "end_ns": 2961163160745000,
+      "pos": 16384,
+      "count": 512,
+      "prefetched": 0,
+      "ok": 1,
+      "errno": 0,
+      "nested_read_wall_ns": 7387000,
+      "process_diskio_bytesread_begin": 4485439488,
+      "process_diskio_bytesread_end": 4499496960,
+      "table": {
+        "stat_valid": 1,
+        "dev": 16777233,
+        "ino": 33203599,
+        "file_size": 177280286720,
+        "mtime_ns": 1789487925226815863,
+        "offset": 74879795200,
+        "rows": 320001536,
+        "width": 160,
+        "type": 30
+      },
+      "model_instance": "0xa0b400010",
+      "emit_ns": 2000,
+      "generation": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl",
+      "inferred_pass": "measured"
+    }
+  ],
+  "excluded_reads": [],
+  "limitations": [
+    "Totals and cache simulations include successful read events only; failed attempts are retained separately.",
+    "Cache results are hypothetical reads avoided, not measured speed gains.",
+    "Reader parts run concurrently; simulation concatenates sorted parts by index, not observed inter-thread order.",
+    "Metadata is an explicit C-layout estimate, not measured allocation or contention.",
+    "Namespaces reset on process/model/table replacement; cache is not process-global.",
+    "Without explicit model_generation, same-file same-pointer same-table ABA reuse is excluded by the single-engine harness lifetime contract, not detectable from rows alone.",
+    "Zero-generation runs provide no ordinary decode or MTP coverage.",
+    "Warm/measured labels infer first/second pos=0 sessions unless explicit read-id labels supplied.",
+    "Raw row reads/pread calls are not physical SSD reads; filesystem cache state is not established."
+  ]
+}

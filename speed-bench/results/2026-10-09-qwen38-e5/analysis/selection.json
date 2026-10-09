@@ -1,0 +1,839 @@
+{
+  "cases": [
+    {
+      "case_name": "short_high_skew",
+      "corpus": "profile-code",
+      "counts_jsonl": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e5/profile-code/counts.jsonl",
+      "sequence": 129,
+      "layer": 32,
+      "pos": 16384,
+      "T": 512,
+      "n_expert": 512,
+      "n_slots": 10,
+      "in_dim": 2560,
+      "ff_dim": 640,
+      "dispatches": [
+        {
+          "kernel": "kernel_qwen4_moe_mm_mid_nax64",
+          "phase": "mid",
+          "path": "nax_half",
+          "ok": true,
+          "weight_type": 12,
+          "n_tokens": 512,
+          "n_slots": 10,
+          "n_expert": 512,
+          "list_cap": 8192,
+          "in_dim": 2560,
+          "out_rows": 640,
+          "token_tile_width": 64,
+          "row_tile_width": 64,
+          "tiles_per_launch": 8,
+          "tail_base": 64,
+          "expert_major": 1,
+          "grid": [
+            80,
+            512,
+            1
+          ],
+          "threadgroup": [
+            128,
+            1,
+            1
+          ],
+          "dynamic_shared_bytes": 16384
+        },
+        {
+          "kernel": "kernel_qwen4_moe_mm_mid_nax",
+          "phase": "mid",
+          "path": "nax_half",
+          "ok": true,
+          "weight_type": 12,
+          "n_tokens": 512,
+          "n_slots": 10,
+          "n_expert": 512,
+          "list_cap": 8192,
+          "in_dim": 2560,
+          "out_rows": 640,
+          "token_tile_width": 32,
+          "row_tile_width": 64,
+          "tiles_per_launch": 1,
+          "tail_base": 64,
+          "expert_major": 1,
+          "grid": [
+            10,
+            512,
+            1
+          ],
+          "threadgroup": [
+            128,
+            1,
+            1
+          ],
+          "dynamic_shared_bytes": 10240
+        },
+        {
+          "kernel": "kernel_qwen4_moe_mm_down_nax64",
+          "phase": "down",
+          "path": "nax_half",
+          "ok": true,
+          "weight_type": 39,
+          "n_tokens": 512,
+          "n_slots": 10,
+          "n_expert": 512,
+          "list_cap": 8192,
+          "in_dim": 640,
+          "out_rows": 2560,
+          "token_tile_width": 64,
+          "row_tile_width": 64,
+          "tiles_per_launch": 8,
+          "tail_base": 64,
+          "expert_major": 1,
+          "grid": [
+            320,
+            512,
+            1
+          ],
+          "threadgroup": [
+            128,
+            1,
+            1
+          ],
+          "dynamic_shared_bytes": 16384
+        },
+        {
+          "kernel": "kernel_qwen4_moe_mm_down_nax",
+          "phase": "down",
+          "path": "nax_half",
+          "ok": true,
+          "weight_type": 39,
+          "n_tokens": 512,
+          "n_slots": 10,
+          "n_expert": 512,
+          "list_cap": 8192,
+          "in_dim": 640,
+          "out_rows": 2560,
+          "token_tile_width": 32,
+          "row_tile_width": 64,
+          "tiles_per_launch": 1,
+          "tail_base": 64,
+          "expert_major": 1,
+          "grid": [
+            40,
+            512,
+            1
+          ],
+          "threadgroup": [
+            128,
+            1,
+            1
+          ],
+          "dynamic_shared_bytes": 8192
+        }
+      ],
+      "suggested_matching_env": {
+        "DS4_QWEN4_MOE_MM_NAX": "2",
+        "DS4_QWEN4_MOE_MID_TILES": "8",
+        "DS4_QWEN4_MOE_DOWN_TILES": "8",
+        "DS4_QWEN4_MOE_MM_ORDER": "1",
+        "DS4_QWEN4_MOE_TAILS": "1"
+      },
+      "caution": "Timing bucket includes baseline conversion/setup; skew is not proven speed headroom. Synthetic replay reproduces degree counts, not original route history."
+    },
+    {
+      "case_name": "short_lower_skew_slower_bucket",
+      "corpus": "profile-agent",
+      "counts_jsonl": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e5/profile-agent/counts.jsonl",
+      "sequence": 97,
+      "layer": 0,
+      "pos": 16384,
+      "T": 512,
+      "n_expert": 512,
+      "n_slots": 10,
+      "in_dim": 2560,
+      "ff_dim": 640,
+      "dispatches": [
+        {
+          "kernel": "kernel_qwen4_moe_mm_mid_nax64",
+          "phase": "mid",
+          "path": "nax_half",
+          "ok": true,
+          "weight_type": 12,
+          "n_tokens": 512,
+          "n_slots": 10,
+          "n_expert": 512,
+          "list_cap": 8192,
+          "in_dim": 2560,
+          "out_rows": 640,
+          "token_tile_width": 64,
+          "row_tile_width": 64,
+          "tiles_per_launch": 8,
+          "tail_base": 64,
+          "expert_major": 1,
+          "grid": [
+            80,
+            512,
+            1
+          ],
+          "threadgroup": [
+            128,
+            1,
+            1
+          ],
+          "dynamic_shared_bytes": 16384
+        },
+        {
+          "kernel": "kernel_qwen4_moe_mm_mid_nax",
+          "phase": "mid",
+          "path": "nax_half",
+          "ok": true,
+          "weight_type": 12,
+          "n_tokens": 512,
+          "n_slots": 10,
+          "n_expert": 512,
+          "list_cap": 8192,
+          "in_dim": 2560,
+          "out_rows": 640,
+          "token_tile_width": 32,
+          "row_tile_width": 64,
+          "tiles_per_launch": 1,
+          "tail_base": 64,
+          "expert_major": 1,
+          "grid": [
+            10,
+            512,
+            1
+          ],
+          "threadgroup": [
+            128,
+            1,
+            1
+          ],
+          "dynamic_shared_bytes": 10240
+        },
+        {
+          "kernel": "kernel_qwen4_moe_mm_down_nax64",
+          "phase": "down",
+          "path": "nax_half",
+          "ok": true,
+          "weight_type": 39,
+          "n_tokens": 512,
+          "n_slots": 10,
+          "n_expert": 512,
+          "list_cap": 8192,
+          "in_dim": 640,
+          "out_rows": 2560,
+          "token_tile_width": 64,
+          "row_tile_width": 64,
+          "tiles_per_launch": 8,
+          "tail_base": 64,
+          "expert_major": 1,
+          "grid": [
+            320,
+            512,
+            1
+          ],
+          "threadgroup": [
+            128,
+            1,
+            1
+          ],
+          "dynamic_shared_bytes": 16384
+        },
+        {
+          "kernel": "kernel_qwen4_moe_mm_down_nax",
+          "phase": "down",
+          "path": "nax_half",
+          "ok": true,
+          "weight_type": 39,
+          "n_tokens": 512,
+          "n_slots": 10,
+          "n_expert": 512,
+          "list_cap": 8192,
+          "in_dim": 640,
+          "out_rows": 2560,
+          "token_tile_width": 32,
+          "row_tile_width": 64,
+          "tiles_per_launch": 1,
+          "tail_base": 64,
+          "expert_major": 1,
+          "grid": [
+            40,
+            512,
+            1
+          ],
+          "threadgroup": [
+            128,
+            1,
+            1
+          ],
+          "dynamic_shared_bytes": 8192
+        }
+      ],
+      "suggested_matching_env": {
+        "DS4_QWEN4_MOE_MM_NAX": "2",
+        "DS4_QWEN4_MOE_MID_TILES": "8",
+        "DS4_QWEN4_MOE_DOWN_TILES": "8",
+        "DS4_QWEN4_MOE_MM_ORDER": "1",
+        "DS4_QWEN4_MOE_TAILS": "1"
+      },
+      "caution": "Timing bucket includes baseline conversion/setup; skew is not proven speed headroom. Synthetic replay reproduces degree counts, not original route history."
+    },
+    {
+      "case_name": "medium_high_skew_capped_loops",
+      "corpus": "profile-code",
+      "counts_jsonl": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e5/profile-code/counts.jsonl",
+      "sequence": 177,
+      "layer": 32,
+      "pos": 16896,
+      "T": 2048,
+      "n_expert": 512,
+      "n_slots": 10,
+      "in_dim": 2560,
+      "ff_dim": 640,
+      "dispatches": [
+        {
+          "kernel": "kernel_qwen4_moe_mm_mid_nax64",
+          "phase": "mid",
+          "path": "nax_half",
+          "ok": true,
+          "weight_type": 12,
+          "n_tokens": 2048,
+          "n_slots": 10,
+          "n_expert": 512,
+          "list_cap": 8192,
+          "in_dim": 2560,
+          "out_rows": 640,
+          "token_tile_width": 64,
+          "row_tile_width": 64,
+          "tiles_per_launch": 8,
+          "tail_base": 64,
+          "expert_major": 1,
+          "grid": [
+            80,
+            512,
+            1
+          ],
+          "threadgroup": [
+            128,
+            1,
+            1
+          ],
+          "dynamic_shared_bytes": 16384
+        },
+        {
+          "kernel": "kernel_qwen4_moe_mm_mid_nax",
+          "phase": "mid",
+          "path": "nax_half",
+          "ok": true,
+          "weight_type": 12,
+          "n_tokens": 2048,
+          "n_slots": 10,
+          "n_expert": 512,
+          "list_cap": 8192,
+          "in_dim": 2560,
+          "out_rows": 640,
+          "token_tile_width": 32,
+          "row_tile_width": 64,
+          "tiles_per_launch": 1,
+          "tail_base": 64,
+          "expert_major": 1,
+          "grid": [
+            10,
+            512,
+            1
+          ],
+          "threadgroup": [
+            128,
+            1,
+            1
+          ],
+          "dynamic_shared_bytes": 10240
+        },
+        {
+          "kernel": "kernel_qwen4_moe_mm_down_nax64",
+          "phase": "down",
+          "path": "nax_half",
+          "ok": true,
+          "weight_type": 39,
+          "n_tokens": 2048,
+          "n_slots": 10,
+          "n_expert": 512,
+          "list_cap": 8192,
+          "in_dim": 640,
+          "out_rows": 2560,
+          "token_tile_width": 64,
+          "row_tile_width": 64,
+          "tiles_per_launch": 8,
+          "tail_base": 64,
+          "expert_major": 1,
+          "grid": [
+            320,
+            512,
+            1
+          ],
+          "threadgroup": [
+            128,
+            1,
+            1
+          ],
+          "dynamic_shared_bytes": 16384
+        },
+        {
+          "kernel": "kernel_qwen4_moe_mm_down_nax",
+          "phase": "down",
+          "path": "nax_half",
+          "ok": true,
+          "weight_type": 39,
+          "n_tokens": 2048,
+          "n_slots": 10,
+          "n_expert": 512,
+          "list_cap": 8192,
+          "in_dim": 640,
+          "out_rows": 2560,
+          "token_tile_width": 32,
+          "row_tile_width": 64,
+          "tiles_per_launch": 1,
+          "tail_base": 64,
+          "expert_major": 1,
+          "grid": [
+            40,
+            512,
+            1
+          ],
+          "threadgroup": [
+            128,
+            1,
+            1
+          ],
+          "dynamic_shared_bytes": 8192
+        }
+      ],
+      "suggested_matching_env": {
+        "DS4_QWEN4_MOE_MM_NAX": "2",
+        "DS4_QWEN4_MOE_MID_TILES": "8",
+        "DS4_QWEN4_MOE_DOWN_TILES": "8",
+        "DS4_QWEN4_MOE_MM_ORDER": "1",
+        "DS4_QWEN4_MOE_TAILS": "1"
+      },
+      "caution": "Timing bucket includes baseline conversion/setup; skew is not proven speed headroom. Synthetic replay reproduces degree counts, not original route history."
+    },
+    {
+      "case_name": "medium_near_full_hot_experts",
+      "corpus": "profile-text",
+      "counts_jsonl": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e5/profile-text/counts.jsonl",
+      "sequence": 190,
+      "layer": 45,
+      "pos": 16896,
+      "T": 2048,
+      "n_expert": 512,
+      "n_slots": 10,
+      "in_dim": 2560,
+      "ff_dim": 640,
+      "dispatches": [
+        {
+          "kernel": "kernel_qwen4_moe_mm_mid_nax64",
+          "phase": "mid",
+          "path": "nax_half",
+          "ok": true,
+          "weight_type": 12,
+          "n_tokens": 2048,
+          "n_slots": 10,
+          "n_expert": 512,
+          "list_cap": 8192,
+          "in_dim": 2560,
+          "out_rows": 640,
+          "token_tile_width": 64,
+          "row_tile_width": 64,
+          "tiles_per_launch": 8,
+          "tail_base": 64,
+          "expert_major": 1,
+          "grid": [
+            80,
+            512,
+            1
+          ],
+          "threadgroup": [
+            128,
+            1,
+            1
+          ],
+          "dynamic_shared_bytes": 16384
+        },
+        {
+          "kernel": "kernel_qwen4_moe_mm_mid_nax",
+          "phase": "mid",
+          "path": "nax_half",
+          "ok": true,
+          "weight_type": 12,
+          "n_tokens": 2048,
+          "n_slots": 10,
+          "n_expert": 512,
+          "list_cap": 8192,
+          "in_dim": 2560,
+          "out_rows": 640,
+          "token_tile_width": 32,
+          "row_tile_width": 64,
+          "tiles_per_launch": 1,
+          "tail_base": 64,
+          "expert_major": 1,
+          "grid": [
+            10,
+            512,
+            1
+          ],
+          "threadgroup": [
+            128,
+            1,
+            1
+          ],
+          "dynamic_shared_bytes": 10240
+        },
+        {
+          "kernel": "kernel_qwen4_moe_mm_down_nax64",
+          "phase": "down",
+          "path": "nax_half",
+          "ok": true,
+          "weight_type": 39,
+          "n_tokens": 2048,
+          "n_slots": 10,
+          "n_expert": 512,
+          "list_cap": 8192,
+          "in_dim": 640,
+          "out_rows": 2560,
+          "token_tile_width": 64,
+          "row_tile_width": 64,
+          "tiles_per_launch": 8,
+          "tail_base": 64,
+          "expert_major": 1,
+          "grid": [
+            320,
+            512,
+            1
+          ],
+          "threadgroup": [
+            128,
+            1,
+            1
+          ],
+          "dynamic_shared_bytes": 16384
+        },
+        {
+          "kernel": "kernel_qwen4_moe_mm_down_nax",
+          "phase": "down",
+          "path": "nax_half",
+          "ok": true,
+          "weight_type": 39,
+          "n_tokens": 2048,
+          "n_slots": 10,
+          "n_expert": 512,
+          "list_cap": 8192,
+          "in_dim": 640,
+          "out_rows": 2560,
+          "token_tile_width": 32,
+          "row_tile_width": 64,
+          "tiles_per_launch": 1,
+          "tail_base": 64,
+          "expert_major": 1,
+          "grid": [
+            40,
+            512,
+            1
+          ],
+          "threadgroup": [
+            128,
+            1,
+            1
+          ],
+          "dynamic_shared_bytes": 8192
+        }
+      ],
+      "suggested_matching_env": {
+        "DS4_QWEN4_MOE_MM_NAX": "2",
+        "DS4_QWEN4_MOE_MID_TILES": "8",
+        "DS4_QWEN4_MOE_DOWN_TILES": "8",
+        "DS4_QWEN4_MOE_MM_ORDER": "1",
+        "DS4_QWEN4_MOE_TAILS": "1"
+      },
+      "caution": "Timing bucket includes baseline conversion/setup; skew is not proven speed headroom. Synthetic replay reproduces degree counts, not original route history."
+    },
+    {
+      "case_name": "full_high_skew",
+      "corpus": "profile-text",
+      "counts_jsonl": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e5/profile-text/counts.jsonl",
+      "sequence": 93,
+      "layer": 44,
+      "pos": 8192,
+      "T": 8192,
+      "n_expert": 512,
+      "n_slots": 10,
+      "in_dim": 2560,
+      "ff_dim": 640,
+      "dispatches": [
+        {
+          "kernel": "kernel_qwen4_moe_mm_mid_nax64",
+          "phase": "mid",
+          "path": "nax_half",
+          "ok": true,
+          "weight_type": 12,
+          "n_tokens": 8192,
+          "n_slots": 10,
+          "n_expert": 512,
+          "list_cap": 8192,
+          "in_dim": 2560,
+          "out_rows": 640,
+          "token_tile_width": 64,
+          "row_tile_width": 64,
+          "tiles_per_launch": 32,
+          "tail_base": 64,
+          "expert_major": 1,
+          "grid": [
+            320,
+            512,
+            1
+          ],
+          "threadgroup": [
+            128,
+            1,
+            1
+          ],
+          "dynamic_shared_bytes": 16384
+        },
+        {
+          "kernel": "kernel_qwen4_moe_mm_mid_nax",
+          "phase": "mid",
+          "path": "nax_half",
+          "ok": true,
+          "weight_type": 12,
+          "n_tokens": 8192,
+          "n_slots": 10,
+          "n_expert": 512,
+          "list_cap": 8192,
+          "in_dim": 2560,
+          "out_rows": 640,
+          "token_tile_width": 32,
+          "row_tile_width": 64,
+          "tiles_per_launch": 1,
+          "tail_base": 64,
+          "expert_major": 1,
+          "grid": [
+            10,
+            512,
+            1
+          ],
+          "threadgroup": [
+            128,
+            1,
+            1
+          ],
+          "dynamic_shared_bytes": 10240
+        },
+        {
+          "kernel": "kernel_qwen4_moe_mm_down_nax64",
+          "phase": "down",
+          "path": "nax_half",
+          "ok": true,
+          "weight_type": 39,
+          "n_tokens": 8192,
+          "n_slots": 10,
+          "n_expert": 512,
+          "list_cap": 8192,
+          "in_dim": 640,
+          "out_rows": 2560,
+          "token_tile_width": 64,
+          "row_tile_width": 64,
+          "tiles_per_launch": 8,
+          "tail_base": 64,
+          "expert_major": 1,
+          "grid": [
+            320,
+            512,
+            1
+          ],
+          "threadgroup": [
+            128,
+            1,
+            1
+          ],
+          "dynamic_shared_bytes": 16384
+        },
+        {
+          "kernel": "kernel_qwen4_moe_mm_down_nax",
+          "phase": "down",
+          "path": "nax_half",
+          "ok": true,
+          "weight_type": 39,
+          "n_tokens": 8192,
+          "n_slots": 10,
+          "n_expert": 512,
+          "list_cap": 8192,
+          "in_dim": 640,
+          "out_rows": 2560,
+          "token_tile_width": 32,
+          "row_tile_width": 64,
+          "tiles_per_launch": 1,
+          "tail_base": 64,
+          "expert_major": 1,
+          "grid": [
+            40,
+            512,
+            1
+          ],
+          "threadgroup": [
+            128,
+            1,
+            1
+          ],
+          "dynamic_shared_bytes": 8192
+        }
+      ],
+      "suggested_matching_env": {
+        "DS4_QWEN4_MOE_MM_NAX": "2",
+        "DS4_QWEN4_MOE_MID_TILES": "32",
+        "DS4_QWEN4_MOE_DOWN_TILES": "8",
+        "DS4_QWEN4_MOE_MM_ORDER": "1",
+        "DS4_QWEN4_MOE_TAILS": "1"
+      },
+      "caution": "Timing bucket includes baseline conversion/setup; skew is not proven speed headroom. Synthetic replay reproduces degree counts, not original route history."
+    },
+    {
+      "case_name": "full_lower_skew_first_chunk_slower_bucket",
+      "corpus": "profile-code",
+      "counts_jsonl": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e5/profile-code/counts.jsonl",
+      "sequence": 1,
+      "layer": 0,
+      "pos": 0,
+      "T": 8192,
+      "n_expert": 512,
+      "n_slots": 10,
+      "in_dim": 2560,
+      "ff_dim": 640,
+      "dispatches": [
+        {
+          "kernel": "kernel_qwen4_moe_mm_mid_nax64",
+          "phase": "mid",
+          "path": "nax_half",
+          "ok": true,
+          "weight_type": 12,
+          "n_tokens": 8192,
+          "n_slots": 10,
+          "n_expert": 512,
+          "list_cap": 8192,
+          "in_dim": 2560,
+          "out_rows": 640,
+          "token_tile_width": 64,
+          "row_tile_width": 64,
+          "tiles_per_launch": 32,
+          "tail_base": 64,
+          "expert_major": 1,
+          "grid": [
+            320,
+            512,
+            1
+          ],
+          "threadgroup": [
+            128,
+            1,
+            1
+          ],
+          "dynamic_shared_bytes": 16384
+        },
+        {
+          "kernel": "kernel_qwen4_moe_mm_mid_nax",
+          "phase": "mid",
+          "path": "nax_half",
+          "ok": true,
+          "weight_type": 12,
+          "n_tokens": 8192,
+          "n_slots": 10,
+          "n_expert": 512,
+          "list_cap": 8192,
+          "in_dim": 2560,
+          "out_rows": 640,
+          "token_tile_width": 32,
+          "row_tile_width": 64,
+          "tiles_per_launch": 1,
+          "tail_base": 64,
+          "expert_major": 1,
+          "grid": [
+            10,
+            512,
+            1
+          ],
+          "threadgroup": [
+            128,
+            1,
+            1
+          ],
+          "dynamic_shared_bytes": 10240
+        },
+        {
+          "kernel": "kernel_qwen4_moe_mm_down_nax64",
+          "phase": "down",
+          "path": "nax_half",
+          "ok": true,
+          "weight_type": 39,
+          "n_tokens": 8192,
+          "n_slots": 10,
+          "n_expert": 512,
+          "list_cap": 8192,
+          "in_dim": 640,
+          "out_rows": 2560,
+          "token_tile_width": 64,
+          "row_tile_width": 64,
+          "tiles_per_launch": 8,
+          "tail_base": 64,
+          "expert_major": 1,
+          "grid": [
+            320,
+            512,
+            1
+          ],
+          "threadgroup": [
+            128,
+            1,
+            1
+          ],
+          "dynamic_shared_bytes": 16384
+        },
+        {
+          "kernel": "kernel_qwen4_moe_mm_down_nax",
+          "phase": "down",
+          "path": "nax_half",
+          "ok": true,
+          "weight_type": 39,
+          "n_tokens": 8192,
+          "n_slots": 10,
+          "n_expert": 512,
+          "list_cap": 8192,
+          "in_dim": 640,
+          "out_rows": 2560,
+          "token_tile_width": 32,
+          "row_tile_width": 64,
+          "tiles_per_launch": 1,
+          "tail_base": 64,
+          "expert_major": 1,
+          "grid": [
+            40,
+            512,
+            1
+          ],
+          "threadgroup": [
+            128,
+            1,
+            1
+          ],
+          "dynamic_shared_bytes": 8192
+        }
+      ],
+      "suggested_matching_env": {
+        "DS4_QWEN4_MOE_MM_NAX": "2",
+        "DS4_QWEN4_MOE_MID_TILES": "32",
+        "DS4_QWEN4_MOE_DOWN_TILES": "8",
+        "DS4_QWEN4_MOE_MM_ORDER": "1",
+        "DS4_QWEN4_MOE_TAILS": "1"
+      },
+      "caution": "Timing bucket includes baseline conversion/setup; skew is not proven speed headroom. Synthetic replay reproduces degree counts, not original route history."
+    }
+  ],
+  "limit": "Six illustrative cases; no estimated speed gains or production schedule change."
+}

@@ -1,0 +1,62 @@
+ds4: Metal device Apple M5 Max, 128.00 GiB RAM
+ds4: Metal 4 tensor API enabled for Tensor kernels
+ds4: drift-patch flags hc_stable=on norm_unify=on kv_raw_f32=off rope_exp2_log2=off math_safe=off tensor_matmul=on
+ds4: Metal model views created in 0.086 ms, residency requested in 30.057 ms, warmup 3.679 ms (mapped 1536.00 MiB from offset 0.00 MiB)
+ds4: Metal mapped mmaped model as 1 overlapping shared buffers
+  raw16 gate=39 down=39 K=64 F=64 O=64 nax=0 mid hash=6a957fec6748fee5
+  raw16 gate=39 down=39 K=64 F=64 O=64 nax=0 down hash=39b408617cebc769
+  raw16 gate=39 down=39 K=64 F=64 O=64 nax=1 mid hash=8ae4d57ea1e731f2
+  raw16 gate=39 down=39 K=64 F=64 O=64 nax=1 down hash=0167312b753e74e9
+  raw16 gate=39 down=39 K=64 F=64 O=64 nax=2 mid hash=8ae4d57ea1e731f2
+  raw16 gate=39 down=39 K=64 F=64 O=64 nax=2 down hash=0167312b753e74e9
+  raw16 gate=39 down=39 K=64 F=64 O=64 nax=3 mid hash=31481aa66da8553b
+  raw16 gate=39 down=39 K=64 F=64 O=64 nax=3 down hash=a2c974a365020049
+  raw16 gate=39 down=39 K=64 F=64 O=64 nax=4 mid hash=31481aa66da8553b
+  raw16 gate=39 down=39 K=64 F=64 O=64 nax=4 down hash=a2c974a365020049
+  raw16 gate=39 down=39 K=64 F=64 O=64 nax=5 mid hash=9ebe7a068ab9a92e
+  raw16 gate=39 down=39 K=64 F=64 O=64 nax=5 down hash=022fa89ced644ee9
+  raw16 gate=39 down=39 K=64 F=64 O=64 nax=6 mid hash=9ebe7a068ab9a92e
+  raw16 gate=39 down=39 K=64 F=64 O=64 nax=6 down hash=022fa89ced644ee9
+  raw16 gate=39 down=39 K=128 F=128 O=64 nax=0 mid hash=10f1c569eb1bcdad
+  raw16 gate=39 down=39 K=128 F=128 O=64 nax=0 down hash=3468c9441ee7a459
+  raw16 gate=39 down=39 K=128 F=128 O=64 nax=1 mid hash=79560d3480260a45
+  raw16 gate=39 down=39 K=128 F=128 O=64 nax=1 down hash=93b949f8a9c33869
+  raw16 gate=39 down=39 K=128 F=128 O=64 nax=2 mid hash=79560d3480260a45
+  raw16 gate=39 down=39 K=128 F=128 O=64 nax=2 down hash=93b949f8a9c33869
+  raw16 gate=39 down=39 K=128 F=128 O=64 nax=3 mid hash=33e454d81e9d0c15
+  raw16 gate=39 down=39 K=128 F=128 O=64 nax=3 down hash=11a7ea13ba7bfc59
+  raw16 gate=39 down=39 K=128 F=128 O=64 nax=4 mid hash=33e454d81e9d0c15
+  raw16 gate=39 down=39 K=128 F=128 O=64 nax=4 down hash=11a7ea13ba7bfc59
+  raw16 gate=39 down=39 K=128 F=128 O=64 nax=5 mid hash=c57790f774ccc809
+  raw16 gate=39 down=39 K=128 F=128 O=64 nax=5 down hash=a5b977f89cae8679
+  raw16 gate=39 down=39 K=128 F=128 O=64 nax=6 mid hash=c57790f774ccc809
+  raw16 gate=39 down=39 K=128 F=128 O=64 nax=6 down hash=a5b977f89cae8679
+  raw16 gate=39 down=39 K=192 F=192 O=64 nax=0 mid hash=1268dce8403740bd
+  raw16 gate=39 down=39 K=192 F=192 O=64 nax=0 down hash=f041bd04bb742ca9
+  raw16 gate=39 down=39 K=192 F=192 O=64 nax=1 mid hash=9515e24e24a70e13
+  raw16 gate=39 down=39 K=192 F=192 O=64 nax=1 down hash=e12a130fdfcb1c69
+  raw16 gate=39 down=39 K=192 F=192 O=64 nax=2 mid hash=9515e24e24a70e13
+  raw16 gate=39 down=39 K=192 F=192 O=64 nax=2 down hash=e12a130fdfcb1c69
+  raw16 gate=39 down=39 K=192 F=192 O=64 nax=3 mid hash=4dfb22ca6f0958cf
+  raw16 gate=39 down=39 K=192 F=192 O=64 nax=3 down hash=91e3d3badc8c4569
+  raw16 gate=39 down=39 K=192 F=192 O=64 nax=4 mid hash=4dfb22ca6f0958cf
+  raw16 gate=39 down=39 K=192 F=192 O=64 nax=4 down hash=91e3d3badc8c4569
+  raw16 gate=39 down=39 K=192 F=192 O=64 nax=5 mid hash=bcbc1aece9acfff5
+  raw16 gate=39 down=39 K=192 F=192 O=64 nax=5 down hash=a364090fab8e5979
+  raw16 gate=39 down=39 K=192 F=192 O=64 nax=6 mid hash=bcbc1aece9acfff5
+  raw16 gate=39 down=39 K=192 F=192 O=64 nax=6 down hash=a364090fab8e5979
+  raw16 gate=39 down=39 K=640 F=640 O=64 nax=0 mid hash=fe90e22eb0b76c39
+  raw16 gate=39 down=39 K=640 F=640 O=64 nax=0 down hash=a3afab747c0d367d
+  raw16 gate=39 down=39 K=640 F=640 O=64 nax=1 mid hash=da17cbf092831c41
+  raw16 gate=39 down=39 K=640 F=640 O=64 nax=1 down hash=07aeeaa9d9430da1
+  raw16 gate=39 down=39 K=640 F=640 O=64 nax=2 mid hash=da17cbf092831c41
+  raw16 gate=39 down=39 K=640 F=640 O=64 nax=2 down hash=07aeeaa9d9430da1
+  raw16 gate=39 down=39 K=640 F=640 O=64 nax=3 mid hash=a0594115462b0d11
+  raw16 gate=39 down=39 K=640 F=640 O=64 nax=3 down hash=d29ae83d03572a05
+  raw16 gate=39 down=39 K=640 F=640 O=64 nax=4 mid hash=a0594115462b0d11
+  raw16 gate=39 down=39 K=640 F=640 O=64 nax=4 down hash=d29ae83d03572a05
+  raw16 gate=39 down=39 K=640 F=640 O=64 nax=5 mid hash=ac92f43ab7bab545
+  raw16 gate=39 down=39 K=640 F=640 O=64 nax=5 down hash=6e1d8a22198d8ca5
+  raw16 gate=39 down=39 K=640 F=640 O=64 nax=6 mid hash=ac92f43ab7bab545
+  raw16 gate=39 down=39 K=640 F=640 O=64 nax=6 down hash=6e1d8a22198d8ca5
+all raw16 prefetch fixture guards passed; compare dumps with the baseline shader

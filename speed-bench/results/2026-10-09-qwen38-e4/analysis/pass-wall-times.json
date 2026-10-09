@@ -1,0 +1,22 @@
+{
+  "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-1/trace.jsonl": {
+    "measured": 10708.279550467154,
+    "warm": 10603.016
+  },
+  "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-code-2/trace.jsonl": {
+    "measured": 10889.58881864919,
+    "warm": 10588.864
+  },
+  "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-text/trace.jsonl": {
+    "measured": 11394.544769949618,
+    "warm": 10983.054
+  },
+  "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-metal/trace.jsonl": {
+    "measured": 11089.924328267432,
+    "warm": 10724.366
+  },
+  "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/probe-agent/trace.jsonl": {
+    "measured": 23079.181593543213,
+    "warm": 21601.399
+  }
+}

@@ -1,0 +1,41 @@
+Artifacts: /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-tight-budget
+Disk: 501G free at /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-tight-budget/kv (min 10G) — OK
+ds4-server started (Qwen3.8 Flash Next Q4 + vision)
+PID:  48925
+Log:  /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-tight-budget/logs/ds4-q38fn-server.log
+URL:  http://127.0.0.1:64654/v1
+Ctx:  262144
+Max output: 512
+KV:   1024 MB at /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-tight-budget/kv
+Batched sessions: off
+MTP:  on
+Continued interval: 10000 tokens
+Trace: /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-tight-budget/before.trace
+A-initial: source=none input=17066 cached=0 reported-prefill=17066 wall=12.148s
+A-live: source=memory-token input=17201 cached=17163 reported-prefill=38 wall=0.448s
+B-initial: source=none input=16472 cached=0 reported-prefill=16472 wall=11.175s
+A-return-1: source=none input=17237 cached=0 reported-prefill=17237 wall=12.417s
+B-return: source=none input=16521 cached=0 reported-prefill=16521 wall=11.978s
+A-return-2: source=none input=17273 cached=0 reported-prefill=17273 wall=12.479s
+No PID file found: /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-tight-budget/run/ds4-server.pid
+Stopped ds4-q38fn-server
+Disk: 500G free at /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-tight-budget/kv (min 10G) — OK
+ds4-server started (Qwen3.8 Flash Next Q4 + vision)
+PID:  49019
+Log:  /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-tight-budget/logs/ds4-q38fn-server.log
+URL:  http://127.0.0.1:64654/v1
+Ctx:  262144
+Max output: 512
+KV:   1024 MB at /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-tight-budget/kv
+Batched sessions: off
+MTP:  on
+Continued interval: 10000 tokens
+Trace: /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-tight-budget/after.trace
+A-restart: source=none input=17308 cached=0 reported-prefill=17308 wall=11.523s
+A-restart-live: source=memory-token input=17344 cached=17324 reported-prefill=20 wall=0.347s
+A-edited: source=none input=17386 cached=0 reported-prefill=17386 wall=12.364s
+A-edited-live-1: source=memory-token input=17423 cached=17402 reported-prefill=21 wall=0.334s
+A-edited-live-2: source=memory-token input=17460 cached=17439 reported-prefill=21 wall=0.336s
+No PID file found: /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-tight-budget/run/ds4-server.pid
+Stopped ds4-q38fn-server
+Completed 11 requests; 3 observations require review. Inspect /Users/matthijs/Projects/ds4/work/qwen38-campaign/e1-tight-budget/summary.json. No exact-state claim.

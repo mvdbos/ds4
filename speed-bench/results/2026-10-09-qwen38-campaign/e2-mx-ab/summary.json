@@ -1,0 +1,42 @@
+{
+  "exact_float32_frontier_hashes": {
+    "16384": "9af9b045ab840b87e427acfb7c5ccdfcd0ede73e9ed95b31b7121cd0c668761f"
+  },
+  "runs": 8,
+  "same_source_a_a": false,
+  "snapshot_cap_replay_warning_runs": [],
+  "restore_timing_note": "Prefix replay/restore after decode is outside CSV component timings; included in process wall time.",
+  "decode_guard": "decoded text only; no decode-row full logits/internal-state oracle",
+  "metrics": [
+    {
+      "frontier": 16384,
+      "metric": "prefill_tps",
+      "candidate_control_time_ratios_by_block": [
+        0.9930765478656469,
+        1.0019505012200445
+      ],
+      "geometric_mean_ratio": 0.9975036565766846,
+      "bootstrap_95_interval": [
+        0.9930765478656469,
+        1.0019505012200445
+      ],
+      "interval_unavailable_reason": null,
+      "bootstrap_unit": "balanced ABBA/BAAB block; few blocks yield coarse intervals"
+    },
+    {
+      "frontier": 16384,
+      "metric": "gen_tps",
+      "candidate_control_time_ratios_by_block": [
+        0.9987848110403299,
+        0.9978130192104423
+      ],
+      "geometric_mean_ratio": 0.9982987968768081,
+      "bootstrap_95_interval": [
+        0.9978130192104423,
+        0.9987848110403299
+      ],
+      "interval_unavailable_reason": null,
+      "bootstrap_unit": "balanced ABBA/BAAB block; few blocks yield coarse intervals"
+    }
+  ]
+}

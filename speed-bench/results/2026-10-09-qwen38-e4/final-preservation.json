@@ -1,0 +1,14 @@
+{
+  "release-v1": {
+    "apply_check": 0,
+    "patch_sha256": "b6c82fb2e0726da963321f386f3e9956e6917da1a980989d8b247501ce785220"
+  },
+  "release-v2": {
+    "apply_check": 0,
+    "patch_sha256": "1c68e25ea413893b77d771396e79d4414d5be1992a4e456bab88a044877ec4b5"
+  },
+  "baseline_source_sha256": "373b795376b1a9cdc636bf5497fb036907235fd4df8a46b2d6199829e718d753",
+  "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+  "head": "257e18c80624abdf2d672ffec881f558dd35f509",
+  "no_E4_commit_or_PR": true
+}

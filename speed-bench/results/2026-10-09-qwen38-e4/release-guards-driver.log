@@ -1,0 +1,6 @@
+Starting release-state-run
+release-state-run exit=0
+Starting release-checkpoints
+release-checkpoints exit=0
+Starting release-native-run
+release-native-run exit=0

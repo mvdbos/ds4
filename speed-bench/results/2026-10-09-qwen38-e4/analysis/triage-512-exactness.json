@@ -1,0 +1,18 @@
+[
+  {
+    "frontier": 16384,
+    "values": 248320,
+    "f32_equal": true,
+    "control_sha256": "9af9b045ab840b87e427acfb7c5ccdfcd0ede73e9ed95b31b7121cd0c668761f",
+    "candidate_sha256": "9af9b045ab840b87e427acfb7c5ccdfcd0ede73e9ed95b31b7121cd0c668761f",
+    "json_bytes_equal": true
+  },
+  {
+    "frontier": 16896,
+    "values": 248320,
+    "f32_equal": true,
+    "control_sha256": "622420f939c2871e744b48ba914c35eb6acfb72dd11c74185748993d7b90f466",
+    "candidate_sha256": "622420f939c2871e744b48ba914c35eb6acfb72dd11c74185748993d7b90f466",
+    "json_bytes_equal": true
+  }
+]

@@ -1,0 +1,219 @@
+{
+  "status": "complete",
+  "case": "partial",
+  "gate": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e7/fixed-candidate-1",
+  "binary": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e7/near-tail/ds4-server-near-tail",
+  "binary_sha256": "e99659d237cdf40988186bb6ae6df2452f44588c2caca3cee110cb57f691d950",
+  "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+  "frozen_request_sha256": "e2b6ef1b41a8fcc16646e3507d7bd3fd8b7a6c334220a59b79a0c05f254a2842",
+  "model_identity": {
+    "model": {
+      "path": "/Users/matthijs/Projects/ds4/gguf/Qwen3.8-Flash-Next-Q4.gguf",
+      "dev": 16777233,
+      "ino": 33203599,
+      "bytes": 177280286720,
+      "mtime_ns": 1789487925226815863
+    },
+    "vision": {
+      "path": "/Users/matthijs/Projects/ds4/gguf/mmproj-Qwen3.8-Flash-Next-Q8_0.gguf",
+      "dev": 16777233,
+      "ino": 33219090,
+      "bytes": 616703104,
+      "mtime_ns": 1789488014979528984
+    }
+  },
+  "model_identity_scope": "Path/stat identity at extension start; original gate lacks model identity unless root supplies it in candidate-command.json. Root execution record must confirm same model/vision; no full model hash is computed.",
+  "cleared_inherited_env_names": [
+    "DS4_API_KEY"
+  ],
+  "preserved_call_ids": [
+    "call_4e48d683ef151bed3c9039e58888682c"
+  ],
+  "tail": {
+    "reason": 7,
+    "tokens": 73456,
+    "key_bytes": 352901,
+    "payload_bytes": 2478513948
+  },
+  "cache_initial": {
+    "bytes": 9688166274,
+    "files": [
+      {
+        "file": "04f64d75d9d15d1a2e84077e3236306328fcadc2.kv",
+        "bytes": 683002922
+      },
+      {
+        "file": "8cfd2d4f9bf7e98b3c68bf0e97254d0febb8f10e.kv",
+        "bytes": 2628424388
+      },
+      {
+        "file": "9c2b36cedd1e6868ef9cf8a6e715c5ce9fffb5e9.kv",
+        "bytes": 635338230
+      },
+      {
+        "file": "a2468a69e5ed5621bf83518a15ba54dfd7073b18.kv",
+        "bytes": 635338178
+      },
+      {
+        "file": "a3c87c4dedbb3f51d1ca5118f276391a5fdc1a2f.kv",
+        "bytes": 2478867118
+      },
+      {
+        "file": "ea74fbe8a5a0fdf237b177a5648431f0d01e0b18.kv",
+        "bytes": 2627195438
+      }
+    ]
+  },
+  "requests": [
+    {
+      "label": "partial-fallback",
+      "decision": {
+        "live_tokens_before": "0",
+        "prompt_tokens": "73496",
+        "live_prompt_common": "0",
+        "memory_token_reusable": "0",
+        "memory_miss_reason": "no-live-checkpoint",
+        "tool_replay": "mem=0 disk=1 canonical=0 missing_ids=0",
+        "cache_source": "disk-text",
+        "cached_tokens": "16384",
+        "disk_cached_tokens": "16384",
+        "disk_cache_file": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e7/qualify-partial-v3/kv/9c2b36cedd1e6868ef9cf8a6e715c5ce9fffb5e9.kv"
+      },
+      "cache_before": {
+        "bytes": 7209652173,
+        "files": [
+          {
+            "file": "04f64d75d9d15d1a2e84077e3236306328fcadc2.kv",
+            "bytes": 683002922
+          },
+          {
+            "file": "8cfd2d4f9bf7e98b3c68bf0e97254d0febb8f10e.kv",
+            "bytes": 2628424388
+          },
+          {
+            "file": "9c2b36cedd1e6868ef9cf8a6e715c5ce9fffb5e9.kv",
+            "bytes": 635338230
+          },
+          {
+            "file": "a2468a69e5ed5621bf83518a15ba54dfd7073b18.kv",
+            "bytes": 635338178
+          },
+          {
+            "file": "a3c87c4dedbb3f51d1ca5118f276391a5fdc1a2f.kv",
+            "bytes": 353017
+          },
+          {
+            "file": "ea74fbe8a5a0fdf237b177a5648431f0d01e0b18.kv",
+            "bytes": 2627195438
+          }
+        ]
+      },
+      "cache_after": {
+        "bytes": 8619448905,
+        "files": [
+          {
+            "file": "001957a534447c5c2100e91a1bd86dc793cc1981.kv",
+            "bytes": 1409796732
+          },
+          {
+            "file": "04f64d75d9d15d1a2e84077e3236306328fcadc2.kv",
+            "bytes": 683002922
+          },
+          {
+            "file": "8cfd2d4f9bf7e98b3c68bf0e97254d0febb8f10e.kv",
+            "bytes": 2628424388
+          },
+          {
+            "file": "9c2b36cedd1e6868ef9cf8a6e715c5ce9fffb5e9.kv",
+            "bytes": 635338230
+          },
+          {
+            "file": "a2468a69e5ed5621bf83518a15ba54dfd7073b18.kv",
+            "bytes": 635338178
+          },
+          {
+            "file": "a3c87c4dedbb3f51d1ca5118f276391a5fdc1a2f.kv",
+            "bytes": 353017
+          },
+          {
+            "file": "ea74fbe8a5a0fdf237b177a5648431f0d01e0b18.kv",
+            "bytes": 2627195438
+          }
+        ]
+      },
+      "save_lines": [
+        "1009 21:13:59 ds4-server: kv cache stored tokens=40960 trimmed=0 reason=continued key=token-text size=1344.49 MiB save=116.4 ms"
+      ],
+      "progress_lines": [
+        "1009 21:13:49 ds4-server: chat ctx=16384..73496:57112 RESPPROTO TOOLS prefill chunk 8192/57112 (14.3%) chunk=0.00 t/s avg=1648.81 t/s 4.968s",
+        "1009 21:13:53 ds4-server: chat ctx=16384..73496:57112 RESPPROTO TOOLS prefill chunk 16384/57112 (28.7%) chunk=1709.88 t/s avg=1678.79 t/s 9.759s",
+        "1009 21:13:58 ds4-server: chat ctx=16384..73496:57112 RESPPROTO TOOLS prefill chunk 24576/57112 (43.0%) chunk=1666.32 t/s avg=1674.61 t/s 14.676s",
+        "1009 21:14:04 ds4-server: chat ctx=16384..73496:57112 RESPPROTO TOOLS prefill chunk 32768/57112 (57.4%) chunk=1542.24 t/s avg=1639.43 t/s 19.987s",
+        "1009 21:14:09 ds4-server: chat ctx=16384..73496:57112 RESPPROTO TOOLS prefill chunk 40960/57112 (71.7%) chunk=1612.51 t/s avg=1633.98 t/s 25.068s",
+        "1009 21:14:14 ds4-server: chat ctx=16384..73496:57112 RESPPROTO TOOLS prefill chunk 49152/57112 (86.1%) chunk=1575.71 t/s avg=1623.97 t/s 30.267s",
+        "1009 21:14:19 ds4-server: chat ctx=16384..73496:57112 RESPPROTO TOOLS prefill chunk 57112/57112 (100.0%) chunk=1411.38 t/s avg=1590.58 t/s 35.906s"
+      ],
+      "eviction_lines": [],
+      "successful_save_count": 1,
+      "logged_write_ms": 116.4,
+      "new_published_files": [
+        {
+          "file": "001957a534447c5c2100e91a1bd86dc793cc1981.kv",
+          "bytes": 1409796732
+        }
+      ],
+      "new_published_bytes": 1409796732,
+      "selected_key": {
+        "reason": 1,
+        "tokens": 16384,
+        "key_bytes": 79206,
+        "payload_bytes": 635258972
+      },
+      "selected_key_sha1": "9c2b36cedd1e6868ef9cf8a6e715c5ce9fffb5e9",
+      "input_tokens": 73496,
+      "cached_tokens": 16384,
+      "seconds": 36.56414695875719,
+      "first_useful_delta_seconds": 36.544128791894764
+    }
+  ],
+  "scope": "API cache eligibility, restart and recovery; sampled output equality is not asserted",
+  "timing_scope": "Client request and first delta include staging. Existing save= clock excludes payload staging/readback. Cache file bytes are published bytes, not total transient staged disk use.",
+  "partial_copy": {
+    "file": "a3c87c4dedbb3f51d1ca5118f276391a5fdc1a2f.kv",
+    "bytes": 353017,
+    "original_untouched_bytes": 2478867118
+  },
+  "cache_final": {
+    "bytes": 8619448905,
+    "files": [
+      {
+        "file": "001957a534447c5c2100e91a1bd86dc793cc1981.kv",
+        "bytes": 1409796732
+      },
+      {
+        "file": "04f64d75d9d15d1a2e84077e3236306328fcadc2.kv",
+        "bytes": 683002922
+      },
+      {
+        "file": "8cfd2d4f9bf7e98b3c68bf0e97254d0febb8f10e.kv",
+        "bytes": 2628424388
+      },
+      {
+        "file": "9c2b36cedd1e6868ef9cf8a6e715c5ce9fffb5e9.kv",
+        "bytes": 635338230
+      },
+      {
+        "file": "a2468a69e5ed5621bf83518a15ba54dfd7073b18.kv",
+        "bytes": 635338178
+      },
+      {
+        "file": "a3c87c4dedbb3f51d1ca5118f276391a5fdc1a2f.kv",
+        "bytes": 353017
+      },
+      {
+        "file": "ea74fbe8a5a0fdf237b177a5648431f0d01e0b18.kv",
+        "bytes": 2627195438
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+[1/4] arm=A repeat=1 slot=1
+[2/4] arm=B repeat=1 slot=2
+[3/4] arm=B repeat=1 slot=3
+[4/4] arm=A repeat=1 slot=4
+SUCCESS: /Users/matthijs/Projects/ds4/work/qwen38-campaign/e2-aa/summary.json

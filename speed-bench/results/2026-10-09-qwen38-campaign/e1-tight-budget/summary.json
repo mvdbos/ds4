@@ -1,0 +1,833 @@
+{
+  "configuration": {
+    "endpoint": "http://127.0.0.1:64654",
+    "model": "/Users/matthijs/Projects/ds4/gguf/Qwen3.8-Flash-Next-Q4.gguf",
+    "temperature": 0.6,
+    "reasoning": "low",
+    "mtp": "opportunistic/non-exact",
+    "ctx": 262144,
+    "prefill_chunk": 8192,
+    "continued_requested": 10000,
+    "continued_effective": 10240,
+    "kv_mb": 1024,
+    "stable_instructions_sha256": "f5f28259b41336aa70348037deb7c1253e26120ebff15267b706875e21b32b15",
+    "tools": true
+  },
+  "requests": [
+    {
+      "label": "A-initial",
+      "identity": "A",
+      "relation": "fresh",
+      "epoch": "before",
+      "canonical_request_sha256": "b94e0062c502f82ce5e7227755cec8b276f57b4d8d05c122800d67a092befd07",
+      "input_history_sha256": "cd093901445dbe77ded8d12b6f30624245621b5806e3c4606e0eb98aad30c82d",
+      "usage": {
+        "input_tokens": 17066,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 17066
+        },
+        "output_tokens": 96,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 17162
+      },
+      "decision": {
+        "live_tokens_before": "0",
+        "prompt_tokens": "17066",
+        "live_prompt_common": "0",
+        "memory_token_reusable": "0",
+        "memory_miss_reason": "no-live-checkpoint",
+        "tool_replay": "mem=0 disk=0 canonical=0 missing_ids=0",
+        "cache_source": "none",
+        "cached_tokens": "0",
+        "disk_cached_tokens": "0"
+      },
+      "http_seconds": 12.147928750142455,
+      "first_useful_delta_seconds": 12.147798624821007,
+      "reported_prefill_tokens": 17066,
+      "previous_same_identity_input_tokens": null,
+      "status": "completed",
+      "cache_before": {
+        "bytes": 0,
+        "files": []
+      },
+      "cache_after": {
+        "bytes": 635338230,
+        "files": [
+          {
+            "file": "9c2b36cedd1e6868ef9cf8a6e715c5ce9fffb5e9.kv",
+            "bytes": 635338230
+          }
+        ]
+      },
+      "logged_prompt_spans": [
+        [
+          "0",
+          "17066",
+          "17066",
+          "start",
+          ""
+        ],
+        [
+          "0",
+          "17066",
+          "17066",
+          "done",
+          "10.741"
+        ]
+      ],
+      "reported_zero_progress_chunks": 0,
+      "sampled_tools": [
+        {
+          "call_id": "call_86519ea1714b09f54bb2dfaa2c5ae6d7",
+          "name": "record",
+          "arguments_sha256": "f4b264bf0aecb9ceedca1824c795f9bb18b875c08d58d2b40b8feb4fe7ec1a17"
+        }
+      ]
+    },
+    {
+      "label": "A-live",
+      "identity": "A",
+      "relation": "unchanged-continuation",
+      "epoch": "before",
+      "canonical_request_sha256": "ffffaa2b65f0458ab6cc98ee29004d2301b55f387604291499b48441b43c23b1",
+      "input_history_sha256": "81a7f02e0a0461fbefad4b7c1c3211cf096a450af4e565860c10756cc901c022",
+      "usage": {
+        "input_tokens": 17201,
+        "input_tokens_details": {
+          "cached_tokens": 17163,
+          "cache_write_tokens": 38
+        },
+        "output_tokens": 15,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 17216
+      },
+      "decision": {
+        "live_tokens_before": "17163",
+        "prompt_tokens": "17201",
+        "live_prompt_common": "17163",
+        "memory_token_reusable": "1",
+        "memory_miss_reason": "live-prefix-match",
+        "tool_replay": "mem=1 disk=0 canonical=0 missing_ids=0",
+        "cache_source": "memory-token",
+        "cached_tokens": "17163",
+        "disk_cached_tokens": "0"
+      },
+      "http_seconds": 0.4480843753553927,
+      "first_useful_delta_seconds": 0.4257764583453536,
+      "reported_prefill_tokens": 38,
+      "previous_same_identity_input_tokens": 17066,
+      "status": "completed",
+      "cache_before": {
+        "bytes": 635338230,
+        "files": [
+          {
+            "file": "9c2b36cedd1e6868ef9cf8a6e715c5ce9fffb5e9.kv",
+            "bytes": 635338230
+          }
+        ]
+      },
+      "cache_after": {
+        "bytes": 635338230,
+        "files": [
+          {
+            "file": "9c2b36cedd1e6868ef9cf8a6e715c5ce9fffb5e9.kv",
+            "bytes": 635338230
+          }
+        ]
+      },
+      "logged_prompt_spans": [
+        [
+          "17163",
+          "17201",
+          "38",
+          "start",
+          ""
+        ],
+        [
+          "17163",
+          "17201",
+          "38",
+          "done",
+          "0.142"
+        ]
+      ],
+      "reported_zero_progress_chunks": 0,
+      "sampled_tools": []
+    },
+    {
+      "label": "B-initial",
+      "identity": "B",
+      "relation": "fresh",
+      "epoch": "before",
+      "canonical_request_sha256": "4ab3cf6cf7f29b12c69f79909fc972f585d3ba2c525e7afee62a034c0e6fb18c",
+      "input_history_sha256": "0bd46dc3224cfdb44c141af52bd61e33e6d071418c7958828c4cee335811256c",
+      "usage": {
+        "input_tokens": 16472,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 16472
+        },
+        "output_tokens": 28,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 16500
+      },
+      "decision": {
+        "live_tokens_before": "17217",
+        "prompt_tokens": "16472",
+        "live_prompt_common": "15304",
+        "memory_token_reusable": "0",
+        "memory_miss_reason": "token-mismatch",
+        "tool_replay": "mem=0 disk=0 canonical=0 missing_ids=0",
+        "cache_source": "none",
+        "cached_tokens": "0",
+        "disk_cached_tokens": "0"
+      },
+      "http_seconds": 11.174574417062104,
+      "first_useful_delta_seconds": 11.154459374956787,
+      "reported_prefill_tokens": 16472,
+      "previous_same_identity_input_tokens": null,
+      "status": "completed",
+      "cache_before": {
+        "bytes": 635338230,
+        "files": [
+          {
+            "file": "9c2b36cedd1e6868ef9cf8a6e715c5ce9fffb5e9.kv",
+            "bytes": 635338230
+          }
+        ]
+      },
+      "cache_after": {
+        "bytes": 635338178,
+        "files": [
+          {
+            "file": "a2468a69e5ed5621bf83518a15ba54dfd7073b18.kv",
+            "bytes": 635338178
+          }
+        ]
+      },
+      "logged_prompt_spans": [
+        [
+          "0",
+          "16472",
+          "16472",
+          "start",
+          ""
+        ],
+        [
+          "0",
+          "16472",
+          "16472",
+          "done",
+          "10.495"
+        ]
+      ],
+      "reported_zero_progress_chunks": 0,
+      "sampled_tools": []
+    },
+    {
+      "label": "A-return-1",
+      "identity": "A",
+      "relation": "return-after-switch",
+      "epoch": "before",
+      "canonical_request_sha256": "e6e0c37f970b1915fedb9dd20ccddb8865d0f1186eef1fe2cb63a32f1d0f6e06",
+      "input_history_sha256": "7c35e376942bb4b7d22a536bf0783c607bf022ba2a0071a9d9bd8465bc726f34",
+      "usage": {
+        "input_tokens": 17237,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 17237
+        },
+        "output_tokens": 15,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 17252
+      },
+      "decision": {
+        "live_tokens_before": "16501",
+        "prompt_tokens": "17237",
+        "live_prompt_common": "15304",
+        "memory_token_reusable": "0",
+        "memory_miss_reason": "token-mismatch",
+        "tool_replay": "mem=1 disk=0 canonical=0 missing_ids=0",
+        "cache_source": "none",
+        "cached_tokens": "0",
+        "disk_cached_tokens": "0"
+      },
+      "http_seconds": 12.416874375194311,
+      "first_useful_delta_seconds": 12.397395125124604,
+      "reported_prefill_tokens": 17237,
+      "previous_same_identity_input_tokens": 17201,
+      "status": "completed",
+      "cache_before": {
+        "bytes": 635338178,
+        "files": [
+          {
+            "file": "a2468a69e5ed5621bf83518a15ba54dfd7073b18.kv",
+            "bytes": 635338178
+          }
+        ]
+      },
+      "cache_after": {
+        "bytes": 635338230,
+        "files": [
+          {
+            "file": "9c2b36cedd1e6868ef9cf8a6e715c5ce9fffb5e9.kv",
+            "bytes": 635338230
+          }
+        ]
+      },
+      "logged_prompt_spans": [
+        [
+          "0",
+          "17237",
+          "17237",
+          "start",
+          ""
+        ],
+        [
+          "0",
+          "17237",
+          "17237",
+          "done",
+          "11.961"
+        ]
+      ],
+      "reported_zero_progress_chunks": 0,
+      "checkpoint_gap_tokens": 17201,
+      "sampled_tools": []
+    },
+    {
+      "label": "B-return",
+      "identity": "B",
+      "relation": "return-after-switch",
+      "epoch": "before",
+      "canonical_request_sha256": "9f6b26500759bd1a817643102410c6872fd5ea4ac4981f847f0873f4bf091213",
+      "input_history_sha256": "900f078f389d84851dab59a13a4aeb01450f72fe5b3e35f6a42c0509ff70fac3",
+      "usage": {
+        "input_tokens": 16521,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 16521
+        },
+        "output_tokens": 17,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 16538
+      },
+      "decision": {
+        "live_tokens_before": "17253",
+        "prompt_tokens": "16521",
+        "live_prompt_common": "15304",
+        "memory_token_reusable": "0",
+        "memory_miss_reason": "token-mismatch",
+        "tool_replay": "mem=0 disk=0 canonical=0 missing_ids=0",
+        "cache_source": "none",
+        "cached_tokens": "0",
+        "disk_cached_tokens": "0"
+      },
+      "http_seconds": 11.978081499692053,
+      "first_useful_delta_seconds": 11.95756841590628,
+      "reported_prefill_tokens": 16521,
+      "previous_same_identity_input_tokens": 16472,
+      "status": "completed",
+      "cache_before": {
+        "bytes": 635338230,
+        "files": [
+          {
+            "file": "9c2b36cedd1e6868ef9cf8a6e715c5ce9fffb5e9.kv",
+            "bytes": 635338230
+          }
+        ]
+      },
+      "cache_after": {
+        "bytes": 635338178,
+        "files": [
+          {
+            "file": "a2468a69e5ed5621bf83518a15ba54dfd7073b18.kv",
+            "bytes": 635338178
+          }
+        ]
+      },
+      "logged_prompt_spans": [
+        [
+          "0",
+          "16521",
+          "16521",
+          "start",
+          ""
+        ],
+        [
+          "0",
+          "16521",
+          "16521",
+          "done",
+          "11.524"
+        ]
+      ],
+      "reported_zero_progress_chunks": 0,
+      "checkpoint_gap_tokens": 16472,
+      "sampled_tools": []
+    },
+    {
+      "label": "A-return-2",
+      "identity": "A",
+      "relation": "return-after-switch",
+      "epoch": "before",
+      "canonical_request_sha256": "db028497bffa1502f56e083170aa3d5132ffb0bd6e8fec08701e081d39a1e23a",
+      "input_history_sha256": "b1e13aba8b8d81cbee0d05d5278305e3b200f0f22b74574cf04efe65ef64a968",
+      "usage": {
+        "input_tokens": 17273,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 17273
+        },
+        "output_tokens": 15,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 17288
+      },
+      "decision": {
+        "live_tokens_before": "16539",
+        "prompt_tokens": "17273",
+        "live_prompt_common": "15304",
+        "memory_token_reusable": "0",
+        "memory_miss_reason": "token-mismatch",
+        "tool_replay": "mem=1 disk=0 canonical=0 missing_ids=0",
+        "cache_source": "none",
+        "cached_tokens": "0",
+        "disk_cached_tokens": "0"
+      },
+      "http_seconds": 12.479071290697902,
+      "first_useful_delta_seconds": 12.459524457808584,
+      "reported_prefill_tokens": 17273,
+      "previous_same_identity_input_tokens": 17237,
+      "status": "completed",
+      "cache_before": {
+        "bytes": 635338178,
+        "files": [
+          {
+            "file": "a2468a69e5ed5621bf83518a15ba54dfd7073b18.kv",
+            "bytes": 635338178
+          }
+        ]
+      },
+      "cache_after": {
+        "bytes": 635338230,
+        "files": [
+          {
+            "file": "9c2b36cedd1e6868ef9cf8a6e715c5ce9fffb5e9.kv",
+            "bytes": 635338230
+          }
+        ]
+      },
+      "logged_prompt_spans": [
+        [
+          "0",
+          "17273",
+          "17273",
+          "start",
+          ""
+        ],
+        [
+          "0",
+          "17273",
+          "17273",
+          "done",
+          "12.069"
+        ]
+      ],
+      "reported_zero_progress_chunks": 0,
+      "checkpoint_gap_tokens": 17237,
+      "sampled_tools": []
+    },
+    {
+      "label": "A-restart",
+      "identity": "A",
+      "relation": "restart-full-history",
+      "epoch": "after",
+      "canonical_request_sha256": "b511b66e1766664d89523a72c59882b7a8e8b19bf44a5f6a6f350b68a1e6aefe",
+      "input_history_sha256": "ee26b21a35c5fee3e53056e894d94e278e37e4221138a230134b2bc093eab406",
+      "usage": {
+        "input_tokens": 17308,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 17308
+        },
+        "output_tokens": 15,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 17323
+      },
+      "decision": {
+        "live_tokens_before": "0",
+        "prompt_tokens": "17308",
+        "live_prompt_common": "0",
+        "memory_token_reusable": "0",
+        "memory_miss_reason": "no-live-checkpoint",
+        "tool_replay": "mem=0 disk=1 canonical=0 missing_ids=0",
+        "cache_source": "none",
+        "cached_tokens": "0",
+        "disk_cached_tokens": "0"
+      },
+      "http_seconds": 11.523351415991783,
+      "first_useful_delta_seconds": 11.501146707683802,
+      "reported_prefill_tokens": 17308,
+      "previous_same_identity_input_tokens": 17273,
+      "status": "completed",
+      "cache_before": {
+        "bytes": 709220087,
+        "files": [
+          {
+            "file": "9fd7a2cf60926ed80f4a7fb0ddcc2a62d07c9f3e.kv",
+            "bytes": 709220087
+          }
+        ]
+      },
+      "cache_after": {
+        "bytes": 635338230,
+        "files": [
+          {
+            "file": "9c2b36cedd1e6868ef9cf8a6e715c5ce9fffb5e9.kv",
+            "bytes": 635338230
+          }
+        ]
+      },
+      "logged_prompt_spans": [
+        [
+          "0",
+          "17308",
+          "17308",
+          "start",
+          ""
+        ],
+        [
+          "0",
+          "17308",
+          "17308",
+          "done",
+          "11.212"
+        ]
+      ],
+      "reported_zero_progress_chunks": 0,
+      "sampled_tools": []
+    },
+    {
+      "label": "A-restart-live",
+      "identity": "A",
+      "relation": "unchanged-continuation",
+      "epoch": "after",
+      "canonical_request_sha256": "78b8bec9858401577016a8b36f793e9fd5070c510391c2da2f9a0ee671033add",
+      "input_history_sha256": "7f6a06064870aab72e8e7e4806d04b93a17090ef34aa182d9d3800a5b7abe0bf",
+      "usage": {
+        "input_tokens": 17344,
+        "input_tokens_details": {
+          "cached_tokens": 17324,
+          "cache_write_tokens": 20
+        },
+        "output_tokens": 15,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 17359
+      },
+      "decision": {
+        "live_tokens_before": "17324",
+        "prompt_tokens": "17344",
+        "live_prompt_common": "17324",
+        "memory_token_reusable": "1",
+        "memory_miss_reason": "live-prefix-match",
+        "tool_replay": "mem=0 disk=1 canonical=0 missing_ids=0",
+        "cache_source": "memory-token",
+        "cached_tokens": "17324",
+        "disk_cached_tokens": "0"
+      },
+      "http_seconds": 0.3466117912903428,
+      "first_useful_delta_seconds": 0.32385812513530254,
+      "reported_prefill_tokens": 20,
+      "previous_same_identity_input_tokens": 17308,
+      "status": "completed",
+      "cache_before": {
+        "bytes": 635338230,
+        "files": [
+          {
+            "file": "9c2b36cedd1e6868ef9cf8a6e715c5ce9fffb5e9.kv",
+            "bytes": 635338230
+          }
+        ]
+      },
+      "cache_after": {
+        "bytes": 635338230,
+        "files": [
+          {
+            "file": "9c2b36cedd1e6868ef9cf8a6e715c5ce9fffb5e9.kv",
+            "bytes": 635338230
+          }
+        ]
+      },
+      "logged_prompt_spans": [
+        [
+          "17324",
+          "17344",
+          "20",
+          "start",
+          ""
+        ],
+        [
+          "17324",
+          "17344",
+          "20",
+          "done",
+          "0.087"
+        ]
+      ],
+      "reported_zero_progress_chunks": 0,
+      "sampled_tools": []
+    },
+    {
+      "label": "A-edited",
+      "identity": "A-edited",
+      "relation": "edited-history",
+      "epoch": "after",
+      "canonical_request_sha256": "5233f0e1e2876c82a7cd424f41536540ae3205482f3f0ce2bb49c6227a3c2d8f",
+      "input_history_sha256": "6f39527bd02ca09642f4b3001a032216b81e3ac5366cb18984945b55c99d6339",
+      "usage": {
+        "input_tokens": 17386,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 17386
+        },
+        "output_tokens": 15,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 17401
+      },
+      "decision": {
+        "live_tokens_before": "17360",
+        "prompt_tokens": "17386",
+        "live_prompt_common": "15307",
+        "memory_token_reusable": "0",
+        "memory_miss_reason": "token-mismatch",
+        "tool_replay": "mem=0 disk=1 canonical=0 missing_ids=0",
+        "cache_source": "none",
+        "cached_tokens": "0",
+        "disk_cached_tokens": "0"
+      },
+      "http_seconds": 12.363695290870965,
+      "first_useful_delta_seconds": 12.343111415859312,
+      "reported_prefill_tokens": 17386,
+      "previous_same_identity_input_tokens": null,
+      "status": "completed",
+      "cache_before": {
+        "bytes": 635338230,
+        "files": [
+          {
+            "file": "9c2b36cedd1e6868ef9cf8a6e715c5ce9fffb5e9.kv",
+            "bytes": 635338230
+          }
+        ]
+      },
+      "cache_after": {
+        "bytes": 635338228,
+        "files": [
+          {
+            "file": "cc830b381c36ddcf5de2c263006478457b48d076.kv",
+            "bytes": 635338228
+          }
+        ]
+      },
+      "logged_prompt_spans": [
+        [
+          "0",
+          "17386",
+          "17386",
+          "start",
+          ""
+        ],
+        [
+          "0",
+          "17386",
+          "17386",
+          "done",
+          "11.911"
+        ]
+      ],
+      "reported_zero_progress_chunks": 0,
+      "semantic_negative_control": "early task edit observed; old complete live frontier not reused",
+      "sampled_tools": []
+    },
+    {
+      "label": "A-edited-live-1",
+      "identity": "A-edited",
+      "relation": "unchanged-continuation",
+      "epoch": "after",
+      "canonical_request_sha256": "940e46ed4d6688177370174aeb603454be1e64c18cb91cf6f38eb5293cc4f977",
+      "input_history_sha256": "7d189d1feb0b56cec66f40b569df66c95bed0ffc71daa3af81c2b92d45cbebd5",
+      "usage": {
+        "input_tokens": 17423,
+        "input_tokens_details": {
+          "cached_tokens": 17402,
+          "cache_write_tokens": 21
+        },
+        "output_tokens": 15,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 17438
+      },
+      "decision": {
+        "live_tokens_before": "17402",
+        "prompt_tokens": "17423",
+        "live_prompt_common": "17402",
+        "memory_token_reusable": "1",
+        "memory_miss_reason": "live-prefix-match",
+        "tool_replay": "mem=0 disk=1 canonical=0 missing_ids=0",
+        "cache_source": "memory-token",
+        "cached_tokens": "17402",
+        "disk_cached_tokens": "0"
+      },
+      "http_seconds": 0.33421829203143716,
+      "first_useful_delta_seconds": 0.31390475016087294,
+      "reported_prefill_tokens": 21,
+      "previous_same_identity_input_tokens": 17386,
+      "status": "completed",
+      "cache_before": {
+        "bytes": 635338228,
+        "files": [
+          {
+            "file": "cc830b381c36ddcf5de2c263006478457b48d076.kv",
+            "bytes": 635338228
+          }
+        ]
+      },
+      "cache_after": {
+        "bytes": 635338228,
+        "files": [
+          {
+            "file": "cc830b381c36ddcf5de2c263006478457b48d076.kv",
+            "bytes": 635338228
+          }
+        ]
+      },
+      "logged_prompt_spans": [
+        [
+          "17402",
+          "17423",
+          "21",
+          "start",
+          ""
+        ],
+        [
+          "17402",
+          "17423",
+          "21",
+          "done",
+          "0.088"
+        ]
+      ],
+      "reported_zero_progress_chunks": 0,
+      "sampled_tools": []
+    },
+    {
+      "label": "A-edited-live-2",
+      "identity": "A-edited",
+      "relation": "unchanged-continuation",
+      "epoch": "after",
+      "canonical_request_sha256": "7ff547d376bb9a92979d53f70ba5c02266d31374133910b7b97c1f3ca4066645",
+      "input_history_sha256": "ca0049671e5a50c42a5d7b17f17368e85faddf3e2f6680dc976f7d9d892dc0e5",
+      "usage": {
+        "input_tokens": 17460,
+        "input_tokens_details": {
+          "cached_tokens": 17439,
+          "cache_write_tokens": 21
+        },
+        "output_tokens": 15,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 17475
+      },
+      "decision": {
+        "live_tokens_before": "17439",
+        "prompt_tokens": "17460",
+        "live_prompt_common": "17439",
+        "memory_token_reusable": "1",
+        "memory_miss_reason": "live-prefix-match",
+        "tool_replay": "mem=0 disk=1 canonical=0 missing_ids=0",
+        "cache_source": "memory-token",
+        "cached_tokens": "17439",
+        "disk_cached_tokens": "0"
+      },
+      "http_seconds": 0.33597629237920046,
+      "first_useful_delta_seconds": 0.31535645900294185,
+      "reported_prefill_tokens": 21,
+      "previous_same_identity_input_tokens": 17423,
+      "status": "completed",
+      "cache_before": {
+        "bytes": 635338228,
+        "files": [
+          {
+            "file": "cc830b381c36ddcf5de2c263006478457b48d076.kv",
+            "bytes": 635338228
+          }
+        ]
+      },
+      "cache_after": {
+        "bytes": 635338228,
+        "files": [
+          {
+            "file": "cc830b381c36ddcf5de2c263006478457b48d076.kv",
+            "bytes": 635338228
+          }
+        ]
+      },
+      "logged_prompt_spans": [
+        [
+          "17439",
+          "17460",
+          "21",
+          "start",
+          ""
+        ],
+        [
+          "17439",
+          "17460",
+          "21",
+          "done",
+          "0.091"
+        ]
+      ],
+      "reported_zero_progress_chunks": 0,
+      "sampled_tools": []
+    }
+  ],
+  "findings": [
+    {
+      "label": "A-return-1",
+      "kind": "large_switch_checkpoint_gap",
+      "tokens": 17201
+    },
+    {
+      "label": "B-return",
+      "kind": "large_switch_checkpoint_gap",
+      "tokens": 16472
+    },
+    {
+      "label": "A-return-2",
+      "kind": "large_switch_checkpoint_gap",
+      "tokens": 17237
+    }
+  ],
+  "limits": "Cache usage/log spans are reported work, not an exact backend state/logit oracle."
+}

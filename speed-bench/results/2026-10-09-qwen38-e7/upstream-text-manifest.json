@@ -1,0 +1,7 @@
+{
+  "file": "upstream_text.py",
+  "sha256": "422abdfe498d7e08e997a401b432778fd85dcc405a5c8a1047b1a36a10b16f2d",
+  "validation": "Python syntax PASS; no build/model/server execution",
+  "qualification": "Optional max-return-gap requires disk-text source and cached_tokens >= grown input_tokens - threshold; absent for original control",
+  "protocol": "Puretext standalone managed Responses; retained output items, no tools/local fixture imports"
+}

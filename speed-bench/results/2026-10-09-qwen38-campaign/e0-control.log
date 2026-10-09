@@ -1,0 +1,12 @@
+ds4: warming mapped tensor pages: 69.73 GiB
+ds4: warmed tensor pages in 3.808s (checksum=555555893)
+ds4: Qwen BF16 n-grams: 95.37 GiB, disk reads only
+ds4: Metal device Apple M5 Max, 128.00 GiB RAM
+ds4: Metal 4 tensor API enabled for Tensor kernels
+ds4: drift-patch flags hc_stable=on norm_unify=on kv_raw_f32=off rope_exp2_log2=off math_safe=off tensor_matmul=on
+ds4: Metal model views created in 1.630 ms, residency requested in 314.009 ms, warmup 3.443 ms (mapped 71400.44 MiB from offset 10.51 MiB)
+ds4: Metal mapped mmaped model as 1 overlapping shared buffers
+ds4: metal backend initialized for graph diagnostics
+ds4: memory: KV 8.33 GiB (raw 6.50 + compressed 1.83) + buffers 11.24 GiB + resident model 69.73 GiB = 89.30 GiB planned
+ds4: memory detail: ctx=262144 prefill_cap=8192 raw_kv_rows=262144 compressed_kv_rows=65537 backend=metal
+ds4-bench: context buffers 20044.72 MiB (ctx=262144, backend=metal, prefill_chunk=8192, raw_kv_rows=262144, compressed_kv_rows=65537)

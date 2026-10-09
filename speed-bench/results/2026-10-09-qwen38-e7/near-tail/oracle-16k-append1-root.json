@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e7/near-tail/near-tail-oracle",
+    "--root-run",
+    "/Users/matthijs/Projects/ds4/gguf/Qwen3.8-Flash-Next-Q4.gguf",
+    "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e4/fixtures/code-ds4.c",
+    "16384",
+    "1",
+    "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e7/near-tail/oracle-16k-append1"
+  ],
+  "returncode": 0,
+  "wall_seconds": 19.94145458424464,
+  "binary_sha256": "da2ff73f8e739a1e8dde0888e6a331716c2c7855cec51adc9247a88bd119a559",
+  "scope": "one active session, exact actual payload/logit transport + matched append and nextdecode; not throughput"
+}

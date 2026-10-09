@@ -1,0 +1,70 @@
+{
+  "status": "prepared",
+  "case": "restart",
+  "gate": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e7/fixed-candidate-1",
+  "binary": "/Users/matthijs/Projects/ds4/speed-bench/results/2026-10-09-qwen38-e7/near-tail/ds4-server-near-tail",
+  "binary_sha256": "e99659d237cdf40988186bb6ae6df2452f44588c2caca3cee110cb57f691d950",
+  "shader_sha256": "dff0b9e48e5d55b68a818d4ccc28ea3468ecd464b8eff83cf426dcb9a102b4cf",
+  "frozen_request_sha256": "e2b6ef1b41a8fcc16646e3507d7bd3fd8b7a6c334220a59b79a0c05f254a2842",
+  "model_identity": {
+    "model": {
+      "path": "/Users/matthijs/Projects/ds4/gguf/Qwen3.8-Flash-Next-Q4.gguf",
+      "dev": 16777233,
+      "ino": 33203599,
+      "bytes": 177280286720,
+      "mtime_ns": 1789487925226815863
+    },
+    "vision": {
+      "path": "/Users/matthijs/Projects/ds4/gguf/mmproj-Qwen3.8-Flash-Next-Q8_0.gguf",
+      "dev": 16777233,
+      "ino": 33219090,
+      "bytes": 616703104,
+      "mtime_ns": 1789488014979528984
+    }
+  },
+  "model_identity_scope": "Path/stat identity at extension start; original gate lacks model identity unless root supplies it in candidate-command.json. Root execution record must confirm same model/vision; no full model hash is computed.",
+  "cleared_inherited_env_names": [
+    "DS4_API_KEY"
+  ],
+  "preserved_call_ids": [
+    "call_4e48d683ef151bed3c9039e58888682c"
+  ],
+  "tail": {
+    "reason": 7,
+    "tokens": 73456,
+    "key_bytes": 352901,
+    "payload_bytes": 2478513948
+  },
+  "cache_initial": {
+    "bytes": 9688166274,
+    "files": [
+      {
+        "file": "04f64d75d9d15d1a2e84077e3236306328fcadc2.kv",
+        "bytes": 683002922
+      },
+      {
+        "file": "8cfd2d4f9bf7e98b3c68bf0e97254d0febb8f10e.kv",
+        "bytes": 2628424388
+      },
+      {
+        "file": "9c2b36cedd1e6868ef9cf8a6e715c5ce9fffb5e9.kv",
+        "bytes": 635338230
+      },
+      {
+        "file": "a2468a69e5ed5621bf83518a15ba54dfd7073b18.kv",
+        "bytes": 635338178
+      },
+      {
+        "file": "a3c87c4dedbb3f51d1ca5118f276391a5fdc1a2f.kv",
+        "bytes": 2478867118
+      },
+      {
+        "file": "ea74fbe8a5a0fdf237b177a5648431f0d01e0b18.kv",
+        "bytes": 2627195438
+      }
+    ]
+  },
+  "requests": [],
+  "scope": "API cache eligibility, restart and recovery; sampled output equality is not asserted",
+  "timing_scope": "Client request and first delta include staging. Existing save= clock excludes payload staging/readback. Cache file bytes are published bytes, not total transient staged disk use."
+}

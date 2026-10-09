@@ -1,0 +1,18 @@
+{
+  "q4-baseline-ds4-bench": {
+    "original_path": "/Users/matthijs/.codex/worktrees/qwen38-prefill/ds4/ds4-bench",
+    "sha256": "9799dc33e7c9819d7cc00f843f47a7f61490a6ae4d012aaefb3a9b34085f0beb"
+  },
+  "q4-baseline-ds4-server": {
+    "original_path": "/Users/matthijs/.codex/worktrees/qwen38-prefill/ds4/ds4-server",
+    "sha256": "ea9660c5d38637ab2684ba0c4fef993821ec68c946b020b949c7217c0bffe2c9"
+  },
+  "hc-variant-bench": {
+    "original_path": "/Users/matthijs/.codex/worktrees/qwen38-hc-defer/ds4/speed-bench/metal_prefill_variant_bench",
+    "sha256": "22eac77bd395f76add6a6aa45c0b5ae6810db7847a7fbbe445d01c765e84379f"
+  },
+  "tails-variant-bench": {
+    "original_path": "/Users/matthijs/.codex/worktrees/qwen38-small-tails/ds4/speed-bench/metal_prefill_variant_bench",
+    "sha256": "cb16def750f4a5b5a74f86893ff888753d03f9f5a3c0842fc33cbb39fd393863"
+  }
+}

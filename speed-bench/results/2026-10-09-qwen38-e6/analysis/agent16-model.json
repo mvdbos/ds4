@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "block_count": 1,
+  "blocks": [
+    {
+      "label": "AgentB1",
+      "order": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "runs": [
+        {
+          "path": "speed-bench/results/2026-10-09-qwen38-e6/nsg-agent16-b1-a0-n1",
+          "nsg": 1,
+          "start": 16384,
+          "prefill_seconds": [
+            10.813664924230425,
+            0.5665847774605494,
+            1.661339779677791,
+            5.7124527565094905
+          ],
+          "total_prefill_seconds": 18.754042237878256
+        },
+        {
+          "path": "speed-bench/results/2026-10-09-qwen38-e6/nsg-agent16-b1-a1-n2",
+          "nsg": 2,
+          "start": 16384,
+          "prefill_seconds": [
+            10.704718596051068,
+            0.5512667291148509,
+            1.58494304110946,
+            5.468369301835028
+          ],
+          "total_prefill_seconds": 18.309297668110407
+        },
+        {
+          "path": "speed-bench/results/2026-10-09-qwen38-e6/nsg-agent16-b1-a2-n2",
+          "nsg": 2,
+          "start": 16384,
+          "prefill_seconds": [
+            11.462312331220529,
+            0.5723356211853607,
+            1.7336538787119495,
+            5.851595759878854
+          ],
+          "total_prefill_seconds": 19.619897590996693
+        },
+        {
+          "path": "speed-bench/results/2026-10-09-qwen38-e6/nsg-agent16-b1-a3-n1",
+          "nsg": 1,
+          "start": 16384,
+          "prefill_seconds": [
+            11.445257106132685,
+            0.5795788997056827,
+            1.7017316448964668,
+            5.784207813481893
+          ],
+          "total_prefill_seconds": 19.510775464216728
+        }
+      ],
+      "frontiers": [
+        {
+          "ctx_tokens": 16384,
+          "prefill_tokens": 16384,
+          "original_seconds": [
+            10.813664924230425,
+            11.445257106132685
+          ],
+          "candidate_seconds": [
+            10.704718596051068,
+            11.462312331220529
+          ],
+          "original_mean_seconds": 11.129461015181555,
+          "candidate_mean_seconds": 11.083515463635798,
+          "throughput_change_percent": 0.414539517687329
+        },
+        {
+          "ctx_tokens": 16896,
+          "prefill_tokens": 512,
+          "original_seconds": [
+            0.5665847774605494,
+            0.5795788997056827
+          ],
+          "candidate_seconds": [
+            0.5512667291148509,
+            0.5723356211853607
+          ],
+          "original_mean_seconds": 0.573081838583116,
+          "candidate_mean_seconds": 0.5618011751501057,
+          "throughput_change_percent": 2.007945859137128
+        },
+        {
+          "ctx_tokens": 18944,
+          "prefill_tokens": 2048,
+          "original_seconds": [
+            1.661339779677791,
+            1.7017316448964668
+          ],
+          "candidate_seconds": [
+            1.58494304110946,
+            1.7336538787119495
+          ],
+          "original_mean_seconds": 1.6815357122871288,
+          "candidate_mean_seconds": 1.6592984599107048,
+          "throughput_change_percent": 1.3401598876684684
+        },
+        {
+          "ctx_tokens": 27136,
+          "prefill_tokens": 8192,
+          "original_seconds": [
+            5.7124527565094905,
+            5.784207813481893
+          ],
+          "candidate_seconds": [
+            5.468369301835028,
+            5.851595759878854
+          ],
+          "original_mean_seconds": 5.748330284995692,
+          "candidate_mean_seconds": 5.659982530856941,
+          "throughput_change_percent": 1.5609192017307372
+        }
+      ],
+      "total_original_mean_seconds": 19.132408851047494,
+      "total_candidate_mean_seconds": 18.964597629553552,
+      "total_prefill_throughput_change_percent": 0.8848657101610868
+    }
+  ],
+  "frontier_summary": [
+    {
+      "ctx_tokens": 16384,
+      "prefill_tokens": 16384,
+      "block_changes_percent": [
+        0.414539517687329
+      ],
+      "geometric_mean_throughput_change_percent": 0.414539517687329
+    },
+    {
+      "ctx_tokens": 16896,
+      "prefill_tokens": 512,
+      "block_changes_percent": [
+        2.007945859137128
+      ],
+      "geometric_mean_throughput_change_percent": 2.007945859137128
+    },
+    {
+      "ctx_tokens": 18944,
+      "prefill_tokens": 2048,
+      "block_changes_percent": [
+        1.3401598876684684
+      ],
+      "geometric_mean_throughput_change_percent": 1.3401598876684684
+    },
+    {
+      "ctx_tokens": 27136,
+      "prefill_tokens": 8192,
+      "block_changes_percent": [
+        1.5609192017307372
+      ],
+      "geometric_mean_throughput_change_percent": 1.5609192017307372
+    }
+  ],
+  "total_geometric_mean_throughput_change_percent": 0.8848657101610868,
+  "frontiers": 16,
+  "frontier_bytes": 15892480,
+  "all_finite_and_exact": true,
+  "decode_tested": false,
+  "confidence_interval": null,
+  "limitations": [
+    "Same binary/shader/input/session policy; only existing NSG prefill environment differs.",
+    "Durations are reconstructed from CSV rates rounded to0.01tok/s, not original full-precision clock samples.",
+    "Fresh prefix and live512/2048/8192 appends are distinct observations; all-prefix sum represents27136 processed tokens only at start16384.",
+    "Within each ABBA/BAAB block arithmetic-mean durations give the throughput ratio; geometric means summarize block ratios per frontier, not mixed corpora.",
+    "1 ordered block provides descriptive evidence; no inferential confidence interval, stationarity or equivalence threshold is claimed.",
+    "Zero-generation probes do not qualify decode/MTP, disk checkpoint/state round trips, vision, native-frontier or lifecycle/server behavior.",
+    "Full-model environment screen is not a retained source/default policy. Physical q/k-load stalls and shared staging remain unmeasured."
+  ]
+}
