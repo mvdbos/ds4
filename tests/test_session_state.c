@@ -13,10 +13,12 @@ static void test_vision_prefix(void) {
         {.token_start = 150, .embedding = {.token_count = 10, .fingerprint = {2}}},
     };
     assert(ds4_session_vision_prefix_matches(s, NULL, 0));
+    assert(ds4_session_vision_prefix_mismatch_reason(s, NULL, 0) == NULL);
     assert(ds4_session_vision_prefix_matches(s, images, 1));
     assert(!ds4_session_vision_state_matches(s, images, 1));
     images[0].token_start = 99;
     assert(!ds4_session_vision_prefix_matches(s, images, 1));
+    assert(!strcmp(ds4_session_vision_prefix_mismatch_reason(s, images, 1), "image-before-checkpoint"));
     ds4_vision_identity old = {.token_start = 50, .token_count = 10, .fingerprint = {1}};
     s->checkpoint_images = &old;
     s->checkpoint_image_count = 1;
@@ -25,12 +27,19 @@ static void test_vision_prefix(void) {
     assert(ds4_session_vision_prefix_matches(s, images, 2));
     assert(!ds4_session_vision_state_matches(s, images, 2));
     assert(!ds4_session_vision_prefix_matches(s, NULL, 0));
+    assert(!strcmp(ds4_session_vision_prefix_mismatch_reason(s, NULL, 0), "image-count"));
     images[0].embedding.fingerprint[0] ^= 1;
     assert(!ds4_session_vision_prefix_matches(s, images, 2));
+    assert(!strcmp(ds4_session_vision_prefix_mismatch_reason(s, images, 2), "fingerprint"));
     images[0].embedding.fingerprint[0] ^= 1;
     images[0].token_start++;
     assert(!ds4_session_vision_prefix_matches(s, images, 2));
+    assert(!strcmp(ds4_session_vision_prefix_mismatch_reason(s, images, 2), "token-offset"));
     images[0].token_start--;
+    images[0].embedding.token_count++;
+    assert(!ds4_session_vision_prefix_matches(s, images, 2));
+    assert(!strcmp(ds4_session_vision_prefix_mismatch_reason(s, images, 2), "token-count"));
+    images[0].embedding.token_count--;
     images[0].token_start = 7;
     assert(ds4_session_rebase_vision_state(s, images, 1));
     assert(images[0].token_start == 50);
@@ -47,6 +56,7 @@ static void test_vision_prefix(void) {
     images[0].token_start = 50;
     images[1].token_start = 99;
     assert(!ds4_session_vision_prefix_matches(s, images, 2));
+    assert(!strcmp(ds4_session_vision_prefix_mismatch_reason(s, images, 2), "image-before-checkpoint"));
     ds4_vision_identity pair[2] = {
         {.token_start = 50, .token_count = 10, .fingerprint = {1}},
         {.token_start = 70, .token_count = 10, .fingerprint = {2}},
@@ -67,6 +77,9 @@ static void test_vision_prefix(void) {
     assert(!ds4_session_vision_prefix_matches(s, swapped, 2));
     s->checkpoint_valid = false;
     assert(!ds4_session_vision_prefix_matches(s, images, 2));
+    assert(!strcmp(ds4_session_vision_prefix_mismatch_reason(s, images, 2), "no-checkpoint"));
+    assert(!strcmp(ds4_session_vision_prefix_mismatch_reason(NULL, images, 2), "invalid-input"));
+    assert(!strcmp(ds4_session_vision_prefix_mismatch_reason(s, NULL, 1), "invalid-input"));
     assert(!ds4_session_rebase_vision_state(s, images, 2));
     free(s);
 }

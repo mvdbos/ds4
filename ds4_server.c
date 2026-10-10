@@ -13707,9 +13707,10 @@ static void generate_job_inner(server *s, server_slot *slot, job *j) {
     pthread_mutex_lock(&s->inference_mu);
     const int old_pos = ds4_session_pos(slot->session);
     const int common = ds4_session_common_prefix(slot->session, &j->req.prompt);
-    const bool live_vision_match =
-        ds4_session_vision_prefix_matches(slot->session,
-                                         j->req.images, j->req.image_count);
+    const char *live_vision_mismatch =
+        ds4_session_vision_prefix_mismatch_reason(slot->session,
+                                                  j->req.images, j->req.image_count);
+    const bool live_vision_match = live_vision_mismatch == NULL;
     pthread_mutex_unlock(&s->inference_mu);
     trace_cache_diag cache_diag = {0};
     trace_cache_capture(&cache_diag, ds4_session_tokens(slot->session),
@@ -13890,11 +13891,12 @@ static void generate_job_inner(server *s, server_slot *slot, job *j) {
     uint8_t disk_cache_ext_flags = 0;
     if (cached == 0 && old_pos > 0) {
         server_log(DS4_LOG_WARNING,
-                   "ds4-server: live kv cache miss%s live=%d prompt=%d common=%d vision=%s reason=%s",
+                   "ds4-server: live kv cache miss%s live=%d prompt=%d common=%d vision=%s reason=%s vision_reason=%s",
                    responses_protocol ? " RESPPROTO" : "",
                    old_pos, j->req.prompt.len, common,
                    live_vision_match ? "match" : "mismatch",
-                   trace_cache_miss_reason(&cache_diag));
+                   trace_cache_miss_reason(&cache_diag),
+                   live_vision_mismatch ? live_vision_mismatch : "match");
     }
     if (multimodal && cached > 0) {
         server_log(DS4_LOG_KVCACHE,
