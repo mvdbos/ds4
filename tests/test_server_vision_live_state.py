@@ -19,6 +19,9 @@ Sections:
             (reported in the server log) -- never the long image-conditioned
             conversation, and neither by an unrelated request nor by a new
             image conversation.
+  responses-stop  Retained images across completed Responses turns must reuse
+                  the live frontier; use the server's vision_reason diagnostic
+                  to classify a cold miss without a private full trace.
   tool-409  A tool-result-only continuation has no replayable history, so when
             its live frontier cannot be rebuilt the server must answer 409
             instead of generating from a context-free prompt.
@@ -244,18 +247,59 @@ def tool_409_section(args):
           "unreconstructable and reuse it otherwise", flush=True)
 
 
+def responses_stop_section(args):
+    """Replay complete Responses output, then append a user turn with old images.
+
+    Medium reasoning intentionally exercises hidden-KV/visible-history drift.
+    A second image after the first answer makes historical span offsets matter.
+    Only usage and response status are printed; no image or generated text.
+    """
+    history = []
+    frontier = 0
+    for label, prompt, image in [
+        ("first-image", "Read the access code. Reply briefly.", "text.png"),
+        ("second-image", "Count the shapes. Reply briefly.", "spatial.png"),
+        ("retained-images", "Repeat the access code from the first image.", None),
+    ]:
+        content = [{"type": "input_text", "text": prompt}]
+        if image:
+            content.append(image_part(image, "responses"))
+        history.append({"role": "user", "content": content})
+        status, reply = post(args.url, "/v1/responses", {
+            "model": args.model, "input": history, "temperature": 0,
+            "reasoning": {"effort": "medium"}, "max_output_tokens": 4096})
+        assert status == 200, (label, status, reply.get("error"))
+        assert reply.get("status") == "completed", (label, reply.get("status"))
+        output = reply.get("output", [])
+        assert any(item.get("type") == "message" for item in output), \
+            label + ": expected a final answer, not only reasoning or a tool call"
+        usage = reply["usage"]
+        cached = usage.get("input_tokens_details", {}).get("cached_tokens", 0)
+        print("  %-24s prompt=%-6d cached=%-6d" % (
+            label, usage["input_tokens"], cached), flush=True)
+        if frontier:
+            assert cached >= frontier, (
+                label + ": live prefix lost; inspect vision_reason in server log",
+                cached, frontier)
+        frontier = usage["input_tokens"]
+        history.extend(output)
+    print("PASS: completed Responses replay retains both image prefixes", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", default="http://127.0.0.1:8080")
     parser.add_argument("--model", default="deepseek-v4-flash")
-    parser.add_argument("--section", choices=["eviction", "tool-409"], required=True)
+    parser.add_argument("--section", choices=["eviction", "tool-409", "responses-stop"], required=True)
     parser.add_argument("--log", type=Path,
                         help="server stderr log, for the eviction assertions")
     args = parser.parse_args()
     if args.section == "eviction":
         eviction_section(args)
-    else:
+    elif args.section == "tool-409":
         tool_409_section(args)
+    else:
+        responses_stop_section(args)
 
 
 if __name__ == "__main__":

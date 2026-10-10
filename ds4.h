@@ -451,6 +451,11 @@ int ds4_session_sync_multimodal(ds4_session *s,
 bool ds4_session_vision_prefix_matches(const ds4_session *s,
                                        const ds4_vision_span *images,
                                        size_t image_count);
+/* NULL for a matching prefix; otherwise a static, content-free category of the
+ * first failed check, in the same order as the prefix predicate. */
+const char *ds4_session_vision_prefix_mismatch_reason(const ds4_session *s,
+                                                      const ds4_vision_span *images,
+                                                      size_t image_count);
 /* Like the prefix check, but also require exactly the same image count. */
 bool ds4_session_vision_state_matches(const ds4_session *s,
                                       const ds4_vision_span *images,

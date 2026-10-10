@@ -78462,26 +78462,33 @@ static void ds4_session_note_prefill_progress(void *ud, const char *event, int c
  */
 static int ds4_session_sync_internal(ds4_session *s, const ds4_tokens *prompt, char *err, size_t errlen);
 
+const char *ds4_session_vision_prefix_mismatch_reason(
+        const ds4_session     *s,
+        const ds4_vision_span *images,
+        size_t                 image_count) {
+    if (!s || (image_count != 0 && !images)) return "invalid-input";
+    if (!s->checkpoint_valid) return "no-checkpoint";
+    if (s->checkpoint_image_count > image_count) return "image-count";
+    for (size_t i = 0; i < s->checkpoint_image_count; i++) {
+        const ds4_vision_identity *old = &s->checkpoint_images[i];
+        const ds4_vision_span *current = &images[i];
+        if (old->token_start != current->token_start) return "token-offset";
+        if (old->token_count != current->embedding.token_count) return "token-count";
+        if (memcmp(old->fingerprint, current->embedding.fingerprint,
+                   sizeof(old->fingerprint)) != 0) return "fingerprint";
+    }
+    if (s->checkpoint_image_count < image_count) {
+        const ds4_vision_span *next = &images[s->checkpoint_image_count];
+        if (next->token_start < (uint32_t)s->checkpoint.len) return "image-before-checkpoint";
+    }
+    return NULL;
+}
+
 bool ds4_session_vision_prefix_matches(
         const ds4_session     *s,
         const ds4_vision_span *images,
         size_t                 image_count) {
-    if (!s || (image_count != 0 && !images)) return false;
-    if (!s->checkpoint_valid) return false;
-    if (s->checkpoint_image_count > image_count) return false;
-    for (size_t i = 0; i < s->checkpoint_image_count; i++) {
-        const ds4_vision_identity *old = &s->checkpoint_images[i];
-        const ds4_vision_span *current = &images[i];
-        if (old->token_start != current->token_start ||
-            old->token_count != current->embedding.token_count ||
-            memcmp(old->fingerprint, current->embedding.fingerprint,
-                   sizeof(old->fingerprint)) != 0) return false;
-    }
-    if (s->checkpoint_image_count < image_count) {
-        const ds4_vision_span *next = &images[s->checkpoint_image_count];
-        if (next->token_start < (uint32_t)s->checkpoint.len) return false;
-    }
-    return true;
+    return ds4_session_vision_prefix_mismatch_reason(s, images, image_count) == NULL;
 }
 
 bool ds4_session_vision_state_matches(
