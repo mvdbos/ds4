@@ -1,4 +1,4 @@
-# Qwen3.8 Flash Next: 384K context evaluation plan
+# Qwen3.8 Flash Next: 384K context evaluation
 
 [Back to Qwen3.8 Flash Next](QWEN38_FLASH_NEXT.md)
 
@@ -17,6 +17,97 @@ mid-length prompts as well as the new 256K–384K range. The plan measures both:
 No published long-context numbers exist for Qwen3.8 Flash Next. The model card
 gives only the recipe: factor 2 for about 512K, factor 4 for 1M, enable only
 when needed. The local results below are the only evidence there will be.
+
+## Results and conclusion (2026-10-17, M5 Max 128 GB, Q4 GGUF)
+
+**Conclusion: stay at 256K.** 384K with YaRN 1.5 works, but for this
+workload the extra context buys little, and it costs memory plus a measurable
+change in behaviour on every request. Use 384K only as an opt-in for a
+one-off very large session.
+
+Runs: `gguf-tools/quality-testing/run_qwen38_yarn_eval.sh` (phases 1–3) and
+`run_qwen38_replay_eval.sh` (real-session replay, built by
+`make_replay_manifest.py` from disk KV checkpoints). Arm A = 262144 ctx without
+YaRN; arm B = 393216 ctx with `DS4_QWEN4_YARN_FACTOR=1.5`; MTP off; greedy.
+
+**Synthetic quality and recall: B passes everything.**
+
+| Test | A | B |
+| --- | ---: | ---: |
+| P1 short set (100 cases), mean NLL | 0.2906 | 0.2880 (−0.9%) |
+| P1 long set (12 cases), mean NLL | 0.1253 | 0.1236 (−1.4%) |
+| P2 NLL, prompt 2–24K | 0.1425 | 0.1422 |
+| P2 NLL, prompt 122–144K | 0.1797 | 0.1741 |
+| P2 NLL, prompt 234–255K | 0.1643 | 0.1605 |
+| P2 NLL, prompt 327–349K | n/a | 0.1623 |
+| P3 single / two-hop / distractor recall | 100% to 254K | 100% to 385K |
+
+- Phase 1 scores against Alibaba's hosted model, which runs 1M context by
+  default (and so probably uses YaRN itself). B's small gain likely reflects
+  matching that setup, plus mscale ≈ 1.04 slightly sharpening attention. It is
+  not evidence that B is a better model.
+- The P3 multi-key question scored F1 0.17–0.75 in both arms. The model listed
+  nearly every planted service at every length but did not apply the
+  odd-digit filter without thinking. That is a flaw in the test, not a recall
+  failure.
+
+**Real agent sessions: same tools chosen, but behaviour shifts with depth.**
+The replay used 21 cut points from 6 real coding-agent sessions (a
+TypeScript/C project), at depths of about 60K, 140K and 220K.
+
+| Cut | NLL change B vs A | First token A/B | Greedy prefix A/B |
+| --- | ---: | ---: | ---: |
+| Tool call, ~60K | −9.5% | 5/5 | 174/180 |
+| Tool call, ~140K | +9.4% | 6/6 | 211/214 |
+| Tool call, ~220K | +26.6% | 5/5 | 311/276 |
+| Reasoning start, ~220K | +7.0% | 4/4 | 32/36 |
+
+The reference turns came from the production configuration (A), so this
+comparison is biased towards A and cannot say whether B is better or worse.
+It does show that YaRN changes tokens on real work, more so at depth.
+
+**Memory.** Context buffers at startup are 20,044.72 MiB at 256K and
+26,358.72 MiB at 384K, so 384K costs **+6.2 GiB**. That is more than the
+~4 GiB estimated from disk KV checkpoint sizes. It still fits on 128 GB.
+
+**What larger context would buy.** The server logs cover 32 days and 673
+session segments over 5K tokens. Of those, 21% peak above 200K, none go above
+245K, and the median is 124K. The ceiling is client compaction: pi compacts
+above `contextWindow − reserveTokens` = 262144 − 40960 = 221,184 tokens, and
+overshoots by up to 24K before the check runs. So 384K only affects those
+roughly 4 compactions a day.
+
+The pi session logs (114 compactions, 51 with ds4) show compaction is cheap:
+
+| First 40 tool calls | After compaction | Normal stretches |
+| --- | ---: | ---: |
+| File reads | 15.0 | 9.7 |
+| Re-reads of files read before the cut | 2.9 | 1.3 |
+| Edits that undo an earlier edit | 0.08 | 0.23 |
+| User corrections ("I already said…") | 0 | 0 |
+
+After compaction the agent deliberately re-reads tickets and specs for exact
+wording. Context drops from about 222K to about 41K tokens (median), and the
+cold re-prefill takes about 30 seconds. The total is under a minute per
+compaction, and nothing indicates forgotten decisions. These are mostly
+unattended goal runs, so design decisions that were never written down would
+not show up in these signals.
+
+**Recommendations**
+
+- Keep `DS4_CTX=262144` without YaRN as the default.
+- Optionally set pi `compaction.reserveTokens` to 32768. That raises the
+  compaction point to 229,376 tokens (about 8K more), and still covers the
+  worst overshoot seen plus one turn of output. ds4-server shortens output to
+  fit the remaining context rather than rejecting the request, so the reserve
+  does not need to cover the full 32K `max_tokens`.
+- For a known-huge session, use opt-in 384K:
+  `ds4-stop && DS4_CTX=393216 DS4_QWEN4_YARN_FACTOR=1.5 ds4-q38fn-start`.
+  Also set the pi model's `contextWindow` to 393216; otherwise pi still
+  compacts at about 221K.
+- Revisit only if compaction starts to visibly hurt, or if the model, quant
+  or runtime changes. The scripts above re-run the whole evaluation in about
+  2.5 hours of server downtime.
 
 ## Factors that limit the risk
 
