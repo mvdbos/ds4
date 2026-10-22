@@ -115,6 +115,20 @@ char *ds4_token_text(ds4_engine *e,int id,size_t *n){
     *n=1;
     return p;
 }
+/* The kvstore renders through the zero-copy view and appends token spans in
+ * bulk; this fixture owns no real tokenizer, so both mirror the byte token. */
+const char *ds4_token_bytes(ds4_engine *e,int id,size_t *n){
+    static char p[2];
+    (void)e;
+    p[0]=(char)('a'+id%26);
+    p[1]=0;
+    *n=1;
+    return p;
+}
+void ds4_tokens_append(ds4_tokens *dst,const ds4_tokens *src){
+    if(!src)return;
+    for(int i=0;i<src->len;i++)ds4_tokens_push(dst,src->v[i]);
+}
 void ds4_tokenize_rendered_chat(ds4_engine *e,const char *s,ds4_tokens *t){
     (void)e;
     for(;*s;s++)ds4_tokens_push(t,(unsigned char)*s);
