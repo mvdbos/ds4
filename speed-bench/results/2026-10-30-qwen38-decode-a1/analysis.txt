@@ -1,0 +1,21 @@
+== exactness
+plain 16K serial rows identical: True
+plain 16K tokens identical: True
+plain16k tokens b1/ctrl vs b2/cand: True
+plain16k tokens b1/ctrl vs b3/cand: True
+plain16k tokens b1/ctrl vs b4/ctrl: True
+plain16k cycle plans identical across arms: True
+mtp16k tokens b1/ctrl vs b2/cand: True
+mtp16k tokens b1/ctrl vs b3/cand: True
+mtp16k tokens b1/ctrl vs b4/ctrl: True
+mtp16k cycle plans identical across arms: True
+prefill frontier logits b1/ctrl vs b2/cand (2 files): True
+prefill frontier logits b1/ctrl vs b3/cand (2 files): True
+prefill frontier logits b1/ctrl vs b4/ctrl (2 files): True
+== speed (ABBA)
+plain16k                 ctrl    53.16  cand    56.78   +6.81%   runs [52.834488, 53.482885] [56.709837, 56.85268]
+mtp16k                   ctrl    73.13  cand    76.08   +4.03%   runs [73.611447, 72.657423] [76.271969, 75.893993]
+bench2048-prefill        ctrl  1363.95  cand  1388.38   +1.79%   runs [1332.77, 1395.14] [1385.83, 1390.94]
+bench2048-decode         ctrl    54.11  cand    57.20   +5.70%   runs [54.05, 54.18] [57.71, 56.69]
+bench16384-prefill       ctrl  1467.89  cand  1528.76   +4.15%   runs [1388.9, 1546.88] [1510.62, 1546.91]
+bench16384-decode        ctrl    53.66  cand    57.55   +7.26%   runs [53.36, 53.96] [57.5, 57.61]

@@ -1,0 +1,7 @@
+ ds4_gpu_tensor *src2, uint64_t bytes2) {
+    if (ds4_gpu_tensor_copy(dst0, 0, src0, 0, bytes0) != 0) return -1;
+    if (ds4_gpu_tensor_copy(dst1, 0, src1, 0, bytes1) != 0) return -1;
+    if (ds4_gpu_tensor_copy(dst2, 0, src2, 0, bytes2) != 0) return -1;
+    return 0;
+}
+int ds4_gpu_tensor_copy_x

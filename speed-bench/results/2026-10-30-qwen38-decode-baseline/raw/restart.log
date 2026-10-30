@@ -1,0 +1,13 @@
+Disk: 423G free at /Users/matthijs/.cache/ds4-q38fn-kv (min 180G) — OK
+ds4-server started (Qwen3.8 Flash Next Q4 + vision)
+PID:  88451
+Log:  /Users/matthijs/Library/Logs/ds4/ds4-q38fn-server.log
+URL:  http://127.0.0.1:8000/v1
+Ctx:  262144
+Max output: 32768
+KV:   256000 MB at /Users/matthijs/.cache/ds4-q38fn-kv
+Batched sessions: off
+MTP:  on
+Continued interval: 10000 tokens
+Trace: off
+restart rc=0
