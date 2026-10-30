@@ -61415,12 +61415,14 @@ static bool qwen4_graph_forward_tokens_impl(ds4_qwen4_gpu_graph *g,
             flush_layer = (uint32_t)layer;
         }
     }
+    /* Decode and verify rows read their n-gram rows from disk while the GPU
+     * runs the layers before the PLE block, instead of before any GPU work.
+     * Same rows and arithmetic; DS4_QWEN4_NO_PLE_OVERLAP=1 stages them first.
+     * A failed read now leaves those layers' state advanced, which is safe
+     * because every caller invalidates the checkpoint on failure. */
+    const bool ple_overlap = !inputs_staged && T <= 3u && DS4_N_PLE_LAYER > 0u &&
+                             DS4_N_PLE_LAYER < n_trunk && getenv("DS4_QWEN4_NO_PLE_OVERLAP") == NULL;
     const double t0 = timing ? (inputs_staged ? stage_start : now_sec()) : 0.0;
-#ifdef __APPLE__
-    const bool ple_overlap = !inputs_staged && T == 1 && !getenv("DS4_QWEN4_NO_PLE_OVERLAP");
-#else
-    const bool ple_overlap = false;
-#endif
     if (!inputs_staged && (!qwen4_graph_stage_embeddings(g, m, w, tokens, T) ||
         (!ple_overlap && !qwen4_graph_stage_ple(g, m, tokens, T, NULL)))) return false;
     const double t1 = timing ? now_sec() : 0.0;
