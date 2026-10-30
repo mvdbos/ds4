@@ -75693,8 +75693,11 @@ static int ds4_session_qwen4_spec_cycle(ds4_session *s, int first_token, float t
     g->snap_valid = false;
     g->snap_after_second = deep && g->snap2_ple_hist != NULL;
     g->snap2_valid = false;
-    g->verify_rows_exact = true;
-    ds4_gpu_qwen4_set_verify_rows_exact(true);
+    /* Two-row cycles keep the fused verify; the 3-row verify, which needs
+     * its rows exact to stay fused, takes the one-token arithmetic.  Lookup
+     * blocks set the exact rows themselves. */
+    g->verify_rows_exact = deep;
+    ds4_gpu_qwen4_set_verify_rows_exact(deep);
     const bool ok = qwen4_graph_forward_tokens(g, m, w, toks, T, rows, true);
     ds4_gpu_qwen4_set_verify_rows_exact(false);
     g->verify_rows_exact = false;
