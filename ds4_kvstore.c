@@ -665,8 +665,9 @@ char *ds4_kvstore_render_tokens_text(ds4_engine *engine,
     kv_buf b = {0};
     for (int i = 0; i < tokens->len; i++) {
         size_t len = 0;
-        const char *piece = ds4_token_bytes(engine, tokens->v[i], &len);
+        char *piece = ds4_token_text(engine, tokens->v[i], &len);
         kv_buf_append(&b, piece, len);
+        free(piece);
     }
     if (out_len) *out_len = b.len;
     return kv_buf_take(&b);
@@ -701,12 +702,12 @@ void ds4_kvstore_tokens_copy_prefix(ds4_tokens *dst, const ds4_tokens *src, int 
     dst->len = 0;
     if (!src) return;
     if (n > src->len) n = src->len;
-    ds4_tokens_append(dst, &(ds4_tokens){ .v = src->v, .len = n, .cap = n });
+    for (int i = 0; i < n; i++) ds4_tokens_push(dst, src->v[i]);
 }
 
 static void tokens_append(ds4_tokens *dst, const ds4_tokens *src) {
     if (!dst || !src) return;
-    ds4_tokens_append(dst, src);
+    for (int i = 0; i < src->len; i++) ds4_tokens_push(dst, src->v[i]);
 }
 
 void ds4_kvstore_build_prompt_from_exact_prefix_and_text_suffix(
@@ -1377,61 +1378,28 @@ bool ds4_kvstore_maybe_store_continued(ds4_kvstore *kc,
     return false;
 }
 
-typedef struct {
-    uint64_t bytes;
-    int idx;
-} kv_text_candidate;
-
-static int kv_text_candidate_cmp(const void *a, const void *b) {
-    const kv_text_candidate *x = a, *y = b;
-    if (x->bytes != y->bytes) return x->bytes < y->bytes ? -1 : 1;
-    return x->idx - y->idx;
-}
-
-/* Find the entry whose text is the longest prefix of prompt_text (more tokens
- * on ties, then the earlier entry).  Candidates are hashed in order of text
- * length with one running SHA-1, finalizing a copy at each length, so the
- * prompt is read once however many checkpoints the directory holds. */
 int ds4_kvstore_find_text_prefix(ds4_kvstore *kc, const char *prompt_text,
                                  int model_id, int quant_bits, int ctx_size) {
     if (!prompt_text) return -1;
     const size_t prompt_bytes = strlen(prompt_text);
     kv_cache_refresh(kc);
-    kv_text_candidate *cand = kv_xmalloc((size_t)(kc->len ? kc->len : 1) * sizeof(cand[0]));
-    int n = 0;
+    int best = -1;
     for (int i = 0; i < kc->len; i++) {
         ds4_kvstore_entry *e = &kc->entry[i];
-        if (e->text_bytes > prompt_bytes) continue;
+        if (e->text_bytes > prompt_bytes || e->text_bytes > SIZE_MAX) continue;
         if ((int)e->tokens < kc->opt.min_tokens) continue;
         if (e->model_id != (uint8_t)model_id) continue;
         if ((uint32_t)ctx_size < e->ctx_size) continue;
         if (kc->reject_different_quant && e->quant_bits != (uint8_t)quant_bits) continue;
-        cand[n++] = (kv_text_candidate){ e->text_bytes, i };
-    }
-    qsort(cand, (size_t)n, sizeof(cand[0]), kv_text_candidate_cmp);
-
-    int best = -1;
-    sha1_ctx running;
-    sha1_init(&running);
-    uint64_t hashed = 0;
-    char sha[41] = {0};
-    for (int k = 0; k < n; k++) {
-        const ds4_kvstore_entry *e = &kc->entry[cand[k].idx];
-        if (k == 0 || cand[k].bytes != hashed) {
-            sha1_update(&running, prompt_text + hashed, (size_t)(cand[k].bytes - hashed));
-            hashed = cand[k].bytes;
-            sha1_ctx done = running;
-            uint8_t digest[20];
-            sha1_final(&done, digest);
-            hex20(digest, sha);
+        if (best >= 0) {
+            ds4_kvstore_entry *b = &kc->entry[best];
+            if (e->text_bytes < b->text_bytes) continue;
+            if (e->text_bytes == b->text_bytes && e->tokens <= b->tokens) continue;
         }
-        if (strcmp(sha, e->sha)) continue;
-        /* Ascending length order: a match is at least as long as best. */
-        if (best >= 0 && e->text_bytes == kc->entry[best].text_bytes &&
-            e->tokens <= kc->entry[best].tokens) continue;
-        best = cand[k].idx;
+        char sha[41];
+        ds4_kvstore_sha1_bytes_hex(prompt_text, (size_t)e->text_bytes, sha);
+        if (!strcmp(sha, e->sha)) best = i;
     }
-    free(cand);
     return best;
 }
 

@@ -14,7 +14,9 @@ merged".
     or an already-local fix). Do not apply a second copy.
   - **Recommend** — evidence supports merging upstream; no quality tradeoff found.
     Not applied locally yet.
-  - **Rejected** — declined, reason given. Do not re-open without new evidence.
+  - **Rejected** — declined as-is for the recorded upstream revision, reason given.
+    Do not repair, retest or re-review the same revision automatically. A changed
+    upstream head makes it a new candidate, not an automatic adoption or review.
   - **Deferred** — blocked on a named measurement or gate.
   - **Out of scope** — not a throughput change on a path this engine uses
     (other hardware, other model, build fix, feature, docs).
@@ -23,6 +25,19 @@ merged".
   = classified from the PR description and file list only.
 
 Nothing below claims a local measurement unless the row says so.
+
+The current adoption decisions (§1b) are adopt-or-reject **as tested**, for
+Qwen3.8 Flash Next Q4 with the Q8_0 vision projection on M5 Max: no quality
+compromise and a demonstrated
+performance increase. Rejection for inadequate evidence is not a claim that the
+implementation is defective. There is no follow-up repair/testing queue for
+rejected third-party PRs.
+
+Pin a decision to the full **upstream PR-head SHA**, separately from any local
+adoption commit. Before considering a PR again, compare its current head with the
+recorded SHA. An unchanged rejected head stays closed; a changed head may warrant
+an explicitly requested new evaluation. Legacy survey rows without a recorded
+upstream SHA are unpinned historical notes, not revision-specific verdicts.
 
 ## 1. My open PRs
 
@@ -46,45 +61,105 @@ lock, which a running Qwen server holds.
 Merge order used for review: #1169 → #1175 → #1200, with #1206 stacked on #1169.
 #1198 and #1154 are throughput changes and independent of that stack.
 
-## 1b. Adopted upstream changes (2026-10-23)
+## 1b. Rejected as-is after local evaluation (2026-10-23)
 
-Four upstream PRs are now in the local baseline, one commit each, in this order.
-No kernel, sampler or checkpoint format changed.
+The initial adoption decision was reversed after review of the retained evidence.
+All four changes and the dependent fixture repair (`7ffccbb`) have been removed
+from the working source. Source, headers, build wiring and tests match the
+pre-adoption local baseline `cea942aaae6d891d48d43e81beb6c0a2eaa3e966`.
+The local adoption commits remain historical provenance, not retained changes.
+No fixes or additional acceptance runs are planned for these revisions.
 
-| PR | Commit | What changed | Evidence |
+The upstream heads below were retrieved from GitHub and their PR diffs compared
+byte-for-byte with the archived patches used for evaluation: all five matched.
+These are **upstream** revisions, not the local cherry-pick/adaptation hashes.
+
+| PR | Evaluated upstream head SHA | Historical local adoption | Final decision and reason |
 | --- | --- | --- | --- |
-| [#1216](https://github.com/antirez/ds4/pull/1216) kvstore prefix | `68bd18a` | one hash pass over sorted candidate lengths | `ds4_test --server` green; live Qwen restart reuse: `cached_tokens=556`, `cache_write_tokens=21`, `kv cache hit text tokens=556 load=11.3 ms` |
-| [#1219](https://github.com/antirez/ds4/pull/1219) linear BPE | `fdcf010` | id-pair merge heap, arena token bytes | synthetic parity 8,808 pieces and Qwen-vocab parity 89,412 pieces against the verbatim old implementation; 106k-token transcript at 63.4 MB/s (≈6.8 ms), detokenize 3.3 G tokens/s; 20k-letter run 1085 ms → 0.88 ms |
-| [#1212](https://github.com/antirez/ds4/pull/1212) Qwen reasoning-echo keys | `00f092e` | reasoning-echo tool turns persist under the token-text key | fixture 9/9 rows (echo → `token-text`, omit → `thinking-visible`, header changes miss); live after restart: `cached_tokens=2304`, 182 evaluated, edited parent `cached_tokens=0` |
-| [#1221](https://github.com/antirez/ds4/pull/1221) vision memory-text tier | `9807bd3` | memory-text walk skips recorded image spans | model-free positive case plus swap / divergent-marker / truncated-text refusals; in-process multimodal reuse observed at 2668 tokens |
+| [#1216](https://github.com/antirez/ds4/pull/1216) kvstore prefix | `402c80b059bf14f93844cb1ce41eb8d1e7f25d1d` | `68bd18a` | **Rejected — inadequate performance evidence.** Selection appears preserved and repeated hashing is reduced, but no controlled lookup-speed A/B establishes a net gain after allocation/sorting overhead. |
+| [#1219](https://github.com/antirez/ds4/pull/1219) BPE heap/token arena | `b3f552f7c41ed917179ac249bbec48df40f77f7c` | `fdcf010` | **Rejected — incomplete acceptance evidence.** Strong long-letter-run speedup and sampled piece parity, but no full baseline/tip token-ID comparison and like-for-like prose timing on a proven ≥100k-token prompt. |
+| [#1212](https://github.com/antirez/ds4/pull/1212) Qwen reasoning-echo keys | `a05decc495c8cf54a79a78f56ef9569c0ffc4339` | `00f092e` | **Rejected — benefit not demonstrated.** The fixture supports the key policy, but live restart reuse loaded a pre-tool cold checkpoint, not a post-tool frontier attributable to this change. |
+| [#1221](https://github.com/antirez/ds4/pull/1221) vision memory-text tier | `2b720e8f996b2e90155b300e36dd377f60eda77b` | `9807bd3` | **Rejected — correctness defect and inadequate live evidence.** Length-only image skips can accept a relocated image across literal expansion text; live hits were not attributed to memory-text. |
+| [#1244](https://github.com/antirez/ds4/pull/1244) Metal tensor I/O autorelease pools | `542b1ca3abbc9e98a1650d9cc8275cf646dc783e` | Not applied | **Rejected — no demonstrated benefit in the tested workload.** The short-prompt RSS loop did not show sustained growth. This does not prove absence of a leak on all Qwen workloads. |
 
-Two adaptations were needed beyond the patches. The #1212 fixture predates the local
-EOS commitment in Qwen tool-visible keys (#1169), so its expected visible suffix
-now carries `<|im_end|>`; and it needed stubs for `ds4_token_bytes`,
-`ds4_tokens_append` and `ds4_session_payload_bytes` after #1219 and #1200 to link
-the real kvstore. A fifth, test-only commit (`7ffccbb`) restores the kvstore
-near-tail fixture for the same reason: it compiles the real `ds4_kvstore.c`, which
-after the tokenizer change renders through `ds4_token_bytes` and appends spans in
-bulk.
+### Cleanup validation — 30 October 2026
 
-What the #1221 live gate cannot show: disk-text loads are skipped for multimodal
-requests (`!multimodal` in the server's cache path), so a vision conversation
-always rebuilds after a restart. The tier this PR revives is in-process only,
-rescuing a live token-tier miss; the model-free probe tests are its real gate.
+The removal is finalized in this cleanup commit. Before adding this validation
+record, every tracked file except this ledger matched pre-adoption `cea942a`.
+The retained accepted optimizations/history fixes are therefore preserved, and
+the four rejected adoptions plus dependent fixture repair are removed without
+rewriting history.
 
-None of the four changes touches model arithmetic, and the numbers say so:
-`ds4_test --local-golden-vectors` reports the same fingerprint before and after
-(`top1 4371`, `top5 5/5`, `top20 18/20`, `top64 49/64`, `max_abs 4.25452`), and the
-Qwen PLE gates still pass with exact chunk and decode logits for prefetch,
-cancel/resume, read fallback and thread fallback. The live Qwen3.8 smoke (long
-prompt, image, tool call, three turns) reused 1590 then 1742 cached tokens with
-image fingerprints matching.
+Passed on the local Apple Metal host:
 
-### Rejected after measurement
+```sh
+make -B -j8 cpu
+make -B -j8 all test-frontends test-kvstore-near-tail test-ssd-cache test-qwen4-ngrams tests/test_session_state
+./tests/test_session_state
+git diff --check
+```
 
-| PR | Decision | Measurement |
-| --- | --- | --- |
-| [#1244](https://github.com/antirez/ds4/pull/1244) `@autoreleasepool` in Metal tensor I/O | Rejected for this baseline | 20 `/ctx 65536` cycles in one CLI process: RSS plateaus at 31–33 GiB and drifts down, −21 MiB/s over the last 178 s. No leak reproduces on the Qwen3.8 Metal path, so the patch was not applied. The PR's own evidence is GLM 5.3 and V4.1; it stays worth taking upstream where that leak is measured. |
+CPU was compilation only. Frontend, web-recovery, actual-store mock-payload,
+SSD-cache, native n-gram and model-free session-state checks passed. The expected
+invalid n-gram fixture diagnostics are negative-test coverage. No new full-model
+speed/quality sweep or external CUDA/distributed run is claimed for this exact
+rollback. Compact logs, source identities and the rebuilt Metal server hash are
+retained under `speed-bench/results/2026-10-30-baseline-cleanup/`.
+
+### Evidence retained, with limits
+
+Reviewed implementation snapshot: `686fc579adbbfa642ef79eaf921be456c1302b66`,
+against `cea942a`. Historical test output is under
+`.pi/tasks/01a165ba-8ab4-7052-a0e7-c0acd30c0e5f-85407/`.
+
+- **#1216:** `be7015ec5.output` records restart reuse of 556 cached / 21 evaluated
+  tokens, load 10.1 ms. Functional reuse is not a lookup-speed comparison.
+- **#1219:** `b444f294a.output` records 8,808 synthetic and 89,412 corpus BPE-piece
+  comparisons; transcript 57.35 MB/s (about 13.3M tokens/s); 20k-letter run old
+  1149.384 ms versus new 0.907 ms. In the reviewed `tests/test_tokenizer.c`,
+  `check_text()` bounds whole/line/word comparisons to 4096 bytes and samples
+  smaller substrings; the full rendered reference uses the current BPE path.
+  This is not full-corpus baseline-build token-ID equality. The claimed 106k
+  transcript token count was not retained as proof. The approximately 2.9G
+  tokens/s “detokenize” benchmark measures byte-view lookup/length accumulation,
+  not full transcript rendering or a baseline/tip rendering comparison.
+- **#1212:** the nine-row model-free fixture passed; its visible expected EOS
+  suffix was adapted to the existing local #1169 contract. `b11c1de10.output`
+  records restart 2304 cached / 182 evaluated and edited parent 0 / 2478.
+  The corresponding publication in `/tmp/p3b-server-1.log` is `reason=cold`,
+  before the tool turn. It does not establish the new tool-key policy's benefit.
+- **#1221:** model-free probe tests manually supply image lengths and cover a
+  positive case, fingerprint/order mismatch, divergent marker and truncated
+  text. They do not cover real span extraction plus materialization. The final
+  smoke (`b41923dd5.output`) records 1590 cached / 24 evaluated, then 0 / 1729;
+  1742 is that second turn's total-token count, not another cache-hit count in
+  this run. Generic multimodal-hit logs do not identify the reuse tier. Disk
+  loading is disabled for multimodal requests, and the proposed live
+  A(images)→B→A gate was not demonstrated. A trailing new image is a valid
+  suffix, not intrinsically a refusal case.
+- **#1221 correctness:** the reviewed walk at `ds4_server.c:12082–12090` stores
+  expansion lengths without binding skips to checkpoint byte offsets. Let `E`
+  be the rendered image expansion. Live `intro [IMAGE] [literal E] tail` and
+  request `intro [literal E] [SAME IMAGE] tail next` pass the byte walk despite
+  relocating the image. Fingerprint/order equality does not check placement;
+  `build_live_prompt_suffix()` rebases it to the old placement. A read-only
+  reproduction of the cursor calculations accepted this layout; this was not
+  a live-model reproduction. The former “only under-reuse, never wrong reuse”
+  conclusion is withdrawn. The 16-span cap is also below the existing 64-image
+  request limit, not just #1245's proposed 256-image limit.
+- **Quality scope:** `b444f294a.output` has identical aggregate DeepSeek golden
+  summaries (top1 4371, overlaps 5/5, 18/20, 49/64, max_abs 4.25452), not bytewise
+  Qwen logits equality. `bcd10982e.json` runs PLE parity in
+  `.worktrees/ple-prefetch`, not the combined adoption branch. No arithmetic
+  edits is a source observation, not proof that tokenization/reuse preserves
+  quality. Selected frontend fixtures passed; a full `make test-frontends`
+  run was not established.
+- **#1244:** `b720eba33.output` records peak 38,191,040 KiB and later net
+  −3325 MiB over 178 seconds (endpoint rate −18.7 MiB/s). The retained
+  `/tmp/p4-rss-check.sh` uses 20 prompt↔`/ctx 65536` cycles with `Hello` and
+  four generated tokens, not create + 2K prefill + free. Positive RSS samples
+  exclude the exit-zero point. The binary is not clearly the unmodified
+  baseline. Result: no sustained growth observed for this workload only.
 
 ## 2. Prior review (9 October) carried forward
 
@@ -123,13 +198,13 @@ claimed prefill/decode gain read in full.
 | [#1241](https://github.com/antirez/ds4/pull/1241) ragged prefill tail batching | emilianbold | +7–14% prefill t/s (M5 Max) | Deferred | Reviewed. Real gain, but it changes compressed-KV arithmetic for ragged tails: greedy flips on 2 of 5 test prompts. Needs the long-context and tool-call quality gates before it can be called "no quality compromise". V4 compressor path, not Qwen. |
 | [#1204](https://github.com/antirez/ds4/pull/1204) V4.1 shared-experts fusion (Metal) | yijunyu | 3.2 ms → 2.1 ms per 40 layers in kernel timing (≈1 ms/token) | Recommend | Reviewed. Fused gate/up/SwiGLU keeps the A/BF16 rounding points and is bit-exact against the unfused sequence; `DS4_METAL_DISABLE_V41_SHARED_FUSION` is a diagnostic switch, not a semantic variant. Decode-only; author could not measure end-to-end on resident hardware. Not measurable locally: no resident V4.1 GGUF. |
 | [#1236](https://github.com/antirez/ds4/pull/1236) V4.1 SSD medium appends in one sweep | nomishbhardwaj | Prefill 33 s → 16–24 s on streamed appends | Recommend | Reviewed. Same 2048-row arithmetic partitions, only one expert sweep; M5 Max state-equality runs across 127…49153-token appends. Directly affects the SSD-streaming path this repo treats as a first-class target. Verification needs the V4.1 IQ2_XXS SSD model, which is not on this machine. |
-| [#1216](https://github.com/antirez/ds4/pull/1216) kvstore longest-prefix in one pass | emilianbold | Lookup cost no longer scales with entries × prompt bytes | Adopted `68bd18a` | Applied; server suite green; live restart reuse 556 cached / 21 evaluated. See §1b. |
-| [#1219](https://github.com/antirez/ds4/pull/1219) linear BPE tokenizer/detokenizer | emilianbold | Tokenization 3–11 MB/s → 15–53 MB/s; unbroken runs 1.4 s → 1 ms | Adopted `fdcf010` | Applied; parity against the verbatim old implementation on the Qwen vocab; 106k-token transcript at 63.4 MB/s. See §1b. |
+| [#1216](https://github.com/antirez/ds4/pull/1216) kvstore longest-prefix in one pass | emilianbold | Lookup cost no longer scales with entries × prompt bytes | Rejected | Removed; no measured lookup A/B. Upstream revision and evidence: §1b. |
+| [#1219](https://github.com/antirez/ds4/pull/1219) linear BPE tokenizer/detokenizer | emilianbold | Tokenization 3–11 MB/s → 15–53 MB/s; unbroken runs 1.4 s → 1 ms | Rejected | Removed; incomplete full-prompt parity and representative prose A/B. Upstream revision and evidence: §1b. |
 | [#1234](https://github.com/antirez/ds4/pull/1234) exact divisions in V4.1 FP4 quantizer | nomishbhardwaj | Midpoint correctness | Out of scope | Exactness fix, no throughput claim; it makes rare one-ulp flips impossible rather than faster. Left to the upstream owner. |
 | [#1213](https://github.com/antirez/ds4/pull/1213) headless GLM MTP catch-up | Flor1an-B | Drops one full MTP forward per discarded draft | Deferred | Reviewed. Saving is real for GLM exact MTP, but GLM is not in our working baseline, and the early return after the KV store needs proof that no skipped stage feeds live state. |
 | [#1207](https://github.com/antirez/ds4/pull/1207) Qwen decode on DGX Spark | matrixfede | +40% decode, +5.7% on stock weights | Rejected | CUDA-only kernels, and the headline number needs grafted/re-quantized weights (`graft_shared`, `retype_dense --hc-q8/--head-gptq`). Re-quantizing hyper-connections and the head is a quality change, not an engine optimization. The Q8_0 split-K matvec idea remains a Metal candidate. |
 | [#1184](https://github.com/antirez/ds4/pull/1184) measured Metal choices on M4 | jiiim | Qwen Q4 prefill +9.1%, decode +9.9% on M4 | Out of scope | Adds M4 to device gates that M3/M5 already take. Zero effect on this M5 Max baseline; same arithmetic, so worth merging upstream for M4 users. |
-| [#1212](https://github.com/antirez/ds4/pull/1212) Qwen Chat disk keys for reasoning-echo histories | fitchmultz | Recovers reuse for reasoning-echo tool turns | Adopted `00f092e` | Hand-rebased onto the branch carrying #1206; fixture needed the local EOS spelling and three post-#1219 stubs. See §1b. |
+| [#1212](https://github.com/antirez/ds4/pull/1212) Qwen Chat disk keys for reasoning-echo histories | fitchmultz | Recovers reuse for reasoning-echo tool turns | Rejected | Removed; live reuse was a pre-existing cold checkpoint, not the new tool frontier. Upstream revision and evidence: §1b. |
 
 ### Qwen3.8 Flash Next applicability
 
@@ -142,9 +217,9 @@ shared with Qwen.
 
 | PR | Reaches Qwen3.8 FNX? | What it would mean here |
 | --- | --- | --- |
-| #1216 kvstore longest-prefix | **Yes** — shared `ds4_kvstore_find_text_prefix` | Cheaper disk-checkpoint lookup on the path #1200 uses. |
+| #1216 kvstore longest-prefix | **Yes** — shared `ds4_kvstore_find_text_prefix` | Intended cheaper disk-checkpoint lookup on the path #1200 uses; net gain not measured. |
 | #1219 linear BPE | **Yes** — shared tokenizer, four families | Long agent transcripts and base64 tool output stop paying a quadratic merge. |
-| #1212 Qwen reasoning-echo disk keys | **Yes** — Qwen server keys | Restores reuse for reasoning-echo tool turns; same family as my #1206. |
+| #1212 Qwen reasoning-echo disk keys | **Yes** — Qwen server keys | Intended reasoning-echo tool-turn reuse; same family as my #1206, but incremental live benefit not demonstrated. |
 | #1238 Qwen decode bundle | **Yes** — `metal/qwen4.metal`, `qwen4_*` graph | Rejected: duplicates my #1154 PLE overlap and regresses prefill above 14k. |
 | #1184 M4 Metal choices | **Yes, M4 hardware only** | Qwen +9–10% there; no-op on this M5 Max. |
 | #1207 Qwen on DGX Spark | Partly — loader only | `expert_used_count`/shared width from GGUF is backend-neutral, but stock Q4 is unaffected; the CUDA kernels and grafted weights stay out. |
@@ -154,8 +229,8 @@ shared with Qwen.
 | #1234 V4.1 FP4 exactness | No — `metal/dsv41.metal` | Qwen uses `qwen4.metal` kernels. |
 | #1213 GLM MTP catch-up | No — `glm_graph_mtp_step` | GLM-only decode saving. |
 
-Order for a Qwen3.8 Flash Next baseline was #1216, then #1219, then #1212
-(coordinated with #1206), then #1221; all four are adopted (§1b). #1238 and #1184
+Evaluation order was #1216, #1219, #1212 (coordinated with #1206), then #1221.
+All four were subsequently rejected as-is and removed (§1b). #1238 and #1184
 stay declined or inapplicable for the reasons above.
 
 Patch applicability to `local-changes` at `cea942a` (2026-10-23, `git apply
@@ -163,31 +238,62 @@ Patch applicability to `local-changes` at `cea942a` (2026-10-23, `git apply
 `ds4_server.c` hunk applies cleanly too; only its `.gitignore` and `Makefile`
 test wiring conflicts, so the production change rebases by hand in one place.
 
-Two PRs classified in §4 as correctness still reach both Qwen serving modes and
-matter for long sessions: **#1244** (`@autoreleasepool` around Metal tensor
-reads/writes, shared runtime, fixes the `/ctx` leak) and **#1221**
-(`REUSE_MEMORY_TEXT` was permanently dead once an image was live, so Qwen vision
-conversations missed the tier meant to rescue BPE drift). Neither is a speed
-change, so neither enters the prefill/decode queue.
+Two correctness candidates also reach Qwen serving: **#1244** (shared Metal
+runtime autorelease pools, proposed `/ctx` leak fix) and **#1221** (vision
+memory-text reuse). Both are rejected for the recorded revisions (§1b).
+The earlier planned gates and “under-reuse only” reasoning did not justify
+retention; they are superseded by the final decisions, not pending work.
 
-Risk correction for #1221: this tier is **not** the same hazard class as the
-tool-ID tier #1175 guards. `REUSE_MEMORY_TEXT` still requires
-`live_text_pos == live_pos` and a byte comparison of the incoming text against
-the text that produced the live KV; the PR keeps that comparison and only skips
-one known expansion span per image, after the pre-existing
-`ds4_session_vision_fingerprint_prefix_matches` gate has proven image identity.
-Its failure mode is therefore under-reuse (falls through to a rebuild), not
-wrong reuse. Review notes: the span table caps at 16 images, so conversations
-with more images fall back instead of reusing, and that cap needs to agree with
-#1245, which raises the request limit to 256.
+## 3b. Revision-pinned source review — 30 October 2026
 
-Gates for #1221: unit-test the probe with a swapped image fingerprint, changed
-image order, an extra image and a truncated live text — all must refuse reuse;
-then one live A(images)→B→A with an edited parent, checking the server log for
-the chosen tier and the evaluated-token count. Gate for #1244: our own RSS loop
-(alternate prompt with `/ctx 65536`, and create + 2K prefill + free, ~20 cycles)
-must flatten, because the PR's stated ARC mechanism does not obviously hold in
-our tree's plain-`memcpy` helpers; if the leak does not reproduce here, drop it.
+Baseline for this survey is the restored `local-changes` source, matching the
+pre-adoption engine/build/test tree at `cea942a`. Historical adoption commits
+still present in Git history do not imply that their code is retained.
+This section records source/claim review only: no cherry-picks, model runs or
+new performance measurements were made. For these candidates, this section
+supersedes earlier title-only feature classifications; §1b rejections remain
+unchanged. An inapplicable path is **Out of scope**, not a demonstrated defect.
+A **Deferred** row is a conditional candidate, not an automatic repair/test queue.
+
+| PR | Upstream head reviewed | Decision for resident Qwen Q4 / M5 Max | Evidence and reason |
+| --- | --- | --- | --- |
+| [#1281](https://github.com/antirez/ds4/pull/1281) short live prefix versus disk | `296a5123d45b7a17a34a2d9eadd6c9cfcf4c58a2` | **Deferred — first candidate only if the trigger is reproduced.** | Reviewed diff. A complete short live token prefix can prevent lookup of a materially longer disk checkpoint. The shared server path reaches Qwen and complements #1200, but ordinary unrelated subagent histories already miss the live tier and look on disk. Author's 32.6 → 11.7 s example uses V4.1, not Qwen. Require attribution to this exact reuse decision, valid matching #1200 checkpoint selection, edited-history protection and lower total save/load/replay wall on the current Q4 configuration before adoption. |
+| [#1280](https://github.com/antirez/ds4/pull/1280) segment long reads for periodic saves | `caad877de0780da5c4a8de8ad650d4a4ec8bae93` | **Out of scope for the current interval; do not cherry-pick for speed.** | Published policy activates at steps ≥16,384; the launcher requests 10,000 (effective 10,240). Author's V4.1 SSD example costs 85.2 → 108.1 s to add intermediate crash checkpoints. This is an explicit safety/write-versus-read-speed tradeoff, not a Qwen prefill gain. |
+| [#1286](https://github.com/antirez/ds4/pull/1286) Q8_0 small-row load reuse | `ecfa7a1e060ef643de055a4a6ed79a6de96cdc41` | **Out of scope for the current Qwen graph.** | Reviewed host diff/call sites. Changes `ds4_gpu_matmul_q8_0_decode_rows_exact_tensor`; Qwen dense projections use `ds4_gpu_qwen4_matmul_q8_0_tensor` and separate batch paths. Published V4.1/DSpark gains are not Qwen gains. Porting the idea would be a new implementation requiring independent qualification. |
+| [#1290](https://github.com/antirez/ds4/pull/1290) F16 small-row load reuse | `14de426156dd094303bda58ad96ad8e34d432d2f` | **Out of scope for the current Qwen graph.** | Reviewed host diff/call sites. Changes the V4.1 exact-row projection and DSpark grouped output path; Qwen uses `ds4_gpu_matmul_f16_tensor`, not that new dispatcher. Its published 2.7–3.4% DSpark gains do not forecast a benefit here. |
+| [#1296](https://github.com/antirez/ds4/pull/1296) blank reasoning normalization | `a087703e3020b38d39923c70da2f6de402dc8983` | **Deferred — client/API-specific.** | Reviewed diff. Normalizes blank `reasoning_content` in Chat Completions message parsing; relevant when a client pads empty reasoning with whitespace. The new renderer regression is DeepSeek-only, and the author reports an unrelated existing NaN test failure. Require the actual client trigger and Qwen rendering/reuse checks; no demonstrated benefit for the normal Responses path. |
+| [#1251](https://github.com/antirez/ds4/pull/1251) incremental Qwen tool arguments | `c98b4446c45121ab75ac72c6057c76df3a9f57d5` | **Out of scope for Responses throughput; conditional Chat Completions UX feature.** | Reviewed routing/diff. Extends the OpenAI Chat streaming translator; Responses has a separate translator. Can reduce buffering/client idle time for long tool arguments but does not make inference or prefill faster. Final multiple-call/value fixes have model-free coverage; published live runs predate those last fixes. |
+| [#1059](https://github.com/antirez/ds4/pull/1059) rendered-token disk lookup | `0e4d448b1fd258b100a4ae2d9e9a1b6f108bb968` | **Out of scope for the current Responses path.** | Reviewed diff. Alternative lookup explicitly excludes `API_RESPONSES`. Potentially useful for Chat/Completions source-text marker round trips; its large V4.1 restart savings are not evidence for the current Qwen Responses configuration. |
+| [#1278](https://github.com/antirez/ds4/pull/1278) persistent vision embeddings | `deb67646769e337cfc925e161b3b318bdae25cd1` | **Deferred — broad stacked feature, not a focused cherry-pick.** | Reviewed description/file list and server cache hunks. Includes #1276/#1277 vision-budget/media work. Published timings use V4.1 SSD image batching, not Qwen. A cache-only extraction would need encoder/model-identity validation and Qwen image-reuse evidence; no such port or new test was made. |
+| [#1228](https://github.com/antirez/ds4/pull/1228) bounded cold prefixes | `659889d68ed1e1d3cb8af272dbd0ecf435603817` | **Out of scope for the current cold-limit configuration.** | Description/launcher review. Helps when an otherwise eligible prompt exceeds the cold-save cap. The current launcher sets that cap to the context length, so the reported low-cap trigger is not established here. Do not count the author's separate Qwen 28,672-token reuse result as an incremental gain on this setup. |
+
+### What #1281 would mean for main/subagent switching
+
+One model/server with one session is necessary for this particular live-slot
+interaction, but does not by itself reproduce the bug. The resumed main prompt
+must start with the **entire** short live token sequence, not merely share the
+system/tools prefix with the subagent. The PR checks the `REUSE_MEMORY_TOKEN`
+tier and yields only when disk coverage exceeds the live match by more than
+`min_tokens`. Ordinary short suffix continuations avoid the extra lookup.
+
+If the subagent used different task/history text, that complete-token-prefix
+condition normally fails. The existing live-miss path already checks disk, so
+#1281 adds no benefit to that ordinary return. #1200 still helps by placing a
+reusable main-conversation checkpoint; #1169 and #1175 preserve identity and
+validate history. #1281 would help the narrower case where a valid longer disk
+checkpoint is hidden by a complete but short live prefix. Its additional rewind
+preservation change is GLM-specific.
+
+### StarForge survey
+
+`Chida82/sf-q3-8flash` has only upstream syncs/documentation since the October 9
+campaign, through head `4b175d518648207e890e9d090001fc94dcd43713` (October 12).
+Its sole open PR, [#1](https://github.com/Chida82/sf-q3-8flash/pull/1), head
+`b36f85479d8aad6d77cba35cd26f7c3584856cd3`, targets M4 device gates: **Out of scope** on M5 Max.
+The parent `Chida82/StarForge` additions through
+`c8e095ffdb08be54d3beed5cde485645f56e937f` (October 29) concern orchestration/parity-check
+workflow scripts, not new Qwen inference kernels. No additional StarForge
+cherry-pick is recommended from this survey.
 
 ## 4. Classified out of scope
 
@@ -204,9 +310,9 @@ Next applicability is stated where a fix still reaches a Qwen session.
 - GLM serving path (real gains, but a different model family than the working
   baseline): #1174 (Q2 SSD streaming), #1177 (prefill router on tensor units),
   #1192 (top-k block sort), #1160, #1152.
-- Correctness that does reach Qwen3.8 Flash Next: #1221 (`REUSE_MEMORY_TEXT` dead for
-  vision conversations — adopted `9807bd3`), #1244 (session leak on `/ctx` — measured,
-  not reproducible here, rejected for this baseline), #1226 (invalid UTF-8 → U+FFFD in
+- Correctness that does reach Qwen3.8 Flash Next: #1221 (vision memory-text reuse —
+  rejected and removed; §1b), #1244 (proposed `/ctx` leak fix — rejected, no sustained
+  growth observed in the tested short-prompt workload; §1b), #1226 (invalid UTF-8 → U+FFFD in
   server JSON), #1245 (256 images per request), #1197 (WebP via ImageIO), #1153
   (image-prefix snapshot), #1145 (duplicate tensor names).
 - Correctness on other model families or tooling only: #1230 (nearest_int overflow),
@@ -226,13 +332,18 @@ not re-reviewed here and must not be assumed rejected.
 
 ## 5. Maintenance
 
-- Re-check status at the start of each upstream-PR session; a PR that was
-  "Recommend" may have merged, and a merged PR moves to "Adopted" without
-  further work here.
-- Keep one row per PR. Change the status and append the reason for a reversal
-  instead of deleting history.
+- Re-check upstream status and head at the start of a requested PR session.
+  Upstream merging alone does not mean locally Adopted: record adoption only
+  when the accepted change is actually retained in this baseline.
+- Keep one canonical decision per PR (revision-pinned in §1b for this evaluation).
+  Survey summaries must agree with it. Preserve prior adoption hashes as history
+  when a decision is reversed; do not present them as upstream revisions.
+- Record the full upstream PR-head SHA when evaluating a candidate. A changed SHA
+  may justify a new evaluation if requested; never silently reuse the old verdict
+  for changed code or automatically reopen an unchanged rejected revision.
 - Anything that shows a logits change, a re-quantization, a reduced cache
   guarantee or a greedy-continuation divergence is not "no quality compromise";
   it moves to Rejected or Deferred with the measurement cited.
-- A PR whose idea is already in a local branch is Adopted even while the
-  upstream PR stays open.
+- A PR whose idea is retained in the working source is Adopted even while the
+  upstream PR stays open. A historical commit whose changes were removed is not
+  an adoption.
