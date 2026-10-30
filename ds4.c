@@ -76180,22 +76180,9 @@ static int ds4_session_qwen4_spec_cycle(ds4_session *s, int first_token, float t
         if (D && qwen4_graph_ensure_lk(g)) {
             return ds4_session_qwen4_lk_cycle(s, first_token, lk, D, depth, false, agree, accepted, err, errlen);
         }
-        /* MTP blocks of two or three drafts: the next draft chained from the
-         * ones before it, verified like a lookup block */
-        const uint32_t n = n_mtp;
-        if (n >= 2u && n <= max && s->glm_mtp_have && s->glm_mtp_parent == first_token && qwen4_graph_ensure_lk(g)) {
-            const ds4_model *m = &s->engine->model;
-            const ds4_weights *w = &s->engine->weights;
-            int drafts[3];
-            uint32_t nd = 0;
-            drafts[nd++] = s->glm_mtp_draft;
-            if (s->glm_mtp_have2) drafts[nd++] = s->glm_mtp_draft2;
-            while (nd < n && g->pos + nd < g->ctx_cap &&
-                   qwen4_graph_mtp_chain_step(g, m, w, drafts[nd - 1u], g->pos + nd - 1u, &drafts[nd])) nd++;
-            if (nd >= 2u) {
-                return ds4_session_qwen4_lk_cycle(s, first_token, drafts, nd, 2, true, 0u, accepted, err, errlen);
-            }
-        }
+        /* No lookup block: the ordinary MTP cycle, whose fused verify is
+         * cheaper than a snapshotting lookup block of MTP drafts. */
+        (void)n_mtp;
     }
     return ds4_session_qwen4_mtp_cycle(s, first_token, temperature, top_k, top_p, min_p, rng,
                                        exact_sampling, accepted, accepted_cap, err, errlen);
