@@ -194,7 +194,7 @@ claimed prefill/decode gain read in full.
 
 | PR | Author | Claim | Status | Evidence and reason |
 | --- | --- | --- | --- | --- |
-| [#1238](https://github.com/antirez/ds4/pull/1238) Qwen Metal decode bundle | paradise-runner | +10–17% decode (Q2), bit-exact | Rejected | Reviewed. Its PLE n-gram overlap is the same idea as #1154, which is already local; author's own sweep shows prefill −4…−7% above 14k; Q4 unmeasured. No part is unclaimed on our baseline. |
+| [#1238](https://github.com/antirez/ds4/pull/1238) Qwen Metal decode bundle | paradise-runner | +10–17% decode (Q2), bit-exact | Rejected | Reviewed; whole-bundle rejection retained. Author reports Q2 decode +10–17%, but prefill −4…−7% above 14k and Q4 is unmeasured. Source correction (30 October): its within-forward PLE overlap is distinct from #1154 next-chunk prefill prefetch. Decode overlap and quant-independent attention changes are possible component donors, not accepted patches; see §3c. |
 | [#1241](https://github.com/antirez/ds4/pull/1241) ragged prefill tail batching | emilianbold | +7–14% prefill t/s (M5 Max) | Deferred | Reviewed. Real gain, but it changes compressed-KV arithmetic for ragged tails: greedy flips on 2 of 5 test prompts. Needs the long-context and tool-call quality gates before it can be called "no quality compromise". V4 compressor path, not Qwen. |
 | [#1204](https://github.com/antirez/ds4/pull/1204) V4.1 shared-experts fusion (Metal) | yijunyu | 3.2 ms → 2.1 ms per 40 layers in kernel timing (≈1 ms/token) | Recommend | Reviewed. Fused gate/up/SwiGLU keeps the A/BF16 rounding points and is bit-exact against the unfused sequence; `DS4_METAL_DISABLE_V41_SHARED_FUSION` is a diagnostic switch, not a semantic variant. Decode-only; author could not measure end-to-end on resident hardware. Not measurable locally: no resident V4.1 GGUF. |
 | [#1236](https://github.com/antirez/ds4/pull/1236) V4.1 SSD medium appends in one sweep | nomishbhardwaj | Prefill 33 s → 16–24 s on streamed appends | Recommend | Reviewed. Same 2048-row arithmetic partitions, only one expert sweep; M5 Max state-equality runs across 127…49153-token appends. Directly affects the SSD-streaming path this repo treats as a first-class target. Verification needs the V4.1 IQ2_XXS SSD model, which is not on this machine. |
@@ -294,6 +294,39 @@ The parent `Chida82/StarForge` additions through
 `c8e095ffdb08be54d3beed5cde485645f56e937f` (October 29) concern orchestration/parity-check
 workflow scripts, not new Qwen inference kernels. No additional StarForge
 cherry-pick is recommended from this survey.
+
+## 3c. Generation follow-up — 30 October 2026
+
+The completed campaign prioritized prefill and avoiding replay. E8 collected
+MTP cost/correctness evidence but retained no decode optimization. This is a
+source-level generation review only, not a new benchmark or an automatic
+repair/retest queue for unchanged rejected bundles.
+
+| Donor | Current head checked | Generation disposition |
+| --- | --- | --- |
+| [#1238](https://github.com/antirez/ds4/pull/1238) | `694620956b8160b443b4a354953affe319aa770d` | Whole bundle stays rejected: Q2-only speed evidence and a long-prefill regression. Its decode-stage PLE overlap and attention occupancy/merge changes are plausible separately scoped Q4 experiments. IQ2_XXS/Q2_K tuning does not describe the Q4_K/MXFP4 model. No isolated component gain is established. |
+| [#1062](https://github.com/antirez/ds4/pull/1062) | `1ab00b54b895b94f8dda6e2396c33d08150d546e` | Whole bundle remains declined. Existing batching is already baseline; only genuinely missing single-session predictor priming/chained-submission mechanisms are possible donors. Charge added prefill/restore cost to complete request latency and preserve the chosen non-exact MTP policy. |
+| [#1179](https://github.com/antirez/ds4/pull/1179) | `79c914cd434cf8495155ae43a3e1ab0119268a0e` | Still draft/WIP; no whole-bundle adoption. Exact verifier geometry and full-vocabulary serial/verifier oracles are useful correctness references before changing MTP arithmetic or predictor state. E8's historical serial/verifier mismatch needs an explicit reference decision before such changes. |
+| [#1185](https://github.com/antirez/ds4/pull/1185) | `777f4e30624e2e78a1430b3255ff9a6a081df1b5` | Out of scope for production opportunistic MTP: the proposal changes exact sampling, with opportunistic decoding unchanged. Its published mixed Q8/Q4 model also differs from the resident Q4_K/MXFP4 setup. |
+
+The earlier classification incorrectly equated #1238 PLE overlap with #1154.
+#1154 reads the **next prefill chunk** on a worker while the current chunk runs.
+#1238 instead submits GPU layers before the PLE layer, then performs the PLE
+read while those layers execute. The current source gathers PLE before the
+forward GPU work; that decode opportunity is not already supplied by #1154.
+An extraction must preserve the existing prefill worker path, PLE history,
+MTP snapshot/rollback state and error handling. Rejecting the complete donor
+bundle does not establish that every individual idea is already implemented.
+
+Recommended order if a generation experiment is authorized: obtain a balanced
+plain/non-exact-MTP control at representative coding contexts; test decode-only
+PLE overlap in isolation; then inspect Q4-relevant attention tuning. Require
+full-logit/state old-versus-new comparisons, MTP restore/continuation coverage,
+and no prefill regression. These preserve the current baseline reference;
+new verifier arithmetic/predictor policies require the separate E8 correctness
+decision. CPU embedding gather alone was negligible in E8 and is not the first
+target. No Q4 speed percentage is forecast from the Q2 bundle or unlike donor
+measurements.
 
 ## 4. Classified out of scope
 
