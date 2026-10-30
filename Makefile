@@ -1323,12 +1323,6 @@ tests/test_session_state.o: tests/test_session_state.c ds4.c ds4.h ds4_gpu.h ds4
 tests/test_session_state: tests/test_session_state.o $(filter-out ds4_cpu.o,$(CPU_CORE_OBJS))
 	$(CC) $(CFLAGS) -o $@ $^ $(LDLIBS)
 
-tests/test_tokenizer.o: tests/test_tokenizer.c ds4.c ds4.h ds4_gpu.h ds4_image.h ds4_tp.h
-	$(CC) $(CFLAGS) -Wno-unused-function -DDS4_NO_GPU -I. -c -o $@ $<
-
-tests/test_tokenizer: tests/test_tokenizer.o $(filter-out ds4_cpu.o,$(CPU_CORE_OBJS))
-	$(CC) $(CFLAGS) -o $@ $^ $(LDLIBS)
-
 tests/test_session_state_gpu.o: tests/test_session_state.c ds4.c ds4.h ds4_gpu.h ds4_image.h ds4_tp.h
 	$(CC) $(CFLAGS) -Wno-unused-function -I. -c -o $@ $<
 
@@ -1374,9 +1368,8 @@ tests/test_tp_tcp: tests/test_tp_tcp.o $(filter-out ds4_tp.o,$(CPU_CORE_OBJS))
 	$(CC) $(CFLAGS) -o $@ $^ $(LDLIBS)
 
 .PHONY: test-session-state
-test-session-state: tests/test_session_state tests/test_tokenizer tests/test_tp_commands tests/test_tp_rdma tests/test_tp_tcp
+test-session-state: tests/test_session_state tests/test_tp_commands tests/test_tp_rdma tests/test_tp_tcp
 	./tests/test_session_state
-	./tests/test_tokenizer
 	./tests/test_tp_commands
 	./tests/test_tp_rdma
 	./tests/test_tp_tcp
@@ -1461,7 +1454,7 @@ tests/test_prompt_prefix: tests/test_prompt_prefix.o ds4_prompt_prefix.o
 	$(CC) $(CFLAGS) -o $@ $^
 
 .PHONY: test-frontends
-test-frontends: ds4_test ds4_agent_test test-web-recovery test-qwen-tool-disk-key
+test-frontends: ds4_test ds4_agent_test test-web-recovery
 	./ds4_test --server
 	./ds4_agent_test
 
@@ -1498,16 +1491,7 @@ test-web-recovery: tests/test_web_recovery
 tests/test_web_recovery: tests/test_web_recovery.c ds4_web.c ds4_web.h
 	$(CC) $(CFLAGS) -Wno-unused-function -o $@ tests/test_web_recovery.c
 
-.PHONY: test-qwen-tool-disk-key
-test-qwen-tool-disk-key: tests/test_qwen_tool_disk_key
-	./tests/test_qwen_tool_disk_key
-
-# Model-free server/storage regression; unused inference code is discarded.
-tests/test_qwen_tool_disk_key: tests/test_qwen_tool_disk_key.c ds4_server.c ds4.h ds4_tool_text.h ds4_kvstore.c ds4_kvstore.h rax.c rax.h rax_malloc.h \
-	ds4_distributed.h ds4_gpu_args.h ds4_gpu_mgpu.h ds4_help.h ds4_tp.h ds4_ssd.h
-	$(CC) -O2 -Wall -Wextra -Wno-unused-function -std=c99 -D_GNU_SOURCE -DDS4_NO_GPU -ffunction-sections -fdata-sections -o $@ tests/test_qwen_tool_disk_key.c ds4_kvstore.c rax.c -Wl,$(if $(filter Darwin,$(UNAME_S)),-dead_strip,--gc-sections) -lm -pthread
-
-test: ds4_test ds4_agent_test ds4-eval q4k-dot-test mxfp4-dot-test test-session-state test-linux-memory test-engram test-web-recovery test-qwen-tool-disk-key \
+test: ds4_test ds4_agent_test ds4-eval q4k-dot-test mxfp4-dot-test test-session-state test-linux-memory test-engram test-web-recovery \
 	tests/test_layer_pack tests/test_engine_mgpu_placement tests/test_gpu_args \
 	tests/test_deepseek4_vision_image tests/test_image_decode tests/test_prompt_prefix $(SAMPLING_TEST) test-kvstore-near-tail ds4 ds4-server ds4-bench ds4-agent
 	./ds4-eval --validate-cases
@@ -1570,7 +1554,7 @@ test-quality-api: tests/test_quality_api.c gguf-tools/quality-testing/score_offi
 ds4.o ds4_cpu.o ds4_agent.o ds4_agent_cpu.o ds4_server.o ds4_server_cpu.o \
 ds4_test.o ds4_agent_test.o \
 ds4_cpu_test_hooks.o ds4_cuda_test_hooks.o tests/test_session_state.o \
-tests/test_session_state_gpu.o tests/test_tokenizer.o: ds4_tool_text.h
+tests/test_session_state_gpu.o: ds4_tool_text.h
 
 clean:
 	rm -f tests/test_mmvq_cuda tests/test_mmvq_rocm
@@ -1584,7 +1568,6 @@ clean:
 	rm -f tests/test_qwen4_resident_arithmetic
 	rm -f tests/test_qwen4_ple_prefetch
 	rm -f tests/test_web_recovery
-	rm -f tests/test_qwen_tool_disk_key
 	rm -f tests/test_metal_ssd_experts
 	rm -f tests/test_metal_ssd_reuse
 	rm -f tests/test_metal_command_memory
@@ -1634,7 +1617,7 @@ clean:
 	rm -f tests/test_glm_attention tests/test_glm_attention_rocm tests/test_cuda_tokentile
 	rm -f tests/test_ssd_cache tests/test_engram
 	rm -f tests/test_metal_device_policy
-	rm -f tests/test_session_state tests/test_session_state_gpu tests/test_tokenizer tests/test_tp_commands
+	rm -f tests/test_session_state tests/test_session_state_gpu tests/test_tp_commands
 	rm -f tests/test_deepseek_indexer
 	rm -f tests/test_tp_rdma tests/test_tp_link tests/test_tp_tcp tests/test_cuda_tp_link
 	rm -f tests/test_metal_tp_spec

@@ -367,7 +367,6 @@ int ds4_engine_metal_graph_prompt_test(ds4_engine *e, const ds4_tokens *prompt, 
 void ds4_tokens_push(ds4_tokens *tv, int token);
 void ds4_tokens_free(ds4_tokens *tv);
 void ds4_tokens_copy(ds4_tokens *dst, const ds4_tokens *src);
-void ds4_tokens_append(ds4_tokens *dst, const ds4_tokens *src);
 bool ds4_tokens_starts_with(const ds4_tokens *tokens, const ds4_tokens *prefix);
 
 void ds4_tokenize_text(ds4_engine *e, const char *text, ds4_tokens *out);
@@ -384,9 +383,6 @@ void ds4_chat_append_think_prefix(ds4_engine *e, ds4_tokens *tokens, ds4_think_m
 void ds4_chat_append_message(ds4_engine *e, ds4_tokens *tokens, const char *role, const char *content);
 void ds4_chat_append_assistant_prefix(ds4_engine *e, ds4_tokens *tokens, ds4_think_mode think_mode);
 
-/* Decoded bytes of one token, owned by the engine and valid until it closes;
- * not NUL-terminated.  ds4_token_text returns a malloc'd, terminated copy. */
-const char *ds4_token_bytes(ds4_engine *e, int token, size_t *len);
 char *ds4_token_text(ds4_engine *e, int token, size_t *len);
 int ds4_token_eos(ds4_engine *e);
 bool ds4_token_is_stop(ds4_engine *e, int token);
@@ -479,15 +475,6 @@ bool ds4_session_rebase_vision_state(const ds4_session *s,
 /* True while a session contains, or is actively syncing, image-conditioned
  * state. Such state must not be written to the text-keyed disk KV cache. */
 bool ds4_session_has_vision_state(const ds4_session *s);
-/* Number of images recorded in the live checkpoint (0 if none, or the
- * checkpoint is invalid). */
-size_t ds4_session_checkpoint_image_count(const ds4_session *s);
-/* Token span of the i-th checkpoint image (0 <= i < count). Returns false
- * (leaving the out-params untouched) if i is out of range or the checkpoint
- * is invalid. */
-bool ds4_session_checkpoint_image_span(const ds4_session *s, size_t i,
-                                       uint32_t *token_start,
-                                       uint32_t *token_count);
 bool ds4_session_rewrite_requires_rebuild(int live_len, int canonical_len, int common);
 ds4_session_rewrite_result ds4_session_rewrite_from_common(
         ds4_session *s, const ds4_tokens *prompt, int common,

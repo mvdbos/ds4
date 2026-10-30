@@ -46,7 +46,6 @@
 /tests/test_cuda_dspark_moe
 /tests/test_session_state
 /tests/test_session_state_gpu
-/tests/test_tokenizer
 /tests/test_tp_commands
 /tests/test_tp_rdma
 /tests/test_tp_tcp
@@ -109,7 +108,6 @@
 /tests/test_qwen4_mtp_prefill
 /tests/test_qwen4_mtp_policy
 /tests/test_qwen4_ple_prefetch
-/tests/test_qwen_tool_disk_key
 /tests/test_deepseek41_graph
 /tests/test_v41_indexer_score
 /tests/test_deepseek41_prefill

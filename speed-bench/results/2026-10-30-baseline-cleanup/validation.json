@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-30",
+  "branch": "local-changes",
+  "parent_before_cleanup": "686fc579adbbfa642ef79eaf921be456c1302b66",
+  "restored_source_baseline": "cea942aaae6d891d48d43e81beb6c0a2eaa3e966",
+  "removed_adoptions": {
+    "1216": "68bd18a",
+    "1219": "fdcf010",
+    "1212": "00f092e",
+    "1221": "9807bd3",
+    "dependent_fixture_repair": "7ffccbb"
+  },
+  "validation": [
+    {
+      "command": "make -B -j8 cpu",
+      "exit_code": 0,
+      "scope": "CPU compilation only; no CPU inference"
+    },
+    {
+      "command": "make -B -j8 all test-frontends test-kvstore-near-tail test-ssd-cache test-qwen4-ngrams tests/test_session_state",
+      "exit_code": 0,
+      "scope": "Production Metal build; model-free server/agent/web, store, SSD-cache and n-gram tests"
+    },
+    {
+      "command": "./tests/test_session_state",
+      "exit_code": 0,
+      "scope": "Model-free state tests"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "scope": "Pending cleanup whitespace check"
+    }
+  ],
+  "source_identity": {
+    ".gitignore": "964b98e2e7d0761b7d6df645a8a30d5a99d59cbfffe23b7e81e1f148e8a21b3b",
+    "Makefile": "52c139582f142c7be75fc1c28c3b032a830fdf28823ebf2b09caf3806d339ba4",
+    "ds4.c": "a12435b714cceb1dce879dcc523a9ae20cf83e96a5ee0570368b983873b08bdd",
+    "ds4.h": "144d881b1e3a1407011e92a1b48b75865af9314f3b8b93fb36499a37c5a9cf1f",
+    "ds4_kvstore.c": "ea5eac1e001709d9c02ab0a12d174b6e8aa8469738e94f471b8a45816fb874e9",
+    "ds4_server.c": "eea9a5eb0d93a1a5b3e180c6058bb1a56d705fa62e6b392df7e9e67b667a875f",
+    "tests/test_kvstore_near_tail.c": "a6abb59d2f31e47073b01cc49f1da8ceca6f04b75eeb8c8e777a8d139c51788b",
+    "tests/test_session_state.c": "18b368b4671a218f7a580bcd54dc680fd1c06c3b356481234d9d867bf90b0783",
+    "tests/test_qwen_tool_disk_key.c": null,
+    "tests/test_tokenizer.c": null,
+    "tests/tokenizer_vocab.py": null
+  },
+  "production_binary_sha256": "90f1a8a4f7acc59b9ca7c0b46e941d9bc4b77e00535ed4dcb859bf3ba8258d42",
+  "limits": "Exact source/build/test rollback to the previously retained baseline. No new full-model speed sweep, model-quality campaign, external CUDA or distributed hardware run. Expected malformed n-gram fixture messages are negative-test coverage."
+}
