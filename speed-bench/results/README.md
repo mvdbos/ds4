@@ -13,6 +13,11 @@ the decisions, qualifications and measured gains.
 | E6: GDN/NSG | [Attribution](2026-10-09-qwen38-e6/analysis/all.md), [NSG screen](2026-10-09-qwen38-e6/analysis/nsg-screen.md) |
 | E7: prompt checkpoints | [Balanced timing block](2026-10-09-qwen38-e7/analysis/release-abba.md), [structured timings](2026-10-09-qwen38-e7/analysis/release-abba.json), [qualification](2026-10-09-qwen38-e7/near-tail/qualification.md), [accepted patch audit](2026-10-09-qwen38-e7/accepted-patch-audit.json) |
 | E8: decode/MTP | [Baseline oracle](2026-10-09-qwen38-e8/analysis/oracle-code16.md), [sampled costs](2026-10-09-qwen38-e8/analysis/default-sampled-costs.md) |
+| 30 October decode baseline | [Plain/MTP control and per-token timing](2026-10-30-qwen38-decode-baseline/README.md), [measurement script](2026-10-30-qwen38-decode-baseline/measure-decode.sh); plan in [QWEN38_DECODE_IMPROVEMENTS.md](../../docs/QWEN38_DECODE_IMPROVEMENTS.md) |
+| 30 October A2 gate (decode PLE overlap) | [Exactness and timing](2026-10-30-qwen38-decode-a2/README.md) |
+| 30 October C1 (Q8_0 mixers, dropped) | [Quality and speed](2026-10-30-qwen38-decode-c1/README.md) |
+| 30 October B0/B1 (prompt lookup) | [Offline sizing and model runs](2026-10-30-qwen38-lookup-b0/README.md) |
+| 30 October A1 gate (#1238 exact subset) | [Exactness and ABBA timing](2026-10-30-qwen38-decode-a1/README.md), [gate script](2026-10-30-qwen38-decode-a1/gate.sh), [analysis](2026-10-30-qwen38-decode-a1/analysis.txt) |
 
 [archive-manifest.json](archive-manifest.json) lists every archived result with
 its size and SHA-256. Verify the selected original bytes with:

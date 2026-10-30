@@ -246,6 +246,11 @@ The [9 October prefill-first optimization plan](QWEN38_PREFILL_OPTIMIZATION_PLAN
 reviews StarForge, Strata, and open DS4 PRs against the patched local baseline,
 with ordered experiments, correctness gates, and a starting workflow.
 
+The [30 October decode plan](QWEN38_DECODE_IMPROVEMENTS.md) compares Kapitsa,
+Splash, mlx-serve and the ds4 forks for generation, records a plain/MTP decode
+baseline and per-token cost breakdown, and orders the approved decode
+experiments with their quality impact and gates.
+
 ## DGX Spark performance
 
 Measured on a single Spark with resident weights and disk-only n-grams:

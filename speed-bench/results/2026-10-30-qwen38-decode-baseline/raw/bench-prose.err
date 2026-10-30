@@ -1,0 +1,15 @@
+ds4: Qwen BF16 n-grams: 95.37 GiB, disk reads only
+ds4: Metal device Apple M5 Max, 128.00 GiB RAM
+ds4: Metal 4 tensor API enabled for Tensor kernels
+ds4: drift-patch flags hc_stable=on norm_unify=on kv_raw_f32=off rope_exp2_log2=off math_safe=off tensor_matmul=on
+ds4: Metal model views created in 2.208 ms, residency requested in 410.723 ms, warmup 4.492 ms (mapped 71400.44 MiB from offset 10.51 MiB)
+ds4: Metal mapped mmaped model as 1 overlapping shared buffers
+ds4: metal backend initialized for graph diagnostics
+ds4: memory: KV 0.52 GiB (raw 0.41 + compressed 0.12) + buffers 7.49 GiB + resident model 69.73 GiB = 77.75 GiB planned
+ds4: memory detail: ctx=16513 prefill_cap=8192 raw_kv_rows=16513 compressed_kv_rows=4129 backend=metal
+ds4-bench: context buffers 8212.17 MiB (ctx=16513, backend=metal, prefill_chunk=8192, raw_kv_rows=16513, compressed_kv_rows=4129)
+ds4: Qwen3.8 forward(T=1) avg ms: stage 4.437 encode 0.538 gpu 42.026 read 0.044
+ds4: Qwen3.8 forward(T=1) avg ms: stage 0.266 encode 0.473 gpu 17.490 read 0.043
+ds4: Qwen3.8 forward(T=1) avg ms: stage 17.421 encode 0.544 gpu 185.713 read 0.043
+ds4: Qwen3.8 forward(T=1) avg ms: stage 0.274 encode 0.474 gpu 17.692 read 0.042
+ds4: Qwen3.8 forward(T=1) avg ms: stage 0.303 encode 0.556 gpu 17.671 read 0.038

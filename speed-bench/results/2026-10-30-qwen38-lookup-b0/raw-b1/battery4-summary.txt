@@ -1,0 +1,24 @@
+[14:25:58] == B1v2: correctness
+[14:26:46] b1-verify-exact                    rc=0      48s
+[14:26:58] b1-mtp_limits                      rc=0      12s
+[14:27:09] b1-ds4_test                        rc=0      11s
+[14:27:15] b1-ngram_state                     rc=0       6s
+[14:27:15] == B1v2: plain-oracle exactness
+[14:27:42] b1-plain-code-rows                 rc=0      27s
+[14:28:08] b1-mtp-code-oracle                 rc=0      26s
+[14:28:08] == B1v2: balanced speed block
+[14:28:35] s1-a1-code                         rc=0      27s
+[14:28:55] s1-a1-rewrite                      rc=0      20s
+[14:29:21] s2-b1-code                         rc=0      26s
+[14:29:40] s2-b1-rewrite                      rc=0      19s
+[14:30:06] s3-b1-code                         rc=0      26s
+[14:30:25] s3-b1-rewrite                      rc=0      19s
+[14:30:51] s4-a1-code                         rc=0      26s
+[14:31:12] s4-a1-rewrite                      rc=0      21s
+[14:31:38] s5-b1-code                         rc=0      26s
+[14:31:57] s5-b1-rewrite                      rc=0      19s
+[14:32:22] s6-a1-code                         rc=0      25s
+[14:32:43] s6-a1-rewrite                      rc=0      21s
+[14:32:43] == battery done
+[14:32:43] restarting the managed server
+[14:32:43] restart rc=0

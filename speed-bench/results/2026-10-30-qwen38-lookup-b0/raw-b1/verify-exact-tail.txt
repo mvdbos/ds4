@@ -1,0 +1,3 @@
+prompt 3 depth 2: 64 cycles, 64 drafts accepted, 0 cycles with differing logits (first at +-1, worst |diff| 0)
+prompt 3 depth 3: 50 cycles, 78 drafts accepted, 0 cycles with differing logits (first at +-1, worst |diff| 0)
+OK

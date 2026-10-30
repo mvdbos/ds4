@@ -328,6 +328,19 @@ decision. CPU embedding gather alone was negligible in E8 and is not the first
 target. No Q4 speed percentage is forecast from the Q2 bundle or unlike donor
 measurements.
 
+## 3d. Approved decode experiments — 30 October 2026
+
+The generation follow-up above became an approved plan with a measured
+control; see [QWEN38_DECODE_IMPROVEMENTS.md](QWEN38_DECODE_IMPROVEMENTS.md).
+Nothing here is adopted: each component needs its own gates and measurement.
+
+| Donor | Head | Decision |
+| --- | --- | --- |
+| [#1238](https://github.com/antirez/ds4/pull/1238) | `694620956b8160b443b4a354953affe319aa770d` | Whole bundle still rejected. Approved component experiments: A1 (`b440c3c2`, `6b7cb446`, `9000fb74`, `0f12ea45`, `6605c3ce`, `f768d146`, `b5aedb9b`; `4ed25e4f` only if it changes the Q4 dispatch) and A2 (hand port of `d2ae13ea` plus the `69462095` rollback, preserving #1154). Eleven of the thirteen commits cherry-pick cleanly onto `f28e31e` and build without warnings; the two PLE commits conflict with #1154. **A1 measured (branch `qwen-decode-a1`, `e0684e1`):** byte-identical full-vocabulary decode rows, MTP tokens/cycles and prefill logits; plain decode +5.7…+7.3%, MTP +4.0%, prefill unchanged ([evidence](../speed-bench/results/2026-10-30-qwen38-decode-a1/README.md)). The model-backed suite then passed; A2 (hand port, `2ca1b67`) is byte-identical and adds +2.6% plain, +2.9% MTP. **Adopted (A1+A2)** on `local-changes` at `2ca1b67`, 30 October ([plan §6](QWEN38_DECODE_IMPROVEMENTS.md#6-recommendation)). |
+| [#1179](https://github.com/antirez/ds4/pull/1179) | `79c914cd434cf8495155ae43a3e1ab0119268a0e` | Donor for B1 (prompt-lookup drafting: `bb42a6d9`, `b716e679`, `7e6ab2fc`, `a4d48049`), Measured: exact verify rows (`bb42a6d9`) make greedy MTP equal plain decoding at no MTP cost — recommend; lookup (`7e6ab2fc`) +40…45% on a rewrite but −11…13% on novel text — recommend only gated to tool-call arguments. `a4d48049` not portable without unported #1179 commits. |
+| [#1286](https://github.com/antirez/ds4/pull/1286) | `ecfa7a1e060ef643de055a4a6ed79a6de96cdc41` | Out of scope: changes `ds4_gpu_matmul_q8_0_decode_rows_exact_tensor`, which only V4/V4.1 graphs call. Qwen's `qwen4_gemv_rows` already reads Q8_0 once per four rows. |
+| [#1290](https://github.com/antirez/ds4/pull/1290) | `14de426156dd094303bda58ad96ad8e34d432d2f` | Out of scope: F16 decode rows and batched DSpark draft groups for V4.1 callers; does not reach `qwen4_*`. |
+
 ## 4. Classified out of scope
 
 Grouped so a future survey does not re-read them. All are open; none is a

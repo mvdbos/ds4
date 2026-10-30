@@ -1,0 +1,64 @@
+[12:51:11] == A2: correctness
+[12:51:23] a2-ds4_test                        rc=0      12s
+[12:51:32] a2-ngram_state                     rc=0       9s
+[12:51:37] a2-ple_prefetch                    rc=0       5s
+[12:51:45] a2-mtp_limits                      rc=0       8s
+[12:52:02] a2-checkpoint_replay               rc=0      17s
+[12:52:04] a2-logit_dump                      rc=0       2s
+[12:52:04] == A2: exactness rows
+[12:52:31] rows-a1                            rc=0      27s
+[12:52:58] rows-a2                            rc=0      27s
+[12:52:58] == A2: two ABBA blocks (plain and MTP 16K)
+[12:53:25] a2b1-a1-plain16k                   rc=0      27s
+[12:53:53] a2b1-a1-mtp16k                     rc=0      28s
+[12:54:21] a2b2-a2-plain16k                   rc=0      28s
+[12:54:48] a2b2-a2-mtp16k                     rc=0      27s
+[12:55:15] a2b3-a2-plain16k                   rc=0      27s
+[12:55:42] a2b3-a2-mtp16k                     rc=0      27s
+[12:56:12] a2b4-a1-plain16k                   rc=0      30s
+[12:56:39] a2b4-a1-mtp16k                     rc=0      27s
+[12:57:06] a2b5-a2-plain16k                   rc=0      27s
+[12:57:33] a2b5-a2-mtp16k                     rc=0      27s
+[12:58:01] a2b6-a1-plain16k                   rc=0      28s
+[12:58:28] a2b6-a1-mtp16k                     rc=0      27s
+[12:58:57] a2b7-a1-plain16k                   rc=0      29s
+[12:59:24] a2b7-a1-mtp16k                     rc=0      27s
+[12:59:51] a2b8-a2-plain16k                   rc=0      27s
+[13:00:19] a2b8-a2-mtp16k                     rc=0      28s
+[13:00:19] == B1 sizing: forward time by rows (A1, 1K context, prefill chunks)
+[13:00:38] rows-1                             rc=0      19s
+[13:00:50] rows-2                             rc=0      12s
+[13:01:02] rows-3                             rc=0      12s
+[13:01:13] rows-4                             rc=0      11s
+[13:01:23] rows-5                             rc=0      10s
+[13:01:32] rows-6                             rc=0       9s
+[13:01:41] rows-8                             rc=0       9s
+[13:01:48] rows-9                             rc=0       7s
+[13:01:53] rows-12                            rc=0       5s
+[13:01:59] rows-16                            rc=0       6s
+[13:01:59] == C1: speed, same binary, F16 vs Q8_0 mixers (ABBA)
+[13:02:17] c1b1-f16-bench                     rc=0      18s
+[13:02:45] c1b1-f16-plain16k                  rc=0      28s
+[13:03:11] c1b1-f16-mtp16k                    rc=0      26s
+[13:03:11] c1b2-q8-bench                      rc=1       0s
+[13:03:11] c1b2-q8-plain16k                   rc=1       0s
+[13:03:11] c1b2-q8-mtp16k                     rc=1       0s
+[13:03:11] c1b3-q8-bench                      rc=1       0s
+[13:03:11] c1b3-q8-plain16k                   rc=1       0s
+[13:03:11] c1b3-q8-mtp16k                     rc=1       0s
+[13:03:29] c1b4-f16-bench                     rc=0      18s
+[13:03:57] c1b4-f16-plain16k                  rc=0      28s
+[13:04:24] c1b4-f16-mtp16k                    rc=0      27s
+[13:04:24] c1-q8-oldprefill-bench             rc=1       0s
+[13:04:24] == C1: quality, same binary, F16 vs Q8_0 mixers
+[13:06:31] c1-short-f16                       rc=0     127s
+[13:08:15] c1-long-f16                        rc=0     104s
+[13:09:57] c1-long-cp1-f16                    rc=0     102s
+[13:37:03] c1-replay-f16                      rc=0    1626s
+[13:39:11] c1-short-q8                        rc=0     128s
+[13:40:43] c1-long-q8                         rc=0      92s
+[13:42:17] c1-long-cp1-q8                     rc=0      94s
+[14:09:00] c1-replay-q8                       rc=0    1603s
+[14:09:00] == battery done
+[14:09:00] restarting the managed server
+[14:09:00] restart rc=0
