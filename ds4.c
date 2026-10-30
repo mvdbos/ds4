@@ -76173,6 +76173,28 @@ static int ds4_session_qwen4_mtp_cycle(ds4_session *s, int first_token, float te
     return 1;
 }
 
+/* Whether the output being decoded is inside a tool call: the newest
+ * <tool_call>/</tool_call> among the committed tokens and first_token is an
+ * opening one.  Lookup pays in tool-call arguments, which copy earlier reads;
+ * in reasoning and prose, two thirds of this model's output, it costs more
+ * verify work than it saves.  DS4_QWEN4_LOOKUP=all drafts everywhere. */
+static bool qwen4_inside_tool_call(const ds4_session *s, int first_token) {
+    static int all = -1;
+    if (all < 0) {
+        const char *v = getenv("DS4_QWEN4_LOOKUP");
+        all = v && !strcmp(v, "all");
+    }
+    if (all) return true;
+    const int open = s->engine->vocab.tool_call_start_id, close = s->engine->vocab.tool_call_end_id;
+    if (open < 0 || close < 0 || first_token == close) return false;
+    if (first_token == open) return true;
+    for (int i = s->checkpoint.len - 1; i >= 0; i--) {
+        if (s->checkpoint.v[i] == open) return true;
+        if (s->checkpoint.v[i] == close) return false;
+    }
+    return false;
+}
+
 /* A lookup block when one promises more than the MTP block, else the MTP
  * cycle (greedy and opportunistic sampling; exact sampling keeps MTP). */
 static int ds4_session_qwen4_spec_cycle(ds4_session *s, int first_token, float temperature, int top_k,
@@ -76181,7 +76203,7 @@ static int ds4_session_qwen4_spec_cycle(ds4_session *s, int first_token, float t
                                         char *err, size_t errlen) {
     ds4_qwen4_gpu_graph *g = &s->qwen4_graph;
     if (qwen4_lookup_enabled() && !(exact_sampling && temperature > 0.0f) && !s->engine->tp.active &&
-        g->mtp_R && accepted_cap > 2) {
+        g->mtp_R && accepted_cap > 2 && qwen4_inside_tool_call(s, first_token)) {
         if (qwen4_session_replay_if_stale(s, err, errlen) != 0) return -1;
         uint32_t max = QWEN4_LK_MAX_STRONG, agree = 0;
         if (max + 1u > (uint32_t)accepted_cap) max = (uint32_t)accepted_cap - 1u;
@@ -76210,22 +76232,8 @@ static int ds4_session_qwen4_spec_cycle(ds4_session *s, int first_token, float t
         if (D && qwen4_graph_ensure_lk(g)) {
             return ds4_session_qwen4_lk_cycle(s, first_token, lk, D, depth, false, agree, accepted, err, errlen);
         }
-        /* MTP blocks of two or three drafts: the next draft chained from the
-         * ones before it, verified like a lookup block */
-        const uint32_t n = n_mtp;
-        if (n >= 2u && n <= max && s->glm_mtp_have && s->glm_mtp_parent == first_token && qwen4_graph_ensure_lk(g)) {
-            const ds4_model *m = &s->engine->model;
-            const ds4_weights *w = &s->engine->weights;
-            int drafts[3];
-            uint32_t nd = 0;
-            drafts[nd++] = s->glm_mtp_draft;
-            if (s->glm_mtp_have2) drafts[nd++] = s->glm_mtp_draft2;
-            while (nd < n && g->pos + nd < g->ctx_cap &&
-                   qwen4_graph_mtp_chain_step(g, m, w, drafts[nd - 1u], g->pos + nd - 1u, &drafts[nd])) nd++;
-            if (nd >= 2u) {
-                return ds4_session_qwen4_lk_cycle(s, first_token, drafts, nd, 2, true, 0u, accepted, err, errlen);
-            }
-        }
+        /* No lookup block: the ordinary MTP cycle and its fused verify. */
+        (void)n_mtp;
     }
     return ds4_session_qwen4_mtp_cycle(s, first_token, temperature, top_k, top_p, min_p, rng,
                                        exact_sampling, accepted, accepted_cap, err, errlen);
