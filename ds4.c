@@ -59696,9 +59696,9 @@ static void *qwen4_ple_prefetch_run(void *context) {
     return NULL;
 }
 
-/* host side: embedding rows tiled into R and the PLE n-gram gather */
-static bool qwen4_graph_stage_inputs(ds4_qwen4_gpu_graph *g, const ds4_model *m, const ds4_weights *w,
-                                     const int *tokens, uint32_t T, const float *prefetched_ple) {
+/* host side: embedding rows tiled into R, and their rope positions */
+static bool qwen4_graph_stage_embed(ds4_qwen4_gpu_graph *g, const ds4_model *m, const ds4_weights *w,
+                                    const int *tokens, uint32_t T) {
     const uint32_t E = DS4_N_EMBD, hc = DS4_N_HC, hc_dim = E * hc;
     float *row = g->host_row;
     const ds4_vision_span *spans = g->vis_spans;
@@ -59715,9 +59715,17 @@ static bool qwen4_graph_stage_inputs(ds4_qwen4_gpu_graph *g, const ds4_model *m,
         if (t == 0 && g->snap_after_first) g->snap_mrope_delta = g->mrope_delta;
         if (t == 1u && g->snap_after_second) g->snap2_mrope_delta = g->mrope_delta;
     }
-    if (!ds4_gpu_tensor_write(g->R, 0, row, (uint64_t)T * hc_dim * sizeof(float)) ||
-        !ds4_gpu_tensor_write(g->pos3, (uint64_t)g->pos * 16u, g->host_pos3, (uint64_t)T * 16u))
-        return false;
+    return ds4_gpu_tensor_write(g->R, 0, row, (uint64_t)T * hc_dim * sizeof(float)) &&
+           ds4_gpu_tensor_write(g->pos3, (uint64_t)g->pos * 16u, g->host_pos3, (uint64_t)T * 16u);
+}
+
+/* host side: the PLE n-gram gather, with the history snapshots the verify
+ * rows need.  Only layer DS4_N_PLE_LAYER reads ple_emb, so decode rows stage
+ * it after committing the layers before that one (see the forward). */
+static bool qwen4_graph_stage_ple(ds4_qwen4_gpu_graph *g, const ds4_model *m, const int *tokens, uint32_t T,
+                                  const float *prefetched_ple) {
+    const uint32_t E = DS4_N_EMBD;
+    float *row = g->host_row;
     uint32_t ids[256 * DS4_MAX_PLE_HEADS];
     for (uint32_t t = 0; t < T; t++) {
         qwen4_ple_step(tokens[t], g->ple_prev, ids + (t % 256u) * DS4_N_PLE_HEADS);
@@ -59740,6 +59748,12 @@ static bool qwen4_graph_stage_inputs(ds4_qwen4_gpu_graph *g, const ds4_model *m,
     }
     return ds4_gpu_tensor_write(g->ple_emb, 0, prefetched_ple ? prefetched_ple : row,
                                 (uint64_t)T * E * sizeof(float)) != 0;
+}
+
+static bool qwen4_graph_stage_inputs(ds4_qwen4_gpu_graph *g, const ds4_model *m, const ds4_weights *w,
+                                     const int *tokens, uint32_t T, const float *prefetched_ple) {
+    return qwen4_graph_stage_embed(g, m, w, tokens, T) &&
+           qwen4_graph_stage_ple(g, m, tokens, T, prefetched_ple);
 }
 
 /* Forward T tokens at g->pos..; logits (optional) receive the last token's
@@ -59777,8 +59791,16 @@ static bool qwen4_graph_forward_tokens_impl(ds4_qwen4_gpu_graph *g, const ds4_mo
             flush_layer = (uint32_t)layer;
         }
     }
+    /* Decode and verify rows read their n-gram rows from disk while the GPU
+     * runs the layers before the PLE block, instead of before any GPU work.
+     * Same rows and arithmetic; DS4_QWEN4_NO_PLE_OVERLAP=1 stages them first.
+     * A failed read now leaves those layers' state advanced, which is safe
+     * because every caller invalidates the checkpoint on failure. */
+    const bool ple_overlap = !inputs_staged && T <= 3u && DS4_N_PLE_LAYER > 0u &&
+                             DS4_N_PLE_LAYER < n_trunk && getenv("DS4_QWEN4_NO_PLE_OVERLAP") == NULL;
     const double t0 = timing ? (inputs_staged ? stage_start : now_sec()) : 0.0;
-    if (!inputs_staged && !qwen4_graph_stage_inputs(g, m, w, tokens, T, NULL)) return false;
+    if (!inputs_staged && !(ple_overlap ? qwen4_graph_stage_embed(g, m, w, tokens, T)
+                                        : qwen4_graph_stage_inputs(g, m, w, tokens, T, NULL))) return false;
     const double t1 = timing ? now_sec() : 0.0;
     if (!glm_graph_begin_commands_if_needed()) return false;
     bool ok = true;
@@ -59799,7 +59821,8 @@ static bool qwen4_graph_forward_tokens_impl(ds4_qwen4_gpu_graph *g, const ds4_mo
     for (uint32_t il = 0; il < n_trunk && ok; il++) {
         const ds4_layer_weights *l = &w->layer[il];
         if (ds4_qwen4_layer_is_ple(il)) {
-            ok = qwen4_gemv(g->ple_key, m, l->ple_key, g->ple_emb, T) &&
+            if (ple_overlap) ok = ds4_gpu_flush_commands() != 0 && qwen4_graph_stage_ple(g, m, tokens, T, NULL);
+            ok = ok && qwen4_gemv(g->ple_key, m, l->ple_key, g->ple_emb, T) &&
                  qwen4_gemv(g->ple_val, m, l->ple_value, g->ple_emb, T) &&
                  ds4_gpu_qwen4_ple_gate_tensor(g->ple_gated, g->ple_normed, g->R, g->ple_key, g->ple_val,
                                                m->map, m->size, l->ple_norm_key->abs_offset,
@@ -59852,8 +59875,12 @@ static bool qwen4_graph_forward_tokens_impl(ds4_qwen4_gpu_graph *g, const ds4_mo
         QWEN4_PROF(5);
         /* Submit this prefix while the host encodes the remaining layers.
          * Flush keeps the same ordered queue and retains pending buffers;
-         * end_commands below waits for both batches before inputs are reused. */
-        if (ok && il + 1u == flush_layer) ok = ds4_gpu_flush_commands() != 0;
+         * end_commands below waits for both batches before inputs are reused.
+         * The PLE flush hands the GPU only the layers before the PLE block, so
+         * overlapped rows flush once more to keep it fed while the host
+         * encodes the rest. */
+        if (ok && flush_layer && (il + 1u == flush_layer || (ple_overlap && il + 1u == 2u * flush_layer)))
+            ok = ds4_gpu_flush_commands() != 0;
     }
     if (prof_on) {
         fprintf(stderr, "ds4: Qwen3.8 prefill stage ms/chunk (pos=%u T=%u ok=%d): "
