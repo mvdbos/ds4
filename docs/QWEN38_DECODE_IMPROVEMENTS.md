@@ -14,8 +14,9 @@ recommendation. A1 and A2 are adopted on `local-changes` (fast-forward to
 | --- | --- | --- | ---: | ---: | --- |
 | A1 #1238 exact subset | `qwen-decode-a1` | byte-identical | +5.4…+7.4% | +2.0…+4.0% | adopted |
 | A2 decode PLE overlap | `qwen-decode-a2` (on A1) | byte-identical | +2.6% over A1 | +2.9% over A1 | adopted |
-| B1a exact verify rows | `qwen-decode-b1`, lookup off | MTP now equals plain decoding | — | ±0 (72.2 vs 69.8) | adopt |
-| B1 prompt lookup | `qwen-decode-b1`, `-b1v2` | equals plain decoding | — | rewrite +40…+45%, novel code −11…−13% | adopt only gated to tool-call arguments |
+| B1a exact verify rows | `qwen-decode-b1a` | MTP now equals plain decoding | unchanged | −3.6% greedy, −4.5% sampled | not alone; base for B1b |
+| B1 prompt lookup | `qwen-decode-b1`, `-b1v2` | equals plain decoding | — | rewrite +40…+45%, novel code −11…−13% | ungated: no |
+| B1b lookup gated to tool calls | `qwen-decode-b1b` | production outside tool calls | — | gate pending ([battery6](../speed-bench/results/2026-10-30-qwen38-decode-b1a/README.md)) | decide after gate |
 | C1 Q8_0 HC mixers | `qwen-decode-c1` + retyped GGUF | NLL within noise | +0.3% | −1.0% | drop |
 
 The prefill campaign (E0–E8, [local improvements](QWEN38_LOCAL_IMPROVEMENTS.md))
@@ -348,22 +349,20 @@ Implement, in this order, on `local-changes`:
    decode ≈ +8–10%, MTP ≈ +5–7% combined. Rollbacks:
    `DS4_QWEN4_NO_BF16_ROUTER=1`, `DS4_QWEN4_NO_PREFETCH=1`,
    `DS4_QWEN4_NO_PLE_OVERLAP=1`.
-2. **B1a, exact verify rows** — `bb42a6d9` and its test `b716e679` alone.
-   Greedy MTP output becomes identical to plain decoding (resolves E8's
-   mismatch) at no measured MTP cost. This is a numerical change to the
-   production MTP path, toward the plain-decode reference; it changes
-   which tokens a sampled request accepts only where the old verifier drifted.
-   Confirm with one more balanced block, since the no-cost result rests on
-   two runs per arm.
-3. **B1b, lookup drafting gated to tool-call arguments** — `7e6ab2fc`, with
-   lookup enabled only while the server's output parser is inside a
-   `<tool_call>` body (the parser already tracks tool-syntax transitions for
-   sampling-mode boundaries). Ungated it costs 11–13% on novel text, which is
-   two thirds of this model's output (reasoning); gated, B0 models +16–26% on
-   tool-call tokens, ≈ +5–8% per agent turn, and the rewrite fixture measured
-   +40–45%. Output unchanged for greedy requests; sampled requests keep the
-   production rule (accept drafts equal to the argmax) on those spans.
-   Measure the gate on the rewrite fixture and on novel code before adopting.
+2. **B1a, exact verify rows** — measured alone (`qwen-decode-b1a`, [evidence](../speed-bench/results/2026-10-30-qwen38-decode-b1a/README.md)):
+   greedy MTP becomes identical to plain decoding, but ordinary MTP slows by
+   3.6% (greedy) to 4.5% (sampled non-exact, the production mode). It fixes
+   a numerical drift with no measured quality cost, so it is not worth that
+   on its own; its kernels serve B1b.
+3. **B1b, lookup drafting gated to tool calls** — built on `qwen-decode-b1b`:
+   B1a's kernels with the two-row MTP verify kept on production's fused path,
+   the #1179 lookup drafter, and a gate on the newest `<tool_call>` token.
+   Outside tool calls the arithmetic is production's (two-row cycles; the
+   3-row verify takes one-token arithmetic, since its old 2/1 split is gone).
+   Inside, lookup blocks are exact. Expected: production speed in reasoning
+   and prose, +40–45% on copied tool-call content, ≈ +5% averaged over all
+   decoding. Adopt if [battery6](../speed-bench/results/2026-10-30-qwen38-decode-b1a/battery6.sh)
+   confirms both.
 
 Do not implement C1. Investigate separately why 4–8-row forwards
 (39–60 ms) cost more than nine rows (52 ms): the grouped expert path that
