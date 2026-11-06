@@ -436,7 +436,8 @@ static char *json_minify_raw_value(const char *json) {
 }
 
 #define SERVER_IMAGE_MARKER_BYTES 64
-#define SERVER_MAX_IMAGES 64
+/* Per-request image cap; session and TP image state is sized dynamically. */
+#define SERVER_MAX_IMAGES 256
 
 typedef struct {
     char marker[SERVER_IMAGE_MARKER_BYTES];
@@ -3722,9 +3723,6 @@ static DS4_SERVER_MAYBE_UNUSED char *render_chat_prompt_text(
                                               msgs, tool_schemas,
                                               tool_orders, think_mode);
 }
-
-/* Per-request image cap; session and TP image state is sized dynamically. */
-#define SERVER_MAX_IMAGES 256
 
 static bool request_tokenize_multimodal_prompt(ds4_engine *e, server *s,
                                                request *r,
@@ -17751,15 +17749,15 @@ static void test_image_count_limit(void) {
     request r = {0};
     char err[160] = {0};
 
-    msg.images.len = 64;
+    msg.images.len = 256;
     TEST_ASSERT(!request_tokenize_multimodal_prompt(NULL, &s, &r, &msgs,
                                                     err, sizeof(err)));
     TEST_ASSERT(strstr(err, "--vision FILE") != NULL);
 
-    msg.images.len = 65;
+    msg.images.len = 257;
     TEST_ASSERT(!request_tokenize_multimodal_prompt(NULL, &s, &r, &msgs,
                                                     err, sizeof(err)));
-    TEST_ASSERT(!strcmp(err, "too many images; at most 64 are allowed"));
+    TEST_ASSERT(!strcmp(err, "too many images; at most 256 are allowed"));
 }
 
 static void test_multimodal_prefill_resume_frontier(void) {
@@ -24405,18 +24403,18 @@ static void test_visible_image_key(void) {
     free(a);
     TEST_ASSERT(visible_prompt_key(&req, "marker missing", &next) == NULL);
 
-    char many_markers[64][SERVER_IMAGE_MARKER_BYTES] = {{0}};
+    char many_markers[SERVER_MAX_IMAGES][SERVER_IMAGE_MARKER_BYTES] = {{0}};
     buf many_text = {0};
-    for (size_t i = 0; i < 64; i++) {
+    for (size_t i = 0; i < SERVER_MAX_IMAGES; i++) {
         snprintf(many_markers[i], sizeof(many_markers[i]), "image_%zu", i);
         buf_puts(&many_text, many_markers[i]);
         buf_putc(&many_text, ' ');
     }
-    request many = {.image_count = 64, .image_markers = many_markers};
+    request many = {.image_count = SERVER_MAX_IMAGES, .image_markers = many_markers};
     visible_image_key many_key;
     char *normalized = visible_prompt_key(&many, many_text.ptr, &many_key);
     TEST_ASSERT(normalized != NULL);
-    TEST_ASSERT(many_key.count == 64);
+    TEST_ASSERT(many_key.count == SERVER_MAX_IMAGES);
     free(normalized);
     server_image_input many_inputs[SERVER_MAX_IMAGES] = {{0}};
     for (size_t i = 0; i < SERVER_MAX_IMAGES; i++)
@@ -24428,7 +24426,7 @@ static void test_visible_image_key(void) {
                                            NULL, NULL, DS4_THINK_HIGH, &many_key);
     TEST_ASSERT(many_flow != NULL && many_key.count == SERVER_MAX_IMAGES);
     free(many_flow);
-    many.image_count = 65;
+    many.image_count = SERVER_MAX_IMAGES + 1;
     TEST_ASSERT(visible_prompt_key(&many, many_text.ptr, &many_key) == NULL);
     buf_free(&many_text);
 
