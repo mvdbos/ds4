@@ -3034,15 +3034,42 @@ static void append_glm_tool_calls_text(buf *b, const tool_calls *calls,
     }
 }
 
+/* ChatML spellings in message data must not become role/end tokens when the
+ * rendered prompt is tokenized. For example, a PR title mentioning <|im_end|>
+ * otherwise teaches the model to end its turn while quoting that title. Keep
+ * the renderer's own ChatML boundaries literal; escape only the data. */
+static void append_qwen_text(buf *out, const char *text, bool trim) {
+    const char *start = text ? text : "";
+    if (trim) while (*start && isspace((unsigned char)*start)) start++;
+    const char *end = start + strlen(start);
+    if (trim) while (end > start && isspace((unsigned char)end[-1])) end--;
+    const char *p = start;
+    while (p < end) {
+        const char *tag = strstr(p, "<|");
+        if (!tag || tag >= end) break;
+        const char *close = strstr(tag + 2, "|>");
+        if (!close || close + 2 > end) break;
+        buf_append(out, p, (size_t)(tag - p));
+        buf_puts(out, "&lt;");
+        buf_append(out, tag + 1, (size_t)(close - tag));
+        buf_puts(out, "&gt;");
+        p = close + 2;
+    }
+    buf_append(out, p, (size_t)(end - p));
+}
+
 /* Parameter values render as the template does: strings verbatim, other
  * JSON values as their (minified) JSON text. */
 static void append_qwen_tool_calls_text(buf *b, const tool_calls *calls, bool has_content,
                                         const tool_schema_orders *tool_orders) {
     if (!calls || calls->len == 0) return;
     if (calls->raw_tool_text && calls->raw_tool_text[0]) {
-        buf_puts(b, calls->raw_tool_text);
+        append_qwen_text(b, calls->raw_tool_text, false);
         return;
     }
+    buf rendered = {0};
+    buf *destination = b;
+    b = &rendered;
     for (int i = 0; i < calls->len; i++) {
         const tool_call *tc = &calls->v[i];
         const tool_schema_order *order = tool_schema_orders_find(tool_orders, tc->name);
@@ -3086,6 +3113,8 @@ static void append_qwen_tool_calls_text(buf *b, const tool_calls *calls, bool ha
         }
         buf_puts(b, "</function>\n" QWEN_TOOL_CALL_END);
     }
+    append_qwen_text(destination, rendered.ptr, false);
+    buf_free(&rendered);
 }
 
 static void append_tool_calls_text_for_syntax(buf *b,
@@ -3490,7 +3519,7 @@ static void append_qwen_tools_prompt_text(buf *b, const char *tool_schemas) {
         }
         if (emitted) {
             buf_puts(b, "\n{\"type\": \"function\", \"function\": ");
-            buf_puts(b, inner.ptr ? inner.ptr : "{}");
+            append_qwen_text(b, inner.ptr ? inner.ptr : "{}", false);
             buf_putc(b, '}');
         }
         buf_free(&inner);
@@ -3515,7 +3544,10 @@ static void append_qwen_tools_prompt_text(buf *b, const char *tool_schemas) {
 static void append_qwen_tool_response(buf *b, const char *text, size_t len) {
     char *body = xstrndup(text ? text : "", len);
     buf_puts(b, "\n<tool_response>\n");
-    append_glm_tag_body_text(b, body, "</tool_response>");
+    buf escaped = {0};
+    append_glm_tag_body_text(&escaped, body, "</tool_response>");
+    append_qwen_text(b, escaped.ptr, false);
+    buf_free(&escaped);
     buf_puts(b, "\n</tool_response>");
     free(body);
 }
@@ -3546,7 +3578,7 @@ static void append_qwen_assistant_message(buf *out, const chat_msg *m,
     const char *reasoning = m && m->reasoning ? m->reasoning : "";
     const bool has_calls = m && m->calls.len > 0;
     buf body = {0};
-    append_trimmed_text(&body, content);
+    append_qwen_text(&body, content, true);
     const bool has_content = body.len > 0;
     if (has_content && !has_calls) {
         /* keep a plain answer's trailing whitespace so the echoed turn
@@ -3559,7 +3591,7 @@ static void append_qwen_assistant_message(buf *out, const chat_msg *m,
     if (!text_starts_with_think_tag(content)) {
         /* an empty reasoning block is exactly the no-thinking generation prompt */
         buf_puts(out, "<think>\n");
-        append_trimmed_text(out, reasoning);
+        append_qwen_text(out, reasoning, true);
         /* sampled tool text already carries what the model emitted after its
          * own </think>; the template separator would double it */
         const bool sampled_after_think = !has_content && reasoning[0] &&
@@ -3597,7 +3629,7 @@ static void append_qwen_conversation(buf *out, const chat_msgs *msgs, int start,
         }
         if (!strcmp(m->role, "user")) {
             buf_puts(out, "<|im_start|>user\n");
-            append_trimmed_text(out, m->content);
+            append_qwen_text(out, m->content, true);
             buf_puts(out, "<|im_end|>\n");
             pending_assistant = true;
         } else if (!strcmp(m->role, "assistant")) {
@@ -3638,7 +3670,7 @@ static char *render_qwen_chat_prompt_text(const chat_msgs *msgs,
         }
         if (system.len) {
             if (wrote) buf_puts(&out, "\n\n");
-            buf_puts(&out, system.ptr);
+            append_qwen_text(&out, system.ptr, false);
         }
         buf_puts(&out, "<|im_end|>\n");
     }
@@ -13103,11 +13135,11 @@ static char *build_qwen_assistant_suffix(const request *r, const char *content,
                                          const tool_calls *calls) {
     buf suffix = {0};
     if (r && ds4_think_mode_enabled(r->think_mode)) {
-        if (with_reasoning) append_trimmed_text(&suffix, reasoning);
+        if (with_reasoning) append_qwen_text(&suffix, reasoning, true);
         buf_puts(&suffix, "\n</think>\n\n");
     }
     buf body = {0};
-    append_trimmed_text(&body, content);
+    append_qwen_text(&body, content, true);
     if (body.len > 0 && (!calls || calls->len == 0)) {
         /* Match append_qwen_assistant_message(): plain replies keep their
          * trailing whitespace when the client replays the sampled answer. */
@@ -13228,7 +13260,7 @@ static char *build_thinking_visible_text(const request *r,
         buf visible = {0};
         buf_append(&visible, r->prompt_text, pt_len);
         buf_puts(&visible, "\n</think>\n\n");
-        append_trimmed_text(&visible, content ? content : "");
+        append_qwen_text(&visible, content, true);
         buf_puts(&visible, "<|im_end|>\n");
         return buf_take(&visible);
     }
@@ -19417,6 +19449,53 @@ static void test_render_qwen_chat_prompt_text(void) {
     chat_msgs_free(&msgs);
 }
 
+static void test_qwen_literal_chatml_is_message_data(void) {
+    chat_msgs msgs = {0};
+    const char *roles[] = {"system", "user", "assistant", "tool"};
+    for (int i = 0; i < 4; i++) {
+        chat_msg m = {0};
+        m.role = xstrdup(roles[i]);
+        m.content = xstrdup("Explain `<|im_end|>`, `<|im_start|>` and `<|endoftext|>`.");
+        if (i == 2) m.reasoning = xstrdup("Review `<|im_end|>` before answering.");
+        chat_msgs_push(&msgs, m);
+    }
+    char *prompt = render_qwen_chat_prompt_text(&msgs, NULL, NULL, DS4_THINK_MEDIUM);
+    const char *data = "Explain `&lt;|im_end|&gt;`, `&lt;|im_start|&gt;` and `&lt;|endoftext|&gt;`.";
+    const char *p = prompt;
+    int copies = 0;
+    while ((p = strstr(p, data)) != NULL) { copies++; p += strlen(data); }
+    TEST_ASSERT(copies == 4);
+    TEST_ASSERT(strstr(prompt, "Review `&lt;|im_end|&gt;` before answering.") != NULL);
+    TEST_ASSERT(strstr(prompt, "`<|im_end|>`") == NULL);
+    TEST_ASSERT(strstr(prompt, "<|im_start|>assistant\n<think>\n") != NULL);
+    free(prompt);
+
+    /* A live continuation renders just the new tool result, not the history. */
+    buf tail = {0};
+    append_qwen_conversation(&tail, &msgs, 3, NULL, true);
+    TEST_ASSERT(strstr(tail.ptr, data) != NULL);
+    TEST_ASSERT(strstr(tail.ptr, "`<|im_end|>`") == NULL);
+    buf_free(&tail);
+
+    tool_call tc = {0};
+    tc.id = xstrdup("literal_token");
+    tc.name = xstrdup("bash");
+    tc.arguments = xstrdup("{\"command\":\"printf '<|im_end|>'\"}");
+    tool_calls_push(&msgs.v[2].calls, tc);
+    const char *schemas = "{\"name\":\"bash\",\"description\":\"Discuss <|im_end|>\","
+                          "\"parameters\":{\"type\":\"object\",\"properties\":{}}}";
+    prompt = render_qwen_chat_prompt_text(&msgs, schemas, NULL, DS4_THINK_MEDIUM);
+    TEST_ASSERT(strstr(prompt, "Discuss &lt;|im_end|&gt;") != NULL);
+    TEST_ASSERT(strstr(prompt, "printf '&lt;|im_end|&gt;'") != NULL);
+    free(prompt);
+    msgs.v[2].calls.raw_tool_text = xstrdup("<tool_call>\n<function=bash>\n"
+        "<parameter=command>printf '<|im_end|>'</parameter>\n</function>\n</tool_call>");
+    prompt = render_qwen_chat_prompt_text(&msgs, NULL, NULL, DS4_THINK_MEDIUM);
+    TEST_ASSERT(strstr(prompt, "printf '&lt;|im_end|&gt;'") != NULL);
+    free(prompt);
+    chat_msgs_free(&msgs);
+}
+
 static void test_qwen_reasoning_effort_levels(void) {
     bool enabled = true, got = false;
     ds4_think_mode mode = DS4_THINK_HIGH;
@@ -21503,9 +21582,10 @@ static void test_qwen_responses_final_replay_visible_frontier(void) {
     ds4_session_set_test_images(slot.session, &old_image, 1);
 
     for (int emit_summary = 0; emit_summary < 2; emit_summary++) {
-        for (int trailing_ws = 0; trailing_ws < 2; trailing_ws++) {
-            const char *answer = trailing_ws ? "\n\n5 \n" : "\n\n5";
-            const char *reasoning = "consider the image\n";
+        for (int trailing_ws = 0; trailing_ws < 3; trailing_ws++) {
+            const char *answer = trailing_ws == 2 ? "Explain `<|im_end|>`." :
+                                 trailing_ws ? "\n\n5 \n" : "\n\n5";
+            const char *reasoning = "consider `<|im_end|>` and the image\n";
             request r;
             request_init(&r, REQ_CHAT, 128);
             r.api = API_RESPONSES;
@@ -24642,6 +24722,7 @@ static void ds4_server_unit_tests_run(void) {
     test_render_chat_prompt_text_renders_tools_before_system();
     test_render_glm_chat_prompt_text();
     test_render_qwen_chat_prompt_text();
+    test_qwen_literal_chatml_is_message_data();
     test_render_qwen_tool_round_trip();
     test_qwen_tool_visible_checkpoint_boundary();
     test_legacy_qwen_tool_visible_boundary();
