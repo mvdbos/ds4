@@ -161,6 +161,24 @@ against `cea942a`. Historical test output is under
   exclude the exit-zero point. The binary is not clearly the unmodified
   baseline. Result: no sustained growth observed for this workload only.
 
+## 1c. Adopted — Qwen control-token masking (2026-11-12)
+
+Problem: literal `<|im_end|>` in message data (tool output, PR titles) was
+tokenized as Qwen's end-of-turn control token and cut reasoning off mid-turn
+(four pi "incomplete reasoning" errors in one 6 November session).
+
+| PR | Evaluated upstream head SHA | Local adoption | Decision and evidence |
+| --- | --- | --- | --- |
+| [#1284](https://github.com/antirez/ds4/pull/1284) chat content cannot inject control tokens | `138cb394cbba9a0a7a924422945c84ec6fd29b7d` | `9afd155` (with #1288) | **Adopted.** Base of the #1288 stack. |
+| [#1288](https://github.com/antirez/ds4/pull/1288) mask GLM and Qwen renderers | `02523717f0403f9d692c23fd92c0f2b85d128f18` | `9afd155` | **Adopted, measured.** Message bytes stay exact; only renderer boundaries become control tokens. On 2026-11-12, deployed: `--special-token-injection-qwen` against the Q4 model, 18/18 synthetic API checks (Chat Completions, Messages, Responses; buffered and streamed; tool arguments; stop strings) and 9/9 replays of the three failing 6 November requests with MTP on. On 6 November, applied to upstream `b3f5018`: 6/6 replays. |
+| [#1327](https://github.com/antirez/ds4/pull/1327) keep literal ChatML markers as data (mine, closed) | `9bd8f29529411d8976dc2d6bc212796521ec455f` | `841feb1` (escaping, superseded) | **Superseded by #1288.** HTML escaping fixed the cut-offs but merged distinct inputs into one prompt key, changed tool arguments on round trip and matched stop strings against encoded output; one of six replays still failed. `841feb1` remains in history; `9afd155` removes its code. |
+
+Remaining limit: the model can still sample end-of-turn inside `<think>` with no
+control-token text in context (about 1 in 2,000 Responses requests, October and
+12 November). No open upstream PR addresses it; pi's
+`ds4-incomplete-reasoning.ts` retry stays in place. Rebase note: once #1284/#1288
+merge upstream, `841feb1` + `9afd155` should collapse to nothing.
+
 ## 2. Prior review (9 October) carried forward
 
 Source of detail: `docs/QWEN38_PREFILL_OPTIMIZATION_PLAN.md` §6.
