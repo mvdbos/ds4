@@ -50,6 +50,12 @@ The pi agent ran on Splash through deep-swe's `run-benchmark.sh`, with a new `sp
 - **Runs were 2–3× faster** than August's (13–23 min each).
 - **Reading:** this is consistent with C being a somewhat stronger coder on hard tasks, with a run-to-run spread too large for three seeds to prove it.
 
+**Deployed bundle (2026-11-28).** C is served from a self-contained folder, `~/Models/qwen38-splash-C/`:
+- **Contents:** the C GGUF, the DFlash2 draft and the vision projector, all APFS clones. Changes to the shared copies elsewhere cannot reach them.
+- **Manifest:** `MANIFEST.json` holds the SHA-256 of every file, the recipe and source revisions, and the serve flags. A copy is in [bundle_C_MANIFEST.json](qwen38-splash-hybrid/evidence/bundle_C_MANIFEST.json).
+- **Serving:** the Splash app registers C from the bundle (draft and projector included) and keeps the baseline as its fallback. It also serves the alias `local/Qwen3.8-Flash-Next-Q4-Splash`, so pi's configuration is unchanged.
+- **Engine updates:** Splash auto-update stays on, so the engine can change under C. After an update, re-run `tools/kld_dump.py` and `tools/kld_score.py` (about 10 minutes) to confirm C's quality did not shift.
+
 **Notes and limits.**
 - **KLD method.** KLD used Splash 1.7.3's own `teacher-logits` (production runtime, BF16 KV, FP32 state), built against the app's metallib. The references were jyohukuchan's exllamav3 BF16 logits (21 cases) and Splash's own BF16 references (3 passages). Windows skip chat-template tokens, which Splash will not teacher-force. Evidence: [kld_baseline_vs_C.json](qwen38-splash-hybrid/evidence/kld_baseline_vs_C.json).
 - **Where the gain is smallest.** C's KL gain is smallest on SQL (−15%), Python (−30%) and one WikiText-2 row (−12%). It is largest on prose, WikiText-2 and the agent-style case (around −60%).
