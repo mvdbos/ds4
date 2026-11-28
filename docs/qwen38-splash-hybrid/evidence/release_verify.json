@@ -1,0 +1,36 @@
+{
+ "tool": "repack_split.py verify",
+ "result": {
+  "parts": [
+   {
+    "file": "Qwen3.8-Flash-Next-Q5-Splash-00001-of-00003.gguf",
+    "bytes": 48000248544,
+    "sha256": "62790f034dbd35e9949d491cb032755730f80ba585a76854ef54fffcac6d4624",
+    "tensors": 635
+   },
+   {
+    "file": "Qwen3.8-Flash-Next-Q5-Splash-00002-of-00003.gguf",
+    "bytes": 47358028448,
+    "sha256": "82649fe0377d753949a20c4e209e7e005bb506ee477a9fe61de545bc3b8d2c43",
+    "tensors": 620
+   },
+   {
+    "file": "Qwen3.8-Flash-Next-Q5-Splash-00003-of-00003.gguf",
+    "bytes": 102400491712,
+    "sha256": "29645d4ad7274ce8f4000a02c1d54fecfebc7dc6a98cc259ac8aec7ddf7224a2",
+    "tensors": 1
+   }
+  ],
+  "tensors": 1256,
+  "failures": []
+ },
+ "log": "Qwen3.8-Flash-Next-Q5-Splash-00001-of-00003.gguf  48000248544 bytes  sha256 62790f034dbd35e9949d491cb032755730f80ba585a76854ef54fffcac6d4624\nQwen3.8-Flash-Next-Q5-Splash-00002-of-00003.gguf  47358028448 bytes  sha256 82649fe0377d753949a20c4e209e7e005bb506ee477a9fe61de545bc3b8d2c43\nQwen3.8-Flash-Next-Q5-Splash-00003-of-00003.gguf  102400491712 bytes  sha256 29645d4ad7274ce8f4000a02c1d54fecfebc7dc6a98cc259ac8aec7ddf7224a2\n{\n \"tensors\": 1256,\n \"parts\": 3,\n \"failures\": [],\n \"n_failures\": 0\n}\npython3 -I docs/qwen38-splash-hybrid/tools/repack_split.py verify  $R  172.15s user 34.16s system 94% cpu 3:37.57 total\nexit=0\n",
+ "model_check": "splash 1.7.3 model-check gguf none on the 3 parts: {\"family\":\"Qwen3.8-Flash-Next\"}, exit 0; parts 1-2 only: refused (exit 70)",
+ "prepare_local_model": "release folder with draft and mmproj: prepared; target links 3 parts, draft, vision/mmproj.gguf",
+ "hf": {
+  "repo": "mvdbos/Qwen3.8-Flash-Next-Q5-Splash-GGUF",
+  "commit": "aeb4bb9a339276f7d76827464dabea402b0df1db",
+  "private": false,
+  "check": "all 10 files present with local size and SHA-256; 4 KiB ranges at start, middle and end of each part match"
+ }
+}
