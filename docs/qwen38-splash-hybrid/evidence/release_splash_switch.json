@@ -1,0 +1,57 @@
+{
+ "before": {
+  "localModelFiles": {
+   "/Users/matthijs/Models/Qwen3.8-Flash-Next-Q5-Splash/Qwen3.8-Flash-Next-Q5-Splash.gguf": {
+    "draft": "/Users/matthijs/Models/Qwen3.8-Flash-Next-Q5-Splash/Qwen3.8-Flash-Next-DFlash2",
+    "projector": "/Users/matthijs/Models/Qwen3.8-Flash-Next-Q5-Splash/Qwen3.8-Flash-Next-mmproj-Splash.gguf"
+   },
+   "/Users/matthijs/Projects/ds4/gguf/Qwen3.8-Flash-Next-Q4-Splash.gguf": {
+    "draft": "/Users/matthijs/Models/Qwen3.8-Flash-Next-DFlash2",
+    "projector": "/Users/matthijs/Models/Qwen3.8-Flash-Next-mmproj-Splash.gguf"
+   }
+  },
+  "localModels": [
+   "/Users/matthijs/Models/Qwen3.8-Flash-Next-Q5-Splash/Qwen3.8-Flash-Next-Q5-Splash.gguf",
+   "/Users/matthijs/Projects/ds4/gguf/Qwen3.8-Flash-Next-Q4-Splash.gguf"
+  ],
+  "model": "/Users/matthijs/Models/Qwen3.8-Flash-Next-Q5-Splash/Qwen3.8-Flash-Next-Q5-Splash.gguf",
+  "launchOptions": {
+   "--max-cache-disk-writes": "200G",
+   "--default-reasoning-effort": "medium",
+   "--max-context": "262144",
+   "--kv-format": "bf16",
+   "--idle-release": "off",
+   "--max-cache-disk": "200G",
+   "--persistent-cache": "true",
+   "--max-memory": "110G"
+  }
+ },
+ "after": {
+  "localModelFiles": {
+   "/Users/matthijs/Models/Qwen3.8-Flash-Next-Q5-Splash": {
+    "draft": "/Users/matthijs/Models/Qwen3.8-Flash-Next-Q5-Splash/dflash2",
+    "projector": "/Users/matthijs/Models/Qwen3.8-Flash-Next-Q5-Splash/mmproj-Qwen3.8-Flash-Next-Splash.gguf"
+   },
+   "/Users/matthijs/Projects/ds4/gguf/Qwen3.8-Flash-Next-Q4-Splash.gguf": {
+    "draft": "/Users/matthijs/Models/Qwen3.8-Flash-Next-DFlash2",
+    "projector": "/Users/matthijs/Models/Qwen3.8-Flash-Next-mmproj-Splash.gguf"
+   }
+  },
+  "localModels": [
+   "/Users/matthijs/Models/Qwen3.8-Flash-Next-Q5-Splash",
+   "/Users/matthijs/Projects/ds4/gguf/Qwen3.8-Flash-Next-Q4-Splash.gguf"
+  ],
+  "model": "/Users/matthijs/Models/Qwen3.8-Flash-Next-Q5-Splash",
+  "launchOptions": {
+   "--default-reasoning-effort": "medium",
+   "--idle-release": "off",
+   "--kv-format": "bf16",
+   "--max-cache-disk": "200G",
+   "--max-cache-disk-writes": "200G",
+   "--max-context": "262144",
+   "--max-memory": "110G",
+   "--persistent-cache": "true"
+  }
+ },
+ "note": "2026-11-28: Splash app (defaults ai.inco.splash) switched from the single-file bundle GGUF to the split release folder ~/Models/Qwen3.8-Flash-Next-Q5-Splash. Pointing at the folder keeps the served id local/Qwen3.8-Flash-Next-Q5-Splash. Checked: /v1/models id, /status memory_plan.model.model_name, a short chat request."
+}
