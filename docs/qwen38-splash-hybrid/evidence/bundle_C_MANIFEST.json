@@ -1,5 +1,5 @@
 {
- "name": "Qwen3.8-Flash-Next Q4 Splash hybrid C",
+ "name": "Qwen3.8-Flash-Next-Q5-Splash (hybrid C)",
  "created": "2026-11-28 19:26",
  "recipe": "Local Splash Q4 baseline (sha256 259db7c1a7b02bd34bbc56539b484853631ce39c9c21256df4a570b69c242944) + all 144 trunk routed-expert tensors from Vardaan97/Qwen3.8-Flash-Next-Splash-GGUF Q5-PLE8 @ e20868ef27d5c2ecd19fe66e7403b2e7d8249f50 + 24 indexer and 96 injection tensors exact to Qwen/Qwen3.8-Flash-Next @ de4b8e4d43b917e7706784d8bb445c9af86a3540",
  "built_with": "ds4 docs/qwen38-splash-hybrid/tools/build_candidate.py (commit b9e2375)",
@@ -9,7 +9,7 @@
  "serve_flags": "--max-memory 110G --max-context 262144 --kv-format bf16 --idle-release off --default-reasoning-effort medium --max-cache-disk 200G --max-cache-disk-writes 200G --persistent-cache",
  "files": [
   {
-   "path": "Qwen3.8-Flash-Next-Q4-Splash-C.gguf",
+   "path": "Qwen3.8-Flash-Next-Q5-Splash.gguf",
    "bytes": 264478883840,
    "sha256": "75e84b5b19cde37318ca59819a7306ae510092bf831ad2fba6f0da8cc1f394e1"
   },
@@ -28,5 +28,7 @@
    "bytes": 1206140008,
    "sha256": "d6723f2a359eaf33ec0c95f22ae8edda896774020c552296a85e1913b4d3186f"
   }
- ]
+ ],
+ "model_id": "local/Qwen3.8-Flash-Next-Q5-Splash",
+ "renamed": "2026-11-28: from qwen38-splash-C/Qwen3.8-Flash-Next-Q4-Splash-C.gguf; contents unchanged"
 }

@@ -7,7 +7,7 @@
 - Recall, tool use and memory behaviour: no regression.
 - Speed: within the limits.
 
-Switching is a model change in the Splash app (`~/Models/qwen38-splash-hybrid/Qwen3.8-Flash-Next-Q4-Splash-C.gguf`, with the same draft and projector) at the same 110 GiB cap. Keep the baseline registered as a fallback.
+Switching is a model change in the Splash app at the same 110 GiB cap. C is deployed as `Qwen3.8-Flash-Next-Q5-Splash`; see the deployed bundle below. Keep the baseline registered as a fallback.
 
 No other variant is needed now:
 - A (9.84 GiB) would only make sense if C's memory low point or 4K decode speed became a problem in daily use.
@@ -50,10 +50,10 @@ The pi agent ran on Splash through deep-swe's `run-benchmark.sh`, with a new `sp
 - **Runs were 2–3× faster** than August's (13–23 min each).
 - **Reading:** this is consistent with C being a somewhat stronger coder on hard tasks, with a run-to-run spread too large for three seeds to prove it.
 
-**Deployed bundle (2026-11-28).** C is served from a self-contained folder, `~/Models/qwen38-splash-C/`:
+**Deployed bundle (2026-11-28).** C is served as **`Qwen3.8-Flash-Next-Q5-Splash`** (model id `local/Qwen3.8-Flash-Next-Q5-Splash`) from a self-contained folder, `~/Models/Qwen3.8-Flash-Next-Q5-Splash/`. It was first built as `Qwen3.8-Flash-Next-Q4-Splash-C.gguf` and renamed the same day without changing its contents. The new name reflects its Q5-class experts.
 - **Contents:** the C GGUF, the DFlash2 draft and the vision projector, all APFS clones. Changes to the shared copies elsewhere cannot reach them.
 - **Manifest:** `MANIFEST.json` holds the SHA-256 of every file, the recipe and source revisions, and the serve flags. A copy is in [bundle_C_MANIFEST.json](qwen38-splash-hybrid/evidence/bundle_C_MANIFEST.json).
-- **Serving:** the Splash app registers C from the bundle (draft and projector included) and keeps the baseline as its fallback. It also serves the alias `local/Qwen3.8-Flash-Next-Q4-Splash`, so pi's configuration is unchanged.
+- **Serving:** the Splash app registers C from the bundle (draft and projector included) and keeps the baseline as its fallback. Pi (`defaultModel`, `enabledModels`, thinking level and subagents) and the Copilot app's Splash provider use the new id.
 - **Engine updates:** Splash auto-update stays on, so the engine can change under C. After an update, re-run `tools/kld_dump.py` and `tools/kld_score.py` (about 10 minutes) to confirm C's quality did not shift.
 
 **Notes and limits.**
