@@ -1,0 +1,208 @@
+{
+ "label": "baseline-110G-R1-R2b",
+ "samples": 295,
+ "abort": [],
+ "requests": [
+  {
+   "id": "R1",
+   "prompt_tokens": 262143,
+   "max_tokens": 1,
+   "status": 200,
+   "wall_s": 142.2166268825531,
+   "t0": 1795867458.7055511,
+   "t1": 1795867600.922178,
+   "messages_sha256": "a1ed0e0fce36deb3ab10ef971db1dd046faed4a5bdd06100aa7130515638384a",
+   "usage": {
+    "prompt_tokens": 262143,
+    "completion_tokens": 1,
+    "total_tokens": 262144,
+    "prompt_tokens_details": {
+     "cached_tokens": 32,
+     "prefix_tokens": 32,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1
+    }
+   },
+   "timings": {
+    "prompt_n": 262143,
+    "prompt_ms": 142189.808,
+    "prompt_per_second": 1843.3880999403277,
+    "predicted_n": 1,
+    "predicted_ms": 0.022,
+    "predicted_per_second": 0.0,
+    "cache_n": 32
+   },
+   "finish_reason": "length",
+   "error": null,
+   "peak_charged_gib": 102.63850593566895,
+   "min_host_headroom_gib": 0.2242584228515625,
+   "min_host_available_gib": 9.234283447265625
+  },
+  {
+   "id": "R2b",
+   "prompt_tokens": 254000,
+   "max_tokens": 8144,
+   "status": 200,
+   "wall_s": 44.55224084854126,
+   "t0": 1795867625.140592,
+   "t1": 1795867669.692833,
+   "messages_sha256": "4b6ba402156adc1bc8b684755d228066fd35735fb5ca27d3a6e4a0421074beaf",
+   "usage": {
+    "prompt_tokens": 254000,
+    "completion_tokens": 8144,
+    "total_tokens": 262144,
+    "prompt_tokens_details": {
+     "cached_tokens": 249856,
+     "prefix_tokens": 253952,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1576
+    }
+   },
+   "timings": {
+    "prompt_n": 254000,
+    "prompt_ms": 2374.506,
+    "prompt_per_second": 1745.2051079256066,
+    "predicted_n": 8144,
+    "predicted_ms": 42156.37,
+    "predicted_per_second": 193.16179263062733,
+    "cache_n": 249856,
+    "draft_n": 9173,
+    "draft_n_accepted": 6926
+   },
+   "finish_reason": "length",
+   "error": null,
+   "peak_charged_gib": 102.3816089630127,
+   "min_host_headroom_gib": 0.5832061767578125,
+   "min_host_available_gib": 10.035675048828125
+  }
+ ],
+ "sources": {
+  "R1": [
+   "ds4.c"
+  ],
+  "R2b": [
+   "speed-bench/promessi_sposi.txt"
+  ]
+ },
+ "repo_head": "b3f50180ec2c7324892be1f50bc83555ccb8d5e7",
+ "peak_charged_gib": 102.63850593566895,
+ "min_host_headroom_gib": 0.2242584228515625,
+ "min_host_available_gib": 9.234283447265625,
+ "peak_kv_gib": 29.2001953125,
+ "max_denied_reservations": 26,
+ "growth_refused_samples": 22,
+ "pressure_levels": [
+  "1"
+ ],
+ "swap_gib_start_end_max": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "max_spilled_pages": 0,
+ "events": [
+  {
+   "t": 1795867434.152363,
+   "event": "start",
+   "label": "baseline-110G-R1-R2b"
+  },
+  {
+   "t": 1795867458.705515,
+   "event": "request_start",
+   "id": "R1",
+   "prompt_tokens": 262143,
+   "max_tokens": 1,
+   "messages_sha256": "a1ed0e0fce36deb3ab10ef971db1dd046faed4a5bdd06100aa7130515638384a"
+  },
+  {
+   "t": 1795867600.922196,
+   "event": "request_end",
+   "id": "R1",
+   "prompt_tokens": 262143,
+   "max_tokens": 1,
+   "status": 200,
+   "wall_s": 142.2166268825531,
+   "messages_sha256": "a1ed0e0fce36deb3ab10ef971db1dd046faed4a5bdd06100aa7130515638384a",
+   "usage": {
+    "prompt_tokens": 262143,
+    "completion_tokens": 1,
+    "total_tokens": 262144,
+    "prompt_tokens_details": {
+     "cached_tokens": 32,
+     "prefix_tokens": 32,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1
+    }
+   },
+   "timings": {
+    "prompt_n": 262143,
+    "prompt_ms": 142189.808,
+    "prompt_per_second": 1843.3880999403277,
+    "predicted_n": 1,
+    "predicted_ms": 0.022,
+    "predicted_per_second": 0.0,
+    "cache_n": 32
+   },
+   "finish_reason": "length",
+   "error": null
+  },
+  {
+   "t": 1795867625.14055,
+   "event": "request_start",
+   "id": "R2b",
+   "prompt_tokens": 254000,
+   "max_tokens": 8144,
+   "messages_sha256": "4b6ba402156adc1bc8b684755d228066fd35735fb5ca27d3a6e4a0421074beaf"
+  },
+  {
+   "t": 1795867669.6928582,
+   "event": "request_end",
+   "id": "R2b",
+   "prompt_tokens": 254000,
+   "max_tokens": 8144,
+   "status": 200,
+   "wall_s": 44.55224084854126,
+   "messages_sha256": "4b6ba402156adc1bc8b684755d228066fd35735fb5ca27d3a6e4a0421074beaf",
+   "usage": {
+    "prompt_tokens": 254000,
+    "completion_tokens": 8144,
+    "total_tokens": 262144,
+    "prompt_tokens_details": {
+     "cached_tokens": 249856,
+     "prefix_tokens": 253952,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1576
+    }
+   },
+   "timings": {
+    "prompt_n": 254000,
+    "prompt_ms": 2374.506,
+    "prompt_per_second": 1745.2051079256066,
+    "predicted_n": 8144,
+    "predicted_ms": 42156.37,
+    "predicted_per_second": 193.16179263062733,
+    "cache_n": 249856,
+    "draft_n": 9173,
+    "draft_n_accepted": 6926
+   },
+   "finish_reason": "length",
+   "error": null
+  },
+  {
+   "t": 1795867729.7101948,
+   "event": "end"
+  }
+ ]
+}

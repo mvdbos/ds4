@@ -1,0 +1,227 @@
+{
+ "model": "local/Qwen3.8-Flash-Next-Q4-Splash-C",
+ "results": [
+  {
+   "id": "cut00",
+   "status": 200,
+   "count_tokens": 84641,
+   "original_prompt_tokens": 182353,
+   "fidelity_ratio": 0.46416017285155714,
+   "wall_s": 65.7,
+   "prompt_n": 84641,
+   "cache_n": 0,
+   "predicted_n": 2272,
+   "finish": "tool_calls",
+   "tools_called": [
+    "edit"
+   ],
+   "json_ok": true,
+   "required_ok": true,
+   "args_sha256": "c190226e9d8bc8d2695689ceaa574e3456a1409e8917a307833eff488e022a92",
+   "text_only": false,
+   "error": null
+  },
+  {
+   "id": "cut01",
+   "status": 200,
+   "count_tokens": 96031,
+   "original_prompt_tokens": 200056,
+   "fidelity_ratio": 0.4800205942336146,
+   "wall_s": 17.2,
+   "prompt_n": 96031,
+   "cache_n": 84608,
+   "predicted_n": 959,
+   "finish": "tool_calls",
+   "tools_called": [
+    "bash"
+   ],
+   "json_ok": true,
+   "required_ok": true,
+   "args_sha256": "017e920cb866f52e847575e3fc08fd61b98aee1dd7bea24d3d4e866f561f9083",
+   "text_only": false,
+   "error": null
+  },
+  {
+   "id": "cut02",
+   "status": 200,
+   "count_tokens": 104568,
+   "original_prompt_tokens": 210367,
+   "fidelity_ratio": 0.4970741608712393,
+   "wall_s": 18.4,
+   "prompt_n": 104568,
+   "cache_n": 96000,
+   "predicted_n": 1653,
+   "finish": "tool_calls",
+   "tools_called": [
+    "edit"
+   ],
+   "json_ok": true,
+   "required_ok": true,
+   "args_sha256": "f6d90ecbe9022685c5563a10ca7ebca5f0a61f10d8f5d6bde6a609b6bed66443",
+   "text_only": false,
+   "error": null
+  },
+  {
+   "id": "cut03",
+   "status": 200,
+   "count_tokens": 40616,
+   "original_prompt_tokens": 40050,
+   "fidelity_ratio": 1.0141323345817728,
+   "wall_s": 13.7,
+   "prompt_n": 40616,
+   "cache_n": 15520,
+   "predicted_n": 157,
+   "finish": "tool_calls",
+   "tools_called": [
+    "bash"
+   ],
+   "json_ok": true,
+   "required_ok": true,
+   "args_sha256": "69fba9aad975a732c3373fe23caeb65e32848556f51fc2b786a3145a494704cd",
+   "text_only": false,
+   "error": null
+  },
+  {
+   "id": "cut04",
+   "status": 200,
+   "count_tokens": 67054,
+   "original_prompt_tokens": 80238,
+   "fidelity_ratio": 0.8356888257434133,
+   "wall_s": 17.0,
+   "prompt_n": 67054,
+   "cache_n": 40608,
+   "predicted_n": 299,
+   "finish": "tool_calls",
+   "tools_called": [
+    "bash"
+   ],
+   "json_ok": true,
+   "required_ok": true,
+   "args_sha256": "e101e17a03b48b80c7fdb92fc385ac70e774c914d15455eb4b79e03bbbf62729",
+   "text_only": false,
+   "error": null
+  },
+  {
+   "id": "cut05",
+   "status": 200,
+   "count_tokens": 101765,
+   "original_prompt_tokens": 140058,
+   "fidelity_ratio": 0.7265918405232118,
+   "wall_s": 21.0,
+   "prompt_n": 101765,
+   "cache_n": 67040,
+   "predicted_n": 268,
+   "finish": "tool_calls",
+   "tools_called": [
+    "bash"
+   ],
+   "json_ok": true,
+   "required_ok": true,
+   "args_sha256": "0a62892dd66cfae98fa876d809c0d05bf74560658f19712a56c18a3e13005049",
+   "text_only": false,
+   "error": null
+  },
+  {
+   "id": "cut06",
+   "status": 200,
+   "count_tokens": 73197,
+   "original_prompt_tokens": 99744,
+   "fidelity_ratio": 0.7338486525505293,
+   "wall_s": 70.1,
+   "prompt_n": 73197,
+   "cache_n": 0,
+   "predicted_n": 3805,
+   "finish": "tool_calls",
+   "tools_called": [
+    "edit"
+   ],
+   "json_ok": true,
+   "required_ok": true,
+   "args_sha256": "d1f88a47e69a81d60c51539099cd8b75475866531d0b9f43d338fa244ca8902e",
+   "text_only": false,
+   "error": null
+  },
+  {
+   "id": "cut07",
+   "status": 200,
+   "count_tokens": 90385,
+   "original_prompt_tokens": 120169,
+   "fidelity_ratio": 0.752149056745084,
+   "wall_s": 10.5,
+   "prompt_n": 90385,
+   "cache_n": 73184,
+   "predicted_n": 146,
+   "finish": "tool_calls",
+   "tools_called": [
+    "bash"
+   ],
+   "json_ok": true,
+   "required_ok": true,
+   "args_sha256": "f7099bfc3cd518efe19680b5caff7e3ef1c95ea26465a0c1108578a364752cfd",
+   "text_only": false,
+   "error": null
+  },
+  {
+   "id": "cut08",
+   "status": 200,
+   "count_tokens": 19740,
+   "original_prompt_tokens": 19943,
+   "fidelity_ratio": 0.9898209898209899,
+   "wall_s": 5.5,
+   "prompt_n": 19740,
+   "cache_n": 12288,
+   "predicted_n": 270,
+   "finish": "tool_calls",
+   "tools_called": [
+    "bash",
+    "bash"
+   ],
+   "json_ok": true,
+   "required_ok": true,
+   "args_sha256": "7df74a7b7de80caf82818be208ae57100467d319ce36be415413884f5ae9fd92",
+   "text_only": false,
+   "error": null
+  },
+  {
+   "id": "cut09",
+   "status": 200,
+   "count_tokens": 50287,
+   "original_prompt_tokens": 60180,
+   "fidelity_ratio": 0.8356098371552011,
+   "wall_s": 19.9,
+   "prompt_n": 50287,
+   "cache_n": 19712,
+   "predicted_n": 456,
+   "finish": "tool_calls",
+   "tools_called": [
+    "bash",
+    "bash"
+   ],
+   "json_ok": true,
+   "required_ok": true,
+   "args_sha256": "5995e7cfac7464ef2dca3c63e53670402044b266143722fbb58cf45d81f5523d",
+   "text_only": false,
+   "error": null
+  },
+  {
+   "id": "cut10",
+   "status": 200,
+   "count_tokens": 107975,
+   "original_prompt_tokens": 159547,
+   "fidelity_ratio": 0.6767598262580933,
+   "wall_s": 34.9,
+   "prompt_n": 107975,
+   "cache_n": 50272,
+   "predicted_n": 344,
+   "finish": "tool_calls",
+   "tools_called": [
+    "bash"
+   ],
+   "json_ok": true,
+   "required_ok": true,
+   "args_sha256": "2c6625f15da56bce566b4d6a3854cd458dac4280e65bf72628b554799c2fd891",
+   "text_only": false,
+   "error": null
+  }
+ ]
+}

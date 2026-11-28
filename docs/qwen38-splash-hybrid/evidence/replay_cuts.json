@@ -1,0 +1,149 @@
+{
+ "candidates_considered": 558,
+ "cuts": [
+  {
+   "id": "cut00",
+   "session": "2026-11-14T10-31-10-617Z_01a1d99c-7019-7438-a518-a139cfbf90ae.jsonl",
+   "entry": "e4dd6503",
+   "original_prompt_tokens": 182353,
+   "messages": 105,
+   "tools": 28,
+   "request_sha256": "829f629cf506a0bc7f017cd0396d93a2e09ac1f4cca8cd86f495b1607efbb281",
+   "original_tools_called": [
+    "bash"
+   ],
+   "original_args_sha256": "2e224b6538a36762675412f246993c3563c685532346184803533f02d2644401"
+  },
+  {
+   "id": "cut01",
+   "session": "2026-11-14T10-31-10-617Z_01a1d99c-7019-7438-a518-a139cfbf90ae.jsonl",
+   "entry": "a710a83a",
+   "original_prompt_tokens": 200056,
+   "messages": 141,
+   "tools": 28,
+   "request_sha256": "0379a943062affe162865bef4199317344a6b0413814536ed0b7296eb13ad70f",
+   "original_tools_called": [
+    "bash"
+   ],
+   "original_args_sha256": "72ef7dd18cef86a94597184d42a470bec291eb375e2565ee6e1e6e654e0ad272"
+  },
+  {
+   "id": "cut02",
+   "session": "2026-11-14T10-31-10-617Z_01a1d99c-7019-7438-a518-a139cfbf90ae.jsonl",
+   "entry": "6006da9d",
+   "original_prompt_tokens": 210367,
+   "messages": 167,
+   "tools": 28,
+   "request_sha256": "4185003e030db360c886dd0c2ca0d8a49141f9b694715d755c7e4e4303110189",
+   "original_tools_called": [
+    "edit"
+   ],
+   "original_args_sha256": "f30d8f0c072313442c804e45763b610490395a2794f2c429330884bdc0cc3cca"
+  },
+  {
+   "id": "cut03",
+   "session": "2026-11-16T20-32-43-936Z_01a1e60f-e5a0-7438-a518-a13a16861ea6.jsonl",
+   "entry": "87c8f20d",
+   "original_prompt_tokens": 40050,
+   "messages": 39,
+   "tools": 28,
+   "request_sha256": "44fed3ce231dce1d69005c466f7bb9fb71a4b0aff40086787ed5ff9af392d359",
+   "original_tools_called": [
+    "bash"
+   ],
+   "original_args_sha256": "388f2e502341c0cd14b25eaf0a8e593e94d51eb0067dfc0fbe6f6edd60ffc392"
+  },
+  {
+   "id": "cut04",
+   "session": "2026-11-16T20-32-43-936Z_01a1e60f-e5a0-7438-a518-a13a16861ea6.jsonl",
+   "entry": "871fa965",
+   "original_prompt_tokens": 80238,
+   "messages": 100,
+   "tools": 28,
+   "request_sha256": "bd9dc8fd25ee0cb40d2919abe104381a1f2dc47ea04ffc7be05cb49e215d0aa4",
+   "original_tools_called": [
+    "bash"
+   ],
+   "original_args_sha256": "541d2a5eca6700eb6d35ee0a393ad87903ecba92977bbaadcfb5da983e65284b"
+  },
+  {
+   "id": "cut05",
+   "session": "2026-11-16T20-32-43-936Z_01a1e60f-e5a0-7438-a518-a13a16861ea6.jsonl",
+   "entry": "2bd311da",
+   "original_prompt_tokens": 140058,
+   "messages": 221,
+   "tools": 28,
+   "request_sha256": "f8df3e739939aee6bbae04695125e3bb44965662cb59b0106a4f4e1eb5b95d4c",
+   "original_tools_called": [
+    "bash"
+   ],
+   "original_args_sha256": "9c70c46062302805af8fc5fc0625d8c3d7c1b42ff1d97d4522eff7c49cccf1ee"
+  },
+  {
+   "id": "cut06",
+   "session": "2026-11-21T12-12-02-478Z_01a1fe05-4c29-74fb-b335-379c934d6c57.jsonl",
+   "entry": "a9955b5c",
+   "original_prompt_tokens": 99744,
+   "messages": 85,
+   "tools": 28,
+   "request_sha256": "75b55993498f09870927832e81cf331d648bdb30f934aa816f6aaf39aa31bc94",
+   "original_tools_called": [
+    "edit"
+   ],
+   "original_args_sha256": "36f26605e8903b89b4cd0c04f804955894b36240d089d5d8e4b39f4513a262c2"
+  },
+  {
+   "id": "cut07",
+   "session": "2026-11-21T12-12-02-478Z_01a1fe05-4c29-74fb-b335-379c934d6c57.jsonl",
+   "entry": "2ac86294",
+   "original_prompt_tokens": 120169,
+   "messages": 113,
+   "tools": 28,
+   "request_sha256": "b7c61ceb73fc1c6345aa262a5143743db7462cb16e404602e398825834944dd7",
+   "original_tools_called": [
+    "edit"
+   ],
+   "original_args_sha256": "17c49e3968df74def44371d0fa7d8c2448005ee3f7b7546fdc2976b6885ec500"
+  },
+  {
+   "id": "cut08",
+   "session": "2026-11-21T13-28-49-340Z_01a1fe4b-97bc-75ed-9c35-0b4761b3b045.jsonl",
+   "entry": "b02e59c8",
+   "original_prompt_tokens": 19943,
+   "messages": 6,
+   "tools": 28,
+   "request_sha256": "f0042c13cb769982c81e940b5b04033381bc223ea77d814805d73d67e9518ead",
+   "original_tools_called": [
+    "bash",
+    "bash"
+   ],
+   "original_args_sha256": "7df74a7b7de80caf82818be208ae57100467d319ce36be415413884f5ae9fd92"
+  },
+  {
+   "id": "cut09",
+   "session": "2026-11-21T13-28-49-340Z_01a1fe4b-97bc-75ed-9c35-0b4761b3b045.jsonl",
+   "entry": "338392c0",
+   "original_prompt_tokens": 60180,
+   "messages": 53,
+   "tools": 28,
+   "request_sha256": "0c3dd633bcd3072cba4d11635ef101994d0047606578e818a2de8a4f05a331de",
+   "original_tools_called": [
+    "bash"
+   ],
+   "original_args_sha256": "c971b14c2a9070c20ca45cad570278c0b6483bbc8591d882644c0cd6630ea3b9"
+  },
+  {
+   "id": "cut10",
+   "session": "2026-11-21T13-28-49-340Z_01a1fe4b-97bc-75ed-9c35-0b4761b3b045.jsonl",
+   "entry": "fb79f20d",
+   "original_prompt_tokens": 159547,
+   "messages": 149,
+   "tools": 28,
+   "request_sha256": "7d58e5c0794ebbd296ffab31ab4ead1f5e7522ebbe9ace66176325012cdf45f3",
+   "original_tools_called": [
+    "bash"
+   ],
+   "original_args_sha256": "ab14faaa4ce023648962b3fcc3ff5f9dd4f1a51b560145293e9218a8c71eedcf"
+  }
+ ]
+}

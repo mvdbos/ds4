@@ -1,0 +1,3855 @@
+{
+ "recipe": "C",
+ "baseline": "/Users/matthijs/Projects/ds4/gguf/Qwen3.8-Flash-Next-Q4-Splash.gguf",
+ "baseline_bytes": 177381539840,
+ "candidate": "/Users/matthijs/Models/qwen38-splash-hybrid/Qwen3.8-Flash-Next-Q4-Splash-C.gguf",
+ "candidate_bytes": 264478883840,
+ "appended_bytes": 87097344000,
+ "fidelity_tensors": 120,
+ "appended_tensors": 144,
+ "readback_failures": [],
+ "header_bytes": 11025120,
+ "seconds": 127.6,
+ "changes": [
+  {
+   "tensor": "blk.0.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00002-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177269261600,
+   "bytes": 163840,
+   "sha256": "6b720fdc6cd7bdbcf8408b9c26a78c42cf0d605ec9931e1baec010e772f8758b"
+  },
+  {
+   "tensor": "blk.0.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00002-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177269425440,
+   "bytes": 163840,
+   "sha256": "b9c3979957151e15a196e04685f9261db33d51bf8c79dc3ece3e651ed66ed2e0"
+  },
+  {
+   "tensor": "blk.1.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00002-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177269589280,
+   "bytes": 163840,
+   "sha256": "b612d3a79579e1eaedf8c2a877b3486cef7ffda0ee21f101f043004aa96a7e72"
+  },
+  {
+   "tensor": "blk.1.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00002-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177269753120,
+   "bytes": 163840,
+   "sha256": "9c996d5870f8743b0a0f7752ef085e0281799f50d370049fdd3d0de7c8c65068"
+  },
+  {
+   "tensor": "blk.10.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177285645600,
+   "bytes": 163840,
+   "sha256": "c53aa942aca8364c8a25f1a99adae6dbe36bfdae6340f1d726098f5f3d0c2d29"
+  },
+  {
+   "tensor": "blk.10.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177285809440,
+   "bytes": 163840,
+   "sha256": "c5c4b9afed7544fcf88edb5365318f96372c3e7768d3886f129e7d9ac6b89261"
+  },
+  {
+   "tensor": "blk.11.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177285973280,
+   "bytes": 163840,
+   "sha256": "4b59d2b56d14c4918b56b8acd3c273f9a70124a9cc3cc214f82a9a4f35ab394f"
+  },
+  {
+   "tensor": "blk.11.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177286137120,
+   "bytes": 163840,
+   "sha256": "6df2c2695f812abfb3d9357deba1deb9c8c654a5ee8c74e52db82651048d12a9"
+  },
+  {
+   "tensor": "blk.11.indexer.k_proj.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "source_type": "BF16",
+   "type": "F32",
+   "dims": [
+    2560,
+    128
+   ],
+   "offset": 177291543840,
+   "bytes": 1310720,
+   "sha256": "711eb04bd3fcd4be3b2dd4bbf4976d29f78a1a37b4d393ea646f44a1efe7ca1c"
+  },
+  {
+   "tensor": "blk.11.indexer.q_proj.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "source_type": "BF16",
+   "type": "F32",
+   "dims": [
+    2560,
+    512
+   ],
+   "offset": 177286300960,
+   "bytes": 5242880,
+   "sha256": "5cc93b0312f13be7accf3fa2dd2921ec1d9387aa851aec25ad378bd9b38b4c48"
+  },
+  {
+   "tensor": "blk.12.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177292854560,
+   "bytes": 163840,
+   "sha256": "214f8464c702c59432fec64ed5a0d00f767385a86d2eb4dd7f7cea08cbb877fa"
+  },
+  {
+   "tensor": "blk.12.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177293018400,
+   "bytes": 163840,
+   "sha256": "6c2e74044323697aff211f2e0c73f130036b6d04f48b850f325ad2457d015d42"
+  },
+  {
+   "tensor": "blk.13.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177293182240,
+   "bytes": 163840,
+   "sha256": "dd1405238a69afeb5415aa55cd6ea2e936658b816d8c188ea4f2c2dbcdbaeb47"
+  },
+  {
+   "tensor": "blk.13.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177293346080,
+   "bytes": 163840,
+   "sha256": "a1b190b860928544e87b8a769f17b661df42d44481f4b9bd01907c2d6a62db93"
+  },
+  {
+   "tensor": "blk.14.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177293509920,
+   "bytes": 163840,
+   "sha256": "b3d30c10085aad29b14ed93ff647aadec8fa45f066fff8be5c9d19e35e5d45ba"
+  },
+  {
+   "tensor": "blk.14.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177293673760,
+   "bytes": 163840,
+   "sha256": "940f55370b33f89f28132cbe7b1dcb04ee2edbfd4d5fa02a3c0c5cfa64564582"
+  },
+  {
+   "tensor": "blk.15.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177293837600,
+   "bytes": 163840,
+   "sha256": "3ce6f8b4d6b6e7860a27994de14c1140acf053bdeab9204bbd75255d32fdf8d4"
+  },
+  {
+   "tensor": "blk.15.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177294001440,
+   "bytes": 163840,
+   "sha256": "f92c2212c8370aa1b933d8e15554fb155c92bae176d1a7f1b7cbe62cfdbf2d9c"
+  },
+  {
+   "tensor": "blk.15.indexer.k_proj.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "source_type": "BF16",
+   "type": "F32",
+   "dims": [
+    2560,
+    128
+   ],
+   "offset": 177299408160,
+   "bytes": 1310720,
+   "sha256": "a39c37bf68f55689b22d70246647f68f8ec90cf22b0bd41bf6e4a21d503358bc"
+  },
+  {
+   "tensor": "blk.15.indexer.q_proj.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "source_type": "BF16",
+   "type": "F32",
+   "dims": [
+    2560,
+    512
+   ],
+   "offset": 177294165280,
+   "bytes": 5242880,
+   "sha256": "e79bb1e2b9ec8fcd2aa090f37dac034e177434e82d39735bc26ac0bf77c9c480"
+  },
+  {
+   "tensor": "blk.16.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177300718880,
+   "bytes": 163840,
+   "sha256": "6cab0dba51361fae0eb98c7cec82ea4a68dd504907fa88d7a28b936620e12445"
+  },
+  {
+   "tensor": "blk.16.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177300882720,
+   "bytes": 163840,
+   "sha256": "4822989586dc57b989a1571805c6ceacb3cec517a06350a6d1b2a606beccbe06"
+  },
+  {
+   "tensor": "blk.17.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177301046560,
+   "bytes": 163840,
+   "sha256": "7b2d5463ddc043d6e7339a682404c6de27151344af6cd915113ca1bfae11d350"
+  },
+  {
+   "tensor": "blk.17.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177301210400,
+   "bytes": 163840,
+   "sha256": "0f648d2f33a22c3dd811c425590ad91abef7eeb5b38b6d6d85a58142ee92ce2d"
+  },
+  {
+   "tensor": "blk.18.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177301374240,
+   "bytes": 163840,
+   "sha256": "d5b730d7d9510356b517ff48a3916acc88e02c14cd1bfd807897bd4c0f79535f"
+  },
+  {
+   "tensor": "blk.18.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177301538080,
+   "bytes": 163840,
+   "sha256": "142a433c10044f6f77e21ecfb7517dbdc03e4991712039b4cbd70bd9c109d84a"
+  },
+  {
+   "tensor": "blk.19.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177301701920,
+   "bytes": 163840,
+   "sha256": "a8e23f753828772be0da9f65b22cdddff940c644fe582ee4e88fe09879b28864"
+  },
+  {
+   "tensor": "blk.19.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177301865760,
+   "bytes": 163840,
+   "sha256": "f9452bf83ca4b8d964a0d319d5bf1a40596a3cdd920debab18ae0b7442705676"
+  },
+  {
+   "tensor": "blk.19.indexer.k_proj.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "source_type": "BF16",
+   "type": "F32",
+   "dims": [
+    2560,
+    128
+   ],
+   "offset": 177307272480,
+   "bytes": 1310720,
+   "sha256": "3e7b8b4bf7cb6895ff95f56372d01cfd98b8b2083bd042ee9a5e65d8dbdfbf7d"
+  },
+  {
+   "tensor": "blk.19.indexer.q_proj.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "source_type": "BF16",
+   "type": "F32",
+   "dims": [
+    2560,
+    512
+   ],
+   "offset": 177302029600,
+   "bytes": 5242880,
+   "sha256": "32e087a43089f76e8c84bb69c83fad7ec3d4ce90642dab97b13d12ded3123d6c"
+  },
+  {
+   "tensor": "blk.2.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177269916960,
+   "bytes": 163840,
+   "sha256": "b3ae04c91b882a316da121403e7464092131d564b0719da6ad0b2701ca137d12"
+  },
+  {
+   "tensor": "blk.2.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177270080800,
+   "bytes": 163840,
+   "sha256": "1a3e510b9556a75b428585b8b5570a076039c72e87d18196e1fc9a34b8d09e7d"
+  },
+  {
+   "tensor": "blk.20.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177308583200,
+   "bytes": 163840,
+   "sha256": "bb10d68bd1830afe1cdb586e3ca659693486c72b843642fb4d63cddb5b830bb1"
+  },
+  {
+   "tensor": "blk.20.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177308747040,
+   "bytes": 163840,
+   "sha256": "ebe5fd5298297cc2982f12b10067420c919e0e2b0920bb0e406e3f1c72deec2d"
+  },
+  {
+   "tensor": "blk.21.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177308910880,
+   "bytes": 163840,
+   "sha256": "c27694911f4fb531774a72cd2b6aeb32a85a1a5dcc08ff741b2048fff24ae50f"
+  },
+  {
+   "tensor": "blk.21.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177309074720,
+   "bytes": 163840,
+   "sha256": "1ea7ca22b8072340695e9405b9c3ea63949d24286e7501057a0420bbfda7850c"
+  },
+  {
+   "tensor": "blk.22.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177309238560,
+   "bytes": 163840,
+   "sha256": "3bab34a85778735988f257db807c3e6b7d4b8e9392bb6853ce393ba5c96e6ea1"
+  },
+  {
+   "tensor": "blk.22.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177309402400,
+   "bytes": 163840,
+   "sha256": "1a59673f28601ff85687ed6a9dfca5676ca9398444d6f4d7facb7a3e2fe7abf7"
+  },
+  {
+   "tensor": "blk.23.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177309566240,
+   "bytes": 163840,
+   "sha256": "fa932e0eecbbdf74ae7f45f0cd104a9d2451f6e2f36df59ec337df9b501874d1"
+  },
+  {
+   "tensor": "blk.23.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177309730080,
+   "bytes": 163840,
+   "sha256": "c1499ee551ce571f461ccd49ed5adc255fc4fdd947c045c169292068c4a60417"
+  },
+  {
+   "tensor": "blk.23.indexer.k_proj.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "source_type": "BF16",
+   "type": "F32",
+   "dims": [
+    2560,
+    128
+   ],
+   "offset": 177315136800,
+   "bytes": 1310720,
+   "sha256": "de1f5ec2090c83e96a3354fdd08cab6a72688f42e431e7796fb35d3ad758b65e"
+  },
+  {
+   "tensor": "blk.23.indexer.q_proj.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "source_type": "BF16",
+   "type": "F32",
+   "dims": [
+    2560,
+    512
+   ],
+   "offset": 177309893920,
+   "bytes": 5242880,
+   "sha256": "fcb02ed09c2a68c2580d792d8d6d6f686ed4e197278022a88cda8526655e7f73"
+  },
+  {
+   "tensor": "blk.24.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177316447520,
+   "bytes": 163840,
+   "sha256": "340bbddeee76b7fb2a62ef36bfb341cde369a84f1b9f8541806adf67a739aed2"
+  },
+  {
+   "tensor": "blk.24.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177316611360,
+   "bytes": 163840,
+   "sha256": "a92ebd871c097186d4823db9f3561997fd6adc360ec894faf043d00802da13bf"
+  },
+  {
+   "tensor": "blk.25.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177316775200,
+   "bytes": 163840,
+   "sha256": "3d73afe7c062cb7ec2abaf5ea0447f258d7082cb00257ae81aaa2b03b738ddee"
+  },
+  {
+   "tensor": "blk.25.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177316939040,
+   "bytes": 163840,
+   "sha256": "99fa67a7d5e87d17743393340318dd6623944dffa7e81aaea715b82ee8dc6fd0"
+  },
+  {
+   "tensor": "blk.26.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177317102880,
+   "bytes": 163840,
+   "sha256": "839b12a4a7efbc4a857b762e3f2b27c71ff5c5b5fa10537b3c138800895c03d5"
+  },
+  {
+   "tensor": "blk.26.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177317266720,
+   "bytes": 163840,
+   "sha256": "947dcb4bc7b33a0dd60bc0060952d9fa3bed6b72b50c675dc775fc1ab518d0fc"
+  },
+  {
+   "tensor": "blk.27.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177317430560,
+   "bytes": 163840,
+   "sha256": "f37c030ce893beba94b38d354c8a50a5e5f7e55744a0113d82a6a93bc7bf46cf"
+  },
+  {
+   "tensor": "blk.27.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177317594400,
+   "bytes": 163840,
+   "sha256": "c99fb280c11a7757a60da46bdd2a4006837a9ef98b03fb49da80bc3e674439b2"
+  },
+  {
+   "tensor": "blk.27.indexer.k_proj.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "source_type": "BF16",
+   "type": "F32",
+   "dims": [
+    2560,
+    128
+   ],
+   "offset": 177323001120,
+   "bytes": 1310720,
+   "sha256": "b0c1347d6653d543d04f8646e792e7e734662e346dbaf1f10117fe0c6b40acce"
+  },
+  {
+   "tensor": "blk.27.indexer.q_proj.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "source_type": "BF16",
+   "type": "F32",
+   "dims": [
+    2560,
+    512
+   ],
+   "offset": 177317758240,
+   "bytes": 5242880,
+   "sha256": "72b7a60691b42a60a81d4b2c526758e257b0eeb300fd2bf8e991a947c3154b53"
+  },
+  {
+   "tensor": "blk.28.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177324311840,
+   "bytes": 163840,
+   "sha256": "e58ea39f3f11788130ed98aa5fc588b8a12e6a8df7226443b40c01487f706f9d"
+  },
+  {
+   "tensor": "blk.28.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177324475680,
+   "bytes": 163840,
+   "sha256": "63ea331f265589d7af20248c47aecc85eac7509912ed1af107f0dbf99ab288d3"
+  },
+  {
+   "tensor": "blk.29.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177324639520,
+   "bytes": 163840,
+   "sha256": "53b7b8b5d9585cdc314877d1a00490641d4cd746f11256d071ffcf4b44b9d99f"
+  },
+  {
+   "tensor": "blk.29.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177324803360,
+   "bytes": 163840,
+   "sha256": "5cb148e9f20f726a9a3b8dcdca191bd288bb31653fcf61be36a7b1de699516d6"
+  },
+  {
+   "tensor": "blk.3.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177270244640,
+   "bytes": 163840,
+   "sha256": "7e20d6bbc16b501264684b72956a1b7a016ec7bbbc48c1bc5ad936c70fc27d9b"
+  },
+  {
+   "tensor": "blk.3.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177270408480,
+   "bytes": 163840,
+   "sha256": "1760a37b99c05793d633516cade510057b5a4beb02b21fce1bcd71c1c79a9f35"
+  },
+  {
+   "tensor": "blk.3.indexer.k_proj.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "source_type": "BF16",
+   "type": "F32",
+   "dims": [
+    2560,
+    128
+   ],
+   "offset": 177275815200,
+   "bytes": 1310720,
+   "sha256": "3b187b5eaaad90a449e9b7c7ff78984a8feb9dccc8a22e386f31a06adf2b80d5"
+  },
+  {
+   "tensor": "blk.3.indexer.q_proj.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "source_type": "BF16",
+   "type": "F32",
+   "dims": [
+    2560,
+    512
+   ],
+   "offset": 177270572320,
+   "bytes": 5242880,
+   "sha256": "3fe27edb10de76cee94fa7d9ebcef9d96d7c76450b66d380daee230e21e13d5f"
+  },
+  {
+   "tensor": "blk.30.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177324967200,
+   "bytes": 163840,
+   "sha256": "4329ce1e7d886cc59269b52888b392f1e13c32a2e9bf7d8d800a67ec8ccb9beb"
+  },
+  {
+   "tensor": "blk.30.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177325131040,
+   "bytes": 163840,
+   "sha256": "561c365ea63df3aab4376a401005082976dd6f4737efbe3a23347162e284725b"
+  },
+  {
+   "tensor": "blk.31.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177325294880,
+   "bytes": 163840,
+   "sha256": "d5db2da4a0b708916aba9f8444f93aaee02b72d080ce4fe1110d6b10030fb619"
+  },
+  {
+   "tensor": "blk.31.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177325458720,
+   "bytes": 163840,
+   "sha256": "300dddc22c1a0611c14741fe6a2f87d2ca913b13f3b7f9224c7e8cd3c350335c"
+  },
+  {
+   "tensor": "blk.31.indexer.k_proj.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "source_type": "BF16",
+   "type": "F32",
+   "dims": [
+    2560,
+    128
+   ],
+   "offset": 177330865440,
+   "bytes": 1310720,
+   "sha256": "7e5da9478f923fe4f31ad773ff38b2ecadd82de4f89852d7a0633f04a45e2ec5"
+  },
+  {
+   "tensor": "blk.31.indexer.q_proj.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "source_type": "BF16",
+   "type": "F32",
+   "dims": [
+    2560,
+    512
+   ],
+   "offset": 177325622560,
+   "bytes": 5242880,
+   "sha256": "50ab1767e89a7d84043e3c878d1afa8d9a97ea9fb808220d649beda4f18bfd1f"
+  },
+  {
+   "tensor": "blk.32.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177332176160,
+   "bytes": 163840,
+   "sha256": "a1739d86703988f801f25cb357c0037c5dae3c82bc5add8288f3a69ef20cc4f2"
+  },
+  {
+   "tensor": "blk.32.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177332340000,
+   "bytes": 163840,
+   "sha256": "790d62510ab11a04677f358aebd872ded7b5695cc5581e8722b347a61680988b"
+  },
+  {
+   "tensor": "blk.33.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177332503840,
+   "bytes": 163840,
+   "sha256": "dfac1d49bd6eb78bcfc7811c228fc441058cb48f8d303ea2cb870a7eac8fadcb"
+  },
+  {
+   "tensor": "blk.33.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177332667680,
+   "bytes": 163840,
+   "sha256": "f3167ff9b804ac7e1ea741d4dd90cac9dc2523f087a0a5b88c3ff68ecd5b3533"
+  },
+  {
+   "tensor": "blk.34.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177332831520,
+   "bytes": 163840,
+   "sha256": "8428f1bc1addb557edf808374dd349f75bcfa6781fbec5b9d3ce894dc377fa77"
+  },
+  {
+   "tensor": "blk.34.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177332995360,
+   "bytes": 163840,
+   "sha256": "4f6f63109ceb4cbf697fc1451745c43f73a0a8f65e00ea43307a28bf37b721a8"
+  },
+  {
+   "tensor": "blk.35.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177333159200,
+   "bytes": 163840,
+   "sha256": "9f56d5adedda110d1dfbd510198f680e1aed6890e3ab348bc453bc145a046382"
+  },
+  {
+   "tensor": "blk.35.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177333323040,
+   "bytes": 163840,
+   "sha256": "562c9fec4dbc1acf2838ec18451964c83f30684d4792e4118bb3be58b53668f1"
+  },
+  {
+   "tensor": "blk.35.indexer.k_proj.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "source_type": "BF16",
+   "type": "F32",
+   "dims": [
+    2560,
+    128
+   ],
+   "offset": 177338729760,
+   "bytes": 1310720,
+   "sha256": "6f1d6685022b2c1096af6aa4325b08edc6c93e7f41a51bd53f6a164789ba3337"
+  },
+  {
+   "tensor": "blk.35.indexer.q_proj.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "source_type": "BF16",
+   "type": "F32",
+   "dims": [
+    2560,
+    512
+   ],
+   "offset": 177333486880,
+   "bytes": 5242880,
+   "sha256": "b9696cef100c30bf4bf4b6e843a8f7766447a6b0e7ef60ab28de7adf244d075e"
+  },
+  {
+   "tensor": "blk.36.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177340040480,
+   "bytes": 163840,
+   "sha256": "839c52a9ebd55aa98ea2bfeeec521a092623be34162263e09ac4c993a29df050"
+  },
+  {
+   "tensor": "blk.36.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177340204320,
+   "bytes": 163840,
+   "sha256": "9d7f3592f2f342935bd35c9e91a543970ba4ba28da33139777b9a43bd81d8fa4"
+  },
+  {
+   "tensor": "blk.37.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177340368160,
+   "bytes": 163840,
+   "sha256": "bf4b628ac99d312ba9aa9348367fe17c07d3b441f094b44b0e87f9d8763d8b62"
+  },
+  {
+   "tensor": "blk.37.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177340532000,
+   "bytes": 163840,
+   "sha256": "fce0134dd34102b1ba819635197aad94a8a507609cf12e9ff1e79c2776a973fc"
+  },
+  {
+   "tensor": "blk.38.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177340695840,
+   "bytes": 163840,
+   "sha256": "313adb3b759ab75836eb738b538aeff520c63f3185fdd4671043c2da6cf50e74"
+  },
+  {
+   "tensor": "blk.38.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177340859680,
+   "bytes": 163840,
+   "sha256": "93edf66fd6f00eae36a9af11054bf142f3000216ee5d948fed29d8832daa21e0"
+  },
+  {
+   "tensor": "blk.39.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177341023520,
+   "bytes": 163840,
+   "sha256": "da636c3fde22fcd641cd636084ae511f18021a60853efaf66625a6d4b2dc8409"
+  },
+  {
+   "tensor": "blk.39.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177341187360,
+   "bytes": 163840,
+   "sha256": "359a7b4e2f6a8408742f9a0574dd49698700b9b8cb7c7f2c9b6b4c60e601fbec"
+  },
+  {
+   "tensor": "blk.39.indexer.k_proj.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "source_type": "BF16",
+   "type": "F32",
+   "dims": [
+    2560,
+    128
+   ],
+   "offset": 177346594080,
+   "bytes": 1310720,
+   "sha256": "7483e70af345be0fafe5bf36b5e00bdaf4f44cfcb32c0a875b32b0c37a6869c6"
+  },
+  {
+   "tensor": "blk.39.indexer.q_proj.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "source_type": "BF16",
+   "type": "F32",
+   "dims": [
+    2560,
+    512
+   ],
+   "offset": 177341351200,
+   "bytes": 5242880,
+   "sha256": "96d76d23447133f7c9d4c02d9c076c4322f8ed6a4df525bb5af79c1b2eb491dd"
+  },
+  {
+   "tensor": "blk.4.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177277125920,
+   "bytes": 163840,
+   "sha256": "54e77a579ccdc7eeb0d6a6c38ef2c988b8a39dae328a0f34fcfdc1a0955b6144"
+  },
+  {
+   "tensor": "blk.4.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177277289760,
+   "bytes": 163840,
+   "sha256": "f1027b69da6fbd66d8c3bc2b8c6c1b880720237e9c4727f8b05ab2a3fa0afe52"
+  },
+  {
+   "tensor": "blk.40.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177347904800,
+   "bytes": 163840,
+   "sha256": "7dc0b8a93a0428842702bbcb33f3f7820b997fe85aa44702becd38e91a5af797"
+  },
+  {
+   "tensor": "blk.40.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177348068640,
+   "bytes": 163840,
+   "sha256": "867e5582406ce9d254e39126b3a08555ab19e7f7d28470b52ab24fcb7d13799a"
+  },
+  {
+   "tensor": "blk.41.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177348232480,
+   "bytes": 163840,
+   "sha256": "532004b25478074dbf83a68c14c82303bea605bee0fe0888145cdcbe9491f475"
+  },
+  {
+   "tensor": "blk.41.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177348396320,
+   "bytes": 163840,
+   "sha256": "9a95185d64b4b2f42791a52cb93ecc820294e070ff04e29ca4204de5f369406a"
+  },
+  {
+   "tensor": "blk.42.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177348560160,
+   "bytes": 163840,
+   "sha256": "079bb5a3e4163241c9ea6d9ad47176daa9908c1942bfad8cf37e676be54939d0"
+  },
+  {
+   "tensor": "blk.42.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177348724000,
+   "bytes": 163840,
+   "sha256": "1383482e4c363a3ab8726fe6238c263290640eed882060f649470b3d8fe5b8ab"
+  },
+  {
+   "tensor": "blk.43.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177348887840,
+   "bytes": 163840,
+   "sha256": "bf3c97cd1aa02bcf129c68e31d6c191485f28f5b792c09e62b279df782cb77af"
+  },
+  {
+   "tensor": "blk.43.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177349051680,
+   "bytes": 163840,
+   "sha256": "c7e5a713d542e58aecacdf5680440e685686a879604d168fc768ffeccf321f87"
+  },
+  {
+   "tensor": "blk.43.indexer.k_proj.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "source_type": "BF16",
+   "type": "F32",
+   "dims": [
+    2560,
+    128
+   ],
+   "offset": 177354458400,
+   "bytes": 1310720,
+   "sha256": "d900777ff351e1c9dadcfa4cecf03c37d027a5fa63bea273bf11d1ff0f28a17e"
+  },
+  {
+   "tensor": "blk.43.indexer.q_proj.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "source_type": "BF16",
+   "type": "F32",
+   "dims": [
+    2560,
+    512
+   ],
+   "offset": 177349215520,
+   "bytes": 5242880,
+   "sha256": "c669782189d26f798bd41189593579d0fb136c04438a339d6d677c4b8e5edfcc"
+  },
+  {
+   "tensor": "blk.44.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177355769120,
+   "bytes": 163840,
+   "sha256": "5c88d64ac39a4fe3c657390db8f043f7bc7f873b61f5e365bf98760166a442f2"
+  },
+  {
+   "tensor": "blk.44.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177355932960,
+   "bytes": 163840,
+   "sha256": "06c673c73e1892af91dbd6436534379bc76592a8e7d480dac6287f926af867d0"
+  },
+  {
+   "tensor": "blk.45.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177356096800,
+   "bytes": 163840,
+   "sha256": "ddc89755d431cedf9fec9eb9b21c93a0d4758956c118e93ab1eaba1eacfa05cc"
+  },
+  {
+   "tensor": "blk.45.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177356260640,
+   "bytes": 163840,
+   "sha256": "ac5c78cc702f28b862212b02b06b5fbd927d987c6607cadeb5acb4f182b33fe2"
+  },
+  {
+   "tensor": "blk.46.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177356424480,
+   "bytes": 163840,
+   "sha256": "c8be826168c2b0bed1f584ae2491d0564b18a43d8202c6d3208375ae862738d4"
+  },
+  {
+   "tensor": "blk.46.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177356588320,
+   "bytes": 163840,
+   "sha256": "e2570ffc654b35fffbbdef959041454c9decca19063d6d895ef9c739f399822f"
+  },
+  {
+   "tensor": "blk.47.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177356752160,
+   "bytes": 163840,
+   "sha256": "ff8e7f980c9481cdbc9c27b63ad62a743b3d38129613976a6e4e3dadd3aea5fd"
+  },
+  {
+   "tensor": "blk.47.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177356916000,
+   "bytes": 163840,
+   "sha256": "85c61bf15c4c11e306e359b951ec0b95eea4aa3e4fddc2c777ab8529e8c783b0"
+  },
+  {
+   "tensor": "blk.47.indexer.k_proj.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "source_type": "BF16",
+   "type": "F32",
+   "dims": [
+    2560,
+    128
+   ],
+   "offset": 177362322720,
+   "bytes": 1310720,
+   "sha256": "b01591e98f62d4ab3e65ea2aaaafb788024f912b055585f9a26af0c507cf79ea"
+  },
+  {
+   "tensor": "blk.47.indexer.q_proj.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "source_type": "BF16",
+   "type": "F32",
+   "dims": [
+    2560,
+    512
+   ],
+   "offset": 177357079840,
+   "bytes": 5242880,
+   "sha256": "3438402b1930bf31fdd85976f2bb1e0679419315b3fdc4eb9a4aa8b2e48f2502"
+  },
+  {
+   "tensor": "blk.5.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177277453600,
+   "bytes": 163840,
+   "sha256": "f3f242b79e37c1bfc57f571c0ad58b1dd696929589c8ab886f2960938b74a5a6"
+  },
+  {
+   "tensor": "blk.5.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177277617440,
+   "bytes": 163840,
+   "sha256": "69440c8f41bca5d04ec1f1f8cb44722e75d0188e71c1fe56e82b41d68e0036d7"
+  },
+  {
+   "tensor": "blk.6.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177277781280,
+   "bytes": 163840,
+   "sha256": "bf52efb059b859114e1accbca71ec8a9aa4f5352db2bc05a7f660230c19e8a8e"
+  },
+  {
+   "tensor": "blk.6.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177277945120,
+   "bytes": 163840,
+   "sha256": "260e641d4e566f7d952c2a270abed89ad101d70e9a8b6f738b42bac9deb2e5ce"
+  },
+  {
+   "tensor": "blk.7.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177278108960,
+   "bytes": 163840,
+   "sha256": "b57b6d0557bce84f560f57616e2b36aa63e0b714990d722545864f592585446e"
+  },
+  {
+   "tensor": "blk.7.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177278272800,
+   "bytes": 163840,
+   "sha256": "d70a266548cc4c5262a8deedac3148219bc8f28fcaefc0beb23b2ba37adf02b8"
+  },
+  {
+   "tensor": "blk.7.indexer.k_proj.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "source_type": "BF16",
+   "type": "F32",
+   "dims": [
+    2560,
+    128
+   ],
+   "offset": 177283679520,
+   "bytes": 1310720,
+   "sha256": "d6e59a1071aaafade559b9aab1cd0cd17f217b89b797a066179174b44107af04"
+  },
+  {
+   "tensor": "blk.7.indexer.q_proj.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "source_type": "BF16",
+   "type": "F32",
+   "dims": [
+    2560,
+    512
+   ],
+   "offset": 177278436640,
+   "bytes": 5242880,
+   "sha256": "244aed0f2efb9e3266342e73d31a65ce0188197891486fc03d568ee9acc71350"
+  },
+  {
+   "tensor": "blk.8.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177284990240,
+   "bytes": 163840,
+   "sha256": "32f52b688c9fcd8155de68933f9f0b20774f17a1acfd8c7fe8cd31021afe43d6"
+  },
+  {
+   "tensor": "blk.8.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177285154080,
+   "bytes": 163840,
+   "sha256": "699b036ecd1a6fa06fc0a338408a4dbbd2baa6ad629768736ed462853deb1571"
+  },
+  {
+   "tensor": "blk.9.hc_attn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177285317920,
+   "bytes": 163840,
+   "sha256": "cb81010341c6a8eaec2a4f6daf4d2149a8468e722fcbad9e42e46f2c672faa14"
+  },
+  {
+   "tensor": "blk.9.hc_ffn_inject.weight",
+   "kind": "fidelity_in_place",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "source_type": "F32",
+   "type": "F32",
+   "dims": [
+    10240,
+    4
+   ],
+   "offset": 177285481760,
+   "bytes": 163840,
+   "sha256": "0415f668a42e92c0732e285b76e45deee23bfc3f762829f4f5fdf5ea463f73a4"
+  },
+  {
+   "tensor": "blk.0.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00002-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 177370514720,
+   "bytes": 576716800,
+   "sha256": "9fb9d2936475c17c0c4b71d112f500fce66b3f2570d54c6062d54d3c71c48d30"
+  },
+  {
+   "tensor": "blk.0.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00002-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 177947231520,
+   "bytes": 576716800,
+   "sha256": "0a7190e6daac388775ff6ae3e667bfea6adb592b4353ccf137c6210f9e447d80"
+  },
+  {
+   "tensor": "blk.0.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00002-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 178523948320,
+   "bytes": 629145600,
+   "sha256": "ae634e12a79dc0f4bee3b0961e01d8c1f4621091c4727fbb881f28b6cdd06562"
+  },
+  {
+   "tensor": "blk.1.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00002-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 179153093920,
+   "bytes": 576716800,
+   "sha256": "00b6dc443ce2c9409942c1f43d74940ad55ca1eafe5435b6a2cc2833533541c0"
+  },
+  {
+   "tensor": "blk.1.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00002-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 179729810720,
+   "bytes": 576716800,
+   "sha256": "f099a5c75cfdaab8526dd3aba332d11def318b99a14f6a849cfd12abbc4fb539"
+  },
+  {
+   "tensor": "blk.1.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00002-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 180306527520,
+   "bytes": 629145600,
+   "sha256": "6b0bba46f694da0792e774f83d5d9ec40072c3f7822048b4095bd8deaa131102"
+  },
+  {
+   "tensor": "blk.2.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q6_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 180935673120,
+   "bytes": 688128000,
+   "sha256": "01d90f6609f3331db60f120a77dd29a2b37bb9888f460e37fb6c797f0c20e2ee"
+  },
+  {
+   "tensor": "blk.2.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q6_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 181623801120,
+   "bytes": 688128000,
+   "sha256": "531b0328b06022175eb265e5ebc2c3c123141f5819b56ca2d7137e9407639d90"
+  },
+  {
+   "tensor": "blk.2.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q8_0",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 182311929120,
+   "bytes": 891289600,
+   "sha256": "5f81627a1dc88e06c0023bd87fcd5a0409bc16fb3d6682d3287e9cbd557e92ee"
+  },
+  {
+   "tensor": "blk.3.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 183203218720,
+   "bytes": 576716800,
+   "sha256": "b5b2cf6f18b12a9a5c271d30e60559731eb2854bfa2e0cdc70ed2a0e6fdf5dd0"
+  },
+  {
+   "tensor": "blk.3.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 183779935520,
+   "bytes": 576716800,
+   "sha256": "1fb13029f43dd005a9c5341493ac0d9dafad7d2c5edd87c40e85eceb7b4e4438"
+  },
+  {
+   "tensor": "blk.3.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 184356652320,
+   "bytes": 629145600,
+   "sha256": "35e44cff331a94082ae47879b53c18c8aec60a8dfcde1758e894cf39d3af3cb9"
+  },
+  {
+   "tensor": "blk.4.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 184985797920,
+   "bytes": 576716800,
+   "sha256": "b9ecae4beceab8f2fcefce92190a06c170b8b440d3ae591975634b80c1b17faa"
+  },
+  {
+   "tensor": "blk.4.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 185562514720,
+   "bytes": 576716800,
+   "sha256": "e1200b1df7f0e25f2465b918c52490ceed57607eda92c6497bbf5ec6deecc70c"
+  },
+  {
+   "tensor": "blk.4.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q8_0",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 186139231520,
+   "bytes": 891289600,
+   "sha256": "e878d371b50944f0f1f9bf2d5be7c37f2b09eba642645608145710691e856368"
+  },
+  {
+   "tensor": "blk.5.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 187030521120,
+   "bytes": 576716800,
+   "sha256": "2d99dddde88545c1befe58c32c1b98e35256231321ffb3c9c09f7aea6835997d"
+  },
+  {
+   "tensor": "blk.5.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 187607237920,
+   "bytes": 576716800,
+   "sha256": "7772a06cc86bf7524bf4a4c8dca690e2961a5c3d16a107895f22800b5cccdcec"
+  },
+  {
+   "tensor": "blk.5.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 188183954720,
+   "bytes": 629145600,
+   "sha256": "ddf4e1e04faf5db63502dd86537929af61b5cb0257f0541cde7e527237e6ff3a"
+  },
+  {
+   "tensor": "blk.6.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 188813100320,
+   "bytes": 576716800,
+   "sha256": "300a90b574ea48201f573cad9334e0533cc5d15ec9491081b379e47e0c99b32b"
+  },
+  {
+   "tensor": "blk.6.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 189389817120,
+   "bytes": 576716800,
+   "sha256": "d7b7f109d99570f75b22a30fa4cc28fb3cf25878006c8e3de6f4baab4d292295"
+  },
+  {
+   "tensor": "blk.6.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 189966533920,
+   "bytes": 629145600,
+   "sha256": "10dd9c9c3a4a578785c4d47fe088cfa790d2314c05693daaebdc911ebe04a133"
+  },
+  {
+   "tensor": "blk.7.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 190595679520,
+   "bytes": 576716800,
+   "sha256": "5669ef336ec5e4a1cdc08b7359ee455df206e2265137d33ae8dcd6e4a3f413dc"
+  },
+  {
+   "tensor": "blk.7.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 191172396320,
+   "bytes": 576716800,
+   "sha256": "bd1524eca22c0ca46ef2386cf255c880e58c8b783ea99c937a55ae02514a3691"
+  },
+  {
+   "tensor": "blk.7.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 191749113120,
+   "bytes": 629145600,
+   "sha256": "4111828cc37003a565ca71ef412c1bb0c2d6b400272774f02af82c2edbd6d9d6"
+  },
+  {
+   "tensor": "blk.8.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 192378258720,
+   "bytes": 576716800,
+   "sha256": "2a8825c13327528f4c6d37e3e3e66f6faeff25119c64884d318ce457a93d6e8d"
+  },
+  {
+   "tensor": "blk.8.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 192954975520,
+   "bytes": 576716800,
+   "sha256": "4cba9b480953555b3939f5d8dc73083c3e171e83423c03e92d75a12f65ecbcd6"
+  },
+  {
+   "tensor": "blk.8.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 193531692320,
+   "bytes": 629145600,
+   "sha256": "581e0e74648afc9aa14fe28807c65c067875d16307fb3b91228744882b43aa6a"
+  },
+  {
+   "tensor": "blk.9.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 194160837920,
+   "bytes": 576716800,
+   "sha256": "f4f3e614d4c5130db438a2fc93bb7941823c2bed170175e9f2dbdc6b03cec23d"
+  },
+  {
+   "tensor": "blk.9.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 194737554720,
+   "bytes": 576716800,
+   "sha256": "87124adf996ff105e89df20d878c99b8a524fc3d85b9babc9c96147c33b52b50"
+  },
+  {
+   "tensor": "blk.9.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 195314271520,
+   "bytes": 629145600,
+   "sha256": "00feb6e284afc6a7dcc5bc572e9b0639ba9c47a91a11a88a77ce4462a2713b63"
+  },
+  {
+   "tensor": "blk.10.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 195943417120,
+   "bytes": 576716800,
+   "sha256": "b13d04be567d5f1c36ded7090fc5c73de6555a25fa38859936e025acdfbc5011"
+  },
+  {
+   "tensor": "blk.10.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 196520133920,
+   "bytes": 576716800,
+   "sha256": "d72fcca7ca73fd8d262f06ba828a1328516e19fe2144ccd7360a86c9572823e4"
+  },
+  {
+   "tensor": "blk.10.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 197096850720,
+   "bytes": 629145600,
+   "sha256": "61903a5be0cd7b04de704533a3064080a27f771e5a2f7c6776e93f94ad9aedd3"
+  },
+  {
+   "tensor": "blk.11.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 197725996320,
+   "bytes": 576716800,
+   "sha256": "05e998cc12da69d7008dbd4bed3bab37cea30d9f76f3788b6a6a540efcb5a234"
+  },
+  {
+   "tensor": "blk.11.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 198302713120,
+   "bytes": 576716800,
+   "sha256": "1945d365c80b4181cb1403274a9b22484d683eb5764d283c03b694a35d53c13d"
+  },
+  {
+   "tensor": "blk.11.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 198879429920,
+   "bytes": 629145600,
+   "sha256": "8a2cd7f6e5ed3f9d0318b8c08e5e421215be07cbfd1c269eb21171f4afafb9fd"
+  },
+  {
+   "tensor": "blk.12.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 199508575520,
+   "bytes": 576716800,
+   "sha256": "d7de58c1df36e980e890b5264e3e7257cf8957fcc95cb1ab98bd6ee04a8223c1"
+  },
+  {
+   "tensor": "blk.12.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 200085292320,
+   "bytes": 576716800,
+   "sha256": "4e36fca1de10dfdef1eb407fdf7260b812c4abfe0dabe0978348b83050e7783a"
+  },
+  {
+   "tensor": "blk.12.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 200662009120,
+   "bytes": 629145600,
+   "sha256": "7467db0694a4790f666046b407146130bf1ed98836e938387a68f70bfb21bfec"
+  },
+  {
+   "tensor": "blk.13.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 201291154720,
+   "bytes": 576716800,
+   "sha256": "9f1544916cb3fd25c356b4650d1766c96098d121b74c10bbdca083782898c226"
+  },
+  {
+   "tensor": "blk.13.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 201867871520,
+   "bytes": 576716800,
+   "sha256": "2c9fd9eb27de3872451dfbe4abec09436b18b3ec2b18b1505ba459d4451e6688"
+  },
+  {
+   "tensor": "blk.13.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 202444588320,
+   "bytes": 629145600,
+   "sha256": "099a2e4ae69cd510acd03170fdb2787717adb65d50a62a5d4a66efd19c891fa4"
+  },
+  {
+   "tensor": "blk.14.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 203073733920,
+   "bytes": 576716800,
+   "sha256": "e5db4c4f80e10200c3e5fde11a69e7788a0b74c8a2b2b166946b343208c2845a"
+  },
+  {
+   "tensor": "blk.14.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 203650450720,
+   "bytes": 576716800,
+   "sha256": "1ca96698162699382a7d6262aafc8a1879336863d98cd613e159efa7b416ac6d"
+  },
+  {
+   "tensor": "blk.14.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 204227167520,
+   "bytes": 629145600,
+   "sha256": "1aef6b8034d2d8978680f868ddb6029035ed7b09631b773b1f9f7322c979423f"
+  },
+  {
+   "tensor": "blk.15.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 204856313120,
+   "bytes": 576716800,
+   "sha256": "d4b2a4e83f7d50ebcf13e312ec4d800e93f4473a3a9217a22756d365e53fc390"
+  },
+  {
+   "tensor": "blk.15.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 205433029920,
+   "bytes": 576716800,
+   "sha256": "61b938ef12039c0e019077e3188dae8a85ae95d197d808a8f8c0a1a7585a3633"
+  },
+  {
+   "tensor": "blk.15.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 206009746720,
+   "bytes": 629145600,
+   "sha256": "92d0d94e94756bf5d5cee6b4edd47e476b2f0103f4f4bf134eacdc08ae1b48d6"
+  },
+  {
+   "tensor": "blk.16.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 206638892320,
+   "bytes": 576716800,
+   "sha256": "dbff4c211c2a07ef0a8581325cd0d7bdc1432e31a2bead87648427fa8e1c97b7"
+  },
+  {
+   "tensor": "blk.16.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 207215609120,
+   "bytes": 576716800,
+   "sha256": "054c463b886b1b5cc126803f5301b9d194ceebe4f05732876733a60ac6d255f5"
+  },
+  {
+   "tensor": "blk.16.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 207792325920,
+   "bytes": 629145600,
+   "sha256": "ad0ed22a6a63b4dc8cb7a19bad6a6656a59ad2a632b7539ff9c25e61126a7c43"
+  },
+  {
+   "tensor": "blk.17.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 208421471520,
+   "bytes": 576716800,
+   "sha256": "2b60ddf113d4667ce2c69c987930e9587bef137da7745efea1ee05d150da3464"
+  },
+  {
+   "tensor": "blk.17.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 208998188320,
+   "bytes": 576716800,
+   "sha256": "46abb74472e9b98a5ef467a0e4db9b6b35604f77eabe7f32f89c286bf4ab6b0a"
+  },
+  {
+   "tensor": "blk.17.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 209574905120,
+   "bytes": 629145600,
+   "sha256": "06d4b72642ee17d01022783a0045d159fab295a3e9cf471a7473a30c3bd07b6a"
+  },
+  {
+   "tensor": "blk.18.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 210204050720,
+   "bytes": 576716800,
+   "sha256": "28219f66c83429499130e2cc35a9b6acddf9bda3903c939ef3457304ea61db8a"
+  },
+  {
+   "tensor": "blk.18.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 210780767520,
+   "bytes": 576716800,
+   "sha256": "d4aba0e3b8c35b30e8e6e0df020b0aae8beb0d55b2c0186cbcd298a9ced1ca5f"
+  },
+  {
+   "tensor": "blk.18.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 211357484320,
+   "bytes": 629145600,
+   "sha256": "02668dad9d65e9b756e929c764b2230d80deab6ce2cc12bb8b3be643c0acc169"
+  },
+  {
+   "tensor": "blk.19.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 211986629920,
+   "bytes": 576716800,
+   "sha256": "7e090886b12500c7d364c511e337c02b54a518603c66f7d0f48cf73720a1a52e"
+  },
+  {
+   "tensor": "blk.19.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 212563346720,
+   "bytes": 576716800,
+   "sha256": "7b699e4c7b9ae6600379979db8ee8d73d2f2891323b8eedcfe50995410780acc"
+  },
+  {
+   "tensor": "blk.19.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 213140063520,
+   "bytes": 629145600,
+   "sha256": "fb13569b027a4d33122792bd0a5a2712393a9855ea0afa90b351d47f415266f6"
+  },
+  {
+   "tensor": "blk.20.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 213769209120,
+   "bytes": 576716800,
+   "sha256": "107eb1d629ff5aa034fbc1e2ee4c52313eca25e2f2c9ec3007e90babab6c4f28"
+  },
+  {
+   "tensor": "blk.20.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 214345925920,
+   "bytes": 576716800,
+   "sha256": "9a5348eda7dd72bce4d9f04a80d9733cde40efce92aad709f15a2ea10da8729b"
+  },
+  {
+   "tensor": "blk.20.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 214922642720,
+   "bytes": 629145600,
+   "sha256": "d3f749739578308078ade3ddf209ab0cf0f31efecef8719286d67a727e0128d5"
+  },
+  {
+   "tensor": "blk.21.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 215551788320,
+   "bytes": 576716800,
+   "sha256": "d968d8ad9af7b753b17c8fec4779fdc64efbc8b65961b0f883be58808b796405"
+  },
+  {
+   "tensor": "blk.21.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 216128505120,
+   "bytes": 576716800,
+   "sha256": "596fe3be111240d822d86eddf735b48dd2ae58023fbab56b3163052e113bf757"
+  },
+  {
+   "tensor": "blk.21.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 216705221920,
+   "bytes": 629145600,
+   "sha256": "98743dc00eb0f06897811be91f0556935644cea6d08103daefd5851afede672e"
+  },
+  {
+   "tensor": "blk.22.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 217334367520,
+   "bytes": 576716800,
+   "sha256": "8fab286dc80504f7b1c6aa7028674bc96ccc5cb0884c34e16d2b69f4354cf0c4"
+  },
+  {
+   "tensor": "blk.22.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 217911084320,
+   "bytes": 576716800,
+   "sha256": "9fb50e460a1738d5a986acd3ebb56c98f9bafe7e7fe1be23ebac0e544e1b061b"
+  },
+  {
+   "tensor": "blk.22.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 218487801120,
+   "bytes": 629145600,
+   "sha256": "1dfab2dd6f9824b10cf746a46af5e738cc7b0537fa2db469bd321d42e33d7fd9"
+  },
+  {
+   "tensor": "blk.23.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 219116946720,
+   "bytes": 576716800,
+   "sha256": "bf593d1ea2cb8a885aa059025e91058c8df66356cb674a9548e534813c29d627"
+  },
+  {
+   "tensor": "blk.23.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 219693663520,
+   "bytes": 576716800,
+   "sha256": "481fb5acccf59f3c2ee8e32bc15b085a7eed77c9090b67dc71a20f27e8e1347f"
+  },
+  {
+   "tensor": "blk.23.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 220270380320,
+   "bytes": 629145600,
+   "sha256": "8d20a8c8cabeae69bd487186fa4783dce05be11a0c72131dc0d9e2460a2aa6f5"
+  },
+  {
+   "tensor": "blk.24.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 220899525920,
+   "bytes": 576716800,
+   "sha256": "7840cd9ac81c410a57277b7a930ea8adfe1271e30a8b973884e5f0e4eddb4696"
+  },
+  {
+   "tensor": "blk.24.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 221476242720,
+   "bytes": 576716800,
+   "sha256": "487426c24558463f91c96b4e22a4603c816432f43a1fab1ec42f73b4d7f49897"
+  },
+  {
+   "tensor": "blk.24.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 222052959520,
+   "bytes": 629145600,
+   "sha256": "6ba51b70c03d38bfd681fda23e6c988e60f55e69e2825c3505d3eef4ab6af700"
+  },
+  {
+   "tensor": "blk.25.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 222682105120,
+   "bytes": 576716800,
+   "sha256": "9b2a3405457247feb13219048c95b1cf368f2cc5a78ee72eb8568339097a6e93"
+  },
+  {
+   "tensor": "blk.25.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 223258821920,
+   "bytes": 576716800,
+   "sha256": "2e4fd485cd02ef51612803c089dbf24d59565c8c2b99a8e814fe04c9f6d713cc"
+  },
+  {
+   "tensor": "blk.25.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 223835538720,
+   "bytes": 629145600,
+   "sha256": "7fb92901cc81efa4ea92baf4c55eb3a78b40158f364577d58780dfbe62949aca"
+  },
+  {
+   "tensor": "blk.26.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 224464684320,
+   "bytes": 576716800,
+   "sha256": "1a87c62c08e175c984c1e509df16352365cd9982ce1606cf3c703589f9293de9"
+  },
+  {
+   "tensor": "blk.26.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 225041401120,
+   "bytes": 576716800,
+   "sha256": "be8cfb7c5d63eec7c5164863c55c6a8586bb77041419f870aed5ded1cafe1255"
+  },
+  {
+   "tensor": "blk.26.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 225618117920,
+   "bytes": 629145600,
+   "sha256": "93b4487ebd332a15140e0cbd4d2add54cde84ba8624f24c6d816cdb91de904fb"
+  },
+  {
+   "tensor": "blk.27.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 226247263520,
+   "bytes": 576716800,
+   "sha256": "1ba8e323599c19321551f1b1d0737e2417f81b2d9dfd0f5dc86032e2a2d16017"
+  },
+  {
+   "tensor": "blk.27.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 226823980320,
+   "bytes": 576716800,
+   "sha256": "3d09a796ee809de51d6c4a6affd0c7e0b88f96072a8dabd1b5e4f7cd0bc1f761"
+  },
+  {
+   "tensor": "blk.27.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 227400697120,
+   "bytes": 629145600,
+   "sha256": "8bda25a5feaa5f33f6995532eaa1605cc3f211333f3ab9ca5c7e400faaf37796"
+  },
+  {
+   "tensor": "blk.28.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 228029842720,
+   "bytes": 576716800,
+   "sha256": "196b8e0d64136391fc657b3d08f4fac68a7d12a6b9e9e619c7ca57563df63e8d"
+  },
+  {
+   "tensor": "blk.28.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 228606559520,
+   "bytes": 576716800,
+   "sha256": "262e90f371182d04b9d97ef368161cc7ea19c40825c7c23fef6210133f81c9bf"
+  },
+  {
+   "tensor": "blk.28.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 229183276320,
+   "bytes": 629145600,
+   "sha256": "f920e2432ba5a730d62f32f483f45f560c78d02d65734cd4aaf8f41e801dd4c4"
+  },
+  {
+   "tensor": "blk.29.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 229812421920,
+   "bytes": 576716800,
+   "sha256": "7d7eb456917213c2f7479f455ea5d5643104eb3e86e945eefcc7c266ffd329b8"
+  },
+  {
+   "tensor": "blk.29.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 230389138720,
+   "bytes": 576716800,
+   "sha256": "5fa6b09d4ad8fbcbe610491e6ba452b2b9aba9ef46d4ae3ad351fe9eb3ddbb8a"
+  },
+  {
+   "tensor": "blk.29.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 230965855520,
+   "bytes": 629145600,
+   "sha256": "be8e78161422a3859d018764c239b1f8fa3cd70d958f3beb077b1245166d56c4"
+  },
+  {
+   "tensor": "blk.30.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 231595001120,
+   "bytes": 576716800,
+   "sha256": "33bd0a88f675e69dfea94f9aa664d4f23fd834b8fa55ac1679c68bab733f19c5"
+  },
+  {
+   "tensor": "blk.30.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 232171717920,
+   "bytes": 576716800,
+   "sha256": "d7aebb4655b6bfe5807375ff32c1d6a763a494791e979b7877cd1e1a0234465f"
+  },
+  {
+   "tensor": "blk.30.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q8_0",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 232748434720,
+   "bytes": 891289600,
+   "sha256": "4759dbab3b3ef8d5866714be18e2147aecdd7370c7f7d62433b948cac9a719ed"
+  },
+  {
+   "tensor": "blk.31.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 233639724320,
+   "bytes": 576716800,
+   "sha256": "3fc82a122b1c2db7df1b76d393b6807411c29be04bbbdd6e38fe65e950f9c88b"
+  },
+  {
+   "tensor": "blk.31.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 234216441120,
+   "bytes": 576716800,
+   "sha256": "ba8dbcf9ef077d97a5d2c70cc590d8cdb86a40af589d852b6ea3f40453f330e7"
+  },
+  {
+   "tensor": "blk.31.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 234793157920,
+   "bytes": 629145600,
+   "sha256": "adb00e56951bb7624b3b37fc57cbe1e30b6738bf44e5eaeaea40ef49a8520c8e"
+  },
+  {
+   "tensor": "blk.32.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 235422303520,
+   "bytes": 576716800,
+   "sha256": "00272e3065b50310042d4e7bdf7a31f58e360bb2cc5d83185285c41dea76fcdc"
+  },
+  {
+   "tensor": "blk.32.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 235999020320,
+   "bytes": 576716800,
+   "sha256": "8993788c536028a107c1f2ab6df40cbc4a69da870cc81fae1602a0767b58e87b"
+  },
+  {
+   "tensor": "blk.32.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 236575737120,
+   "bytes": 629145600,
+   "sha256": "f0ea36b59f7cf7f4d51619a0f12aaf454b7a81f57ae69b267a2217eaa53d06c4"
+  },
+  {
+   "tensor": "blk.33.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 237204882720,
+   "bytes": 576716800,
+   "sha256": "33beebfe3363c6eeb0b26cc45304ecae3084809a30d407b219a7b0ed4eae9237"
+  },
+  {
+   "tensor": "blk.33.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 237781599520,
+   "bytes": 576716800,
+   "sha256": "5e7fe99850c337b0c8c0a54a123ec0d3b9865ddb1d05227146942b6bef80b672"
+  },
+  {
+   "tensor": "blk.33.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 238358316320,
+   "bytes": 629145600,
+   "sha256": "6a446f6ef3ca48ac1b3a5a07d545849397a94087a9d122e56753c814a22046a1"
+  },
+  {
+   "tensor": "blk.34.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 238987461920,
+   "bytes": 576716800,
+   "sha256": "51a840a842d9408f41ef07e9ba902609c4a848cefa9d067600a6427dd5e64ad9"
+  },
+  {
+   "tensor": "blk.34.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 239564178720,
+   "bytes": 576716800,
+   "sha256": "2f3706c31612fafc802d7c7d152ef4eed286f99f861670c44fd10efa0fecf4e7"
+  },
+  {
+   "tensor": "blk.34.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 240140895520,
+   "bytes": 629145600,
+   "sha256": "d1b869152a2841bab3dc62c303a3c539401e668e8fb9288335f16032d84e6a89"
+  },
+  {
+   "tensor": "blk.35.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 240770041120,
+   "bytes": 576716800,
+   "sha256": "1c33b224c68ed4cc77397e0cc3a3a7a58642ab520436a8658579288bd0c41d09"
+  },
+  {
+   "tensor": "blk.35.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 241346757920,
+   "bytes": 576716800,
+   "sha256": "c3a74218e641a7cf6bd662fc48d384ae05b20593516ff2d8dea34cfb4f7fc6e2"
+  },
+  {
+   "tensor": "blk.35.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 241923474720,
+   "bytes": 629145600,
+   "sha256": "1f181d40ae7a13ba894dd1439156959b36158e34804b811e533b48b1d2a44b58"
+  },
+  {
+   "tensor": "blk.36.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 242552620320,
+   "bytes": 576716800,
+   "sha256": "f1e741cfdfc8e62ee640b0b4a926485784feb8876ad2eb0d08a9ec97d698e925"
+  },
+  {
+   "tensor": "blk.36.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 243129337120,
+   "bytes": 576716800,
+   "sha256": "aa20d13f15b654d5ef8538cb48c68efd06da20aba7c4f8b7c3e30e058514e4e4"
+  },
+  {
+   "tensor": "blk.36.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 243706053920,
+   "bytes": 629145600,
+   "sha256": "87e36897b1dc82c87e1605c2a4855d67784744bc902b7453e56fb902b268d500"
+  },
+  {
+   "tensor": "blk.37.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 244335199520,
+   "bytes": 576716800,
+   "sha256": "b2155fb0598fe1125b018ab26b537b15c51b18fea3bf35c8388b6e97bffe5982"
+  },
+  {
+   "tensor": "blk.37.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 244911916320,
+   "bytes": 576716800,
+   "sha256": "702bc927923005136cdda1c26268223b3b1dd5d24e598663890d449df8c819f9"
+  },
+  {
+   "tensor": "blk.37.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 245488633120,
+   "bytes": 629145600,
+   "sha256": "98b89deb6ee8a0f2966d9a5e71e11a51787ec615716613e5a5026371e355d8d4"
+  },
+  {
+   "tensor": "blk.38.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 246117778720,
+   "bytes": 576716800,
+   "sha256": "70acce666e8f1ab0586090ca8b586cdcb4e8a649dbb0afc0726f3735c7e487fa"
+  },
+  {
+   "tensor": "blk.38.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 246694495520,
+   "bytes": 576716800,
+   "sha256": "ad0c46d016b095a06f3e267291f9623e7bc7a6837a836b785e912f7320779ec7"
+  },
+  {
+   "tensor": "blk.38.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 247271212320,
+   "bytes": 629145600,
+   "sha256": "2c4ec3c018433c722ec315acd5a352f536f5d50c477ab502af31703d9bdee11e"
+  },
+  {
+   "tensor": "blk.39.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 247900357920,
+   "bytes": 576716800,
+   "sha256": "0b2d77063d10b59292397dd4eb79db139c34cccf244ac97cfd652870ddaad6f3"
+  },
+  {
+   "tensor": "blk.39.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 248477074720,
+   "bytes": 576716800,
+   "sha256": "5bf080c8343fa47cab8ec07e766594467ad2447157d2e5b0830d73337e0ea8a9"
+  },
+  {
+   "tensor": "blk.39.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 249053791520,
+   "bytes": 629145600,
+   "sha256": "87e82d2440e9172977436354c225ae402990914efca3cf2b5eb3e66a8997063b"
+  },
+  {
+   "tensor": "blk.40.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 249682937120,
+   "bytes": 576716800,
+   "sha256": "9827b717d8b5fab9d0f6ee109d04075e3658dffc0287d2d9d9e9305910f48995"
+  },
+  {
+   "tensor": "blk.40.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 250259653920,
+   "bytes": 576716800,
+   "sha256": "60ed0371574c0f9c18165921c76b0bcb68e8a294af9e5c33ca2d089ded1476f0"
+  },
+  {
+   "tensor": "blk.40.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 250836370720,
+   "bytes": 629145600,
+   "sha256": "3d28d58691ee81a4bbb18c1384b75170126b8a632db72ee85095f6faf8adc113"
+  },
+  {
+   "tensor": "blk.41.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 251465516320,
+   "bytes": 576716800,
+   "sha256": "f8259cceacc6b2b7b0bfb592ce1fc278b92ca630d4ce74e6e0195bc35736dbc9"
+  },
+  {
+   "tensor": "blk.41.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 252042233120,
+   "bytes": 576716800,
+   "sha256": "d03e1c5b3d5e409a53e4f1f015ce39732dc37c155c12884fee19879d30538568"
+  },
+  {
+   "tensor": "blk.41.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 252618949920,
+   "bytes": 629145600,
+   "sha256": "cf467f4b90f005e9cb99a8b1270f9e4137732243d1f29feb8b3815be9645dd64"
+  },
+  {
+   "tensor": "blk.42.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 253248095520,
+   "bytes": 576716800,
+   "sha256": "3c79719be80617776f23053687020c592fcf1b36fcdade2e08a346f134b6bf31"
+  },
+  {
+   "tensor": "blk.42.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 253824812320,
+   "bytes": 576716800,
+   "sha256": "050ce43e6f12a563ce4c28bd456e61742448a8ed018b21ff27cbd72fbe360bfe"
+  },
+  {
+   "tensor": "blk.42.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 254401529120,
+   "bytes": 629145600,
+   "sha256": "c1cb68a20ef725017432e5be05f58d4f8b62b90a485e23e18e021ab45d6b50d3"
+  },
+  {
+   "tensor": "blk.43.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 255030674720,
+   "bytes": 576716800,
+   "sha256": "de2f6aae3b6ecac3531ad22ed2d534e1c158e14015d0796d7636aa5fb6dca95b"
+  },
+  {
+   "tensor": "blk.43.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 255607391520,
+   "bytes": 576716800,
+   "sha256": "bad3aca737b61a9de802c9f660488b31968e823010ca6529d9d669568ea79289"
+  },
+  {
+   "tensor": "blk.43.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 256184108320,
+   "bytes": 629145600,
+   "sha256": "5fbebbc22e1998e442108455f0f1e9562869c81cfdec2b57aa03d3acb98a6777"
+  },
+  {
+   "tensor": "blk.44.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 256813253920,
+   "bytes": 576716800,
+   "sha256": "c9e1434bd53f4d8e2b8be4a641766ef7f0df8ae703f127ba1791c3ed9933fa8b"
+  },
+  {
+   "tensor": "blk.44.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 257389970720,
+   "bytes": 576716800,
+   "sha256": "1c02a4162b407865a82cebcd55e782b5f077be1ec60b83d70a792e76238d3c4c"
+  },
+  {
+   "tensor": "blk.44.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 257966687520,
+   "bytes": 629145600,
+   "sha256": "84fc4a16606e4be26410f57833e5458973ff0ee07963c4defc9febf77cf77b9e"
+  },
+  {
+   "tensor": "blk.45.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 258595833120,
+   "bytes": 576716800,
+   "sha256": "9ef8cba7fce9e0992932dd73726d330c3c70c9c3c2cb5d502ac0c3f47edda8fe"
+  },
+  {
+   "tensor": "blk.45.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 259172549920,
+   "bytes": 576716800,
+   "sha256": "a5918cd6b2a413286aa4091699f0390cdca410226b72e1f1009e86f20ffc0a56"
+  },
+  {
+   "tensor": "blk.45.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q5_1",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 259749266720,
+   "bytes": 629145600,
+   "sha256": "afa1cbee4b50d73802693be50df886e12f80505843c8b56e88d4477d72f95fe9"
+  },
+  {
+   "tensor": "blk.46.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 260378412320,
+   "bytes": 576716800,
+   "sha256": "f5cea9d81a742a138df61363f88656e0e6eb6774ec05466179abb1a947b620cd"
+  },
+  {
+   "tensor": "blk.46.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 260955129120,
+   "bytes": 576716800,
+   "sha256": "61c935f01fa98a03d0e5c08cca4a5e4139e35ec720366e5e6869d6e6ad47705b"
+  },
+  {
+   "tensor": "blk.46.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q8_0",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 261531845920,
+   "bytes": 891289600,
+   "sha256": "eb88a543d67cd3f88fefbeafa5f878ee2014de11d042594cd2586b4ba36f8b62"
+  },
+  {
+   "tensor": "blk.47.ffn_gate_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 262423135520,
+   "bytes": 576716800,
+   "sha256": "41f6a171edd5357dfba3fdc8234b2ca905d1dda6faa6403bd49c3f38978f42b0"
+  },
+  {
+   "tensor": "blk.47.ffn_up_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "from_type": "Q4_K",
+   "type": "Q5_K",
+   "dims": [
+    2560,
+    640,
+    512
+   ],
+   "offset": 262999852320,
+   "bytes": 576716800,
+   "sha256": "dd96db3caaa496146fdfe7ac1f63d59e7baf469e30651a8422f63e108ddf7343"
+  },
+  {
+   "tensor": "blk.47.ffn_down_exps.weight",
+   "kind": "appended",
+   "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "from_type": "MXFP4",
+   "type": "Q8_0",
+   "dims": [
+    640,
+    2560,
+    512
+   ],
+   "offset": 263576569120,
+   "bytes": 891289600,
+   "sha256": "6c8c95fb52fccb26c0f6e25bc9ec65d6d60ed529764c073f306946cdd4829801"
+  }
+ ]
+}

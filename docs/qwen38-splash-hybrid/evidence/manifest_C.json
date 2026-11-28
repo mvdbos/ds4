@@ -1,0 +1,1010 @@
+[
+{
+"tensor": "blk.0.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 177370514720,
+"bytes": 576716800
+},
+{
+"tensor": "blk.0.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 177947231520,
+"bytes": 576716800
+},
+{
+"tensor": "blk.0.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 178523948320,
+"bytes": 629145600
+},
+{
+"tensor": "blk.1.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 179153093920,
+"bytes": 576716800
+},
+{
+"tensor": "blk.1.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 179729810720,
+"bytes": 576716800
+},
+{
+"tensor": "blk.1.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 180306527520,
+"bytes": 629145600
+},
+{
+"tensor": "blk.2.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q6_K",
+"offset": 180935673120,
+"bytes": 688128000
+},
+{
+"tensor": "blk.2.ffn_up_exps.weight",
+"from": 12,
+"to": "Q6_K",
+"offset": 181623801120,
+"bytes": 688128000
+},
+{
+"tensor": "blk.2.ffn_down_exps.weight",
+"from": 39,
+"to": "Q8_0",
+"offset": 182311929120,
+"bytes": 891289600
+},
+{
+"tensor": "blk.3.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 183203218720,
+"bytes": 576716800
+},
+{
+"tensor": "blk.3.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 183779935520,
+"bytes": 576716800
+},
+{
+"tensor": "blk.3.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 184356652320,
+"bytes": 629145600
+},
+{
+"tensor": "blk.4.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 184985797920,
+"bytes": 576716800
+},
+{
+"tensor": "blk.4.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 185562514720,
+"bytes": 576716800
+},
+{
+"tensor": "blk.4.ffn_down_exps.weight",
+"from": 39,
+"to": "Q8_0",
+"offset": 186139231520,
+"bytes": 891289600
+},
+{
+"tensor": "blk.5.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 187030521120,
+"bytes": 576716800
+},
+{
+"tensor": "blk.5.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 187607237920,
+"bytes": 576716800
+},
+{
+"tensor": "blk.5.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 188183954720,
+"bytes": 629145600
+},
+{
+"tensor": "blk.6.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 188813100320,
+"bytes": 576716800
+},
+{
+"tensor": "blk.6.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 189389817120,
+"bytes": 576716800
+},
+{
+"tensor": "blk.6.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 189966533920,
+"bytes": 629145600
+},
+{
+"tensor": "blk.7.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 190595679520,
+"bytes": 576716800
+},
+{
+"tensor": "blk.7.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 191172396320,
+"bytes": 576716800
+},
+{
+"tensor": "blk.7.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 191749113120,
+"bytes": 629145600
+},
+{
+"tensor": "blk.8.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 192378258720,
+"bytes": 576716800
+},
+{
+"tensor": "blk.8.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 192954975520,
+"bytes": 576716800
+},
+{
+"tensor": "blk.8.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 193531692320,
+"bytes": 629145600
+},
+{
+"tensor": "blk.9.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 194160837920,
+"bytes": 576716800
+},
+{
+"tensor": "blk.9.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 194737554720,
+"bytes": 576716800
+},
+{
+"tensor": "blk.9.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 195314271520,
+"bytes": 629145600
+},
+{
+"tensor": "blk.10.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 195943417120,
+"bytes": 576716800
+},
+{
+"tensor": "blk.10.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 196520133920,
+"bytes": 576716800
+},
+{
+"tensor": "blk.10.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 197096850720,
+"bytes": 629145600
+},
+{
+"tensor": "blk.11.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 197725996320,
+"bytes": 576716800
+},
+{
+"tensor": "blk.11.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 198302713120,
+"bytes": 576716800
+},
+{
+"tensor": "blk.11.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 198879429920,
+"bytes": 629145600
+},
+{
+"tensor": "blk.12.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 199508575520,
+"bytes": 576716800
+},
+{
+"tensor": "blk.12.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 200085292320,
+"bytes": 576716800
+},
+{
+"tensor": "blk.12.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 200662009120,
+"bytes": 629145600
+},
+{
+"tensor": "blk.13.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 201291154720,
+"bytes": 576716800
+},
+{
+"tensor": "blk.13.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 201867871520,
+"bytes": 576716800
+},
+{
+"tensor": "blk.13.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 202444588320,
+"bytes": 629145600
+},
+{
+"tensor": "blk.14.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 203073733920,
+"bytes": 576716800
+},
+{
+"tensor": "blk.14.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 203650450720,
+"bytes": 576716800
+},
+{
+"tensor": "blk.14.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 204227167520,
+"bytes": 629145600
+},
+{
+"tensor": "blk.15.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 204856313120,
+"bytes": 576716800
+},
+{
+"tensor": "blk.15.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 205433029920,
+"bytes": 576716800
+},
+{
+"tensor": "blk.15.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 206009746720,
+"bytes": 629145600
+},
+{
+"tensor": "blk.16.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 206638892320,
+"bytes": 576716800
+},
+{
+"tensor": "blk.16.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 207215609120,
+"bytes": 576716800
+},
+{
+"tensor": "blk.16.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 207792325920,
+"bytes": 629145600
+},
+{
+"tensor": "blk.17.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 208421471520,
+"bytes": 576716800
+},
+{
+"tensor": "blk.17.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 208998188320,
+"bytes": 576716800
+},
+{
+"tensor": "blk.17.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 209574905120,
+"bytes": 629145600
+},
+{
+"tensor": "blk.18.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 210204050720,
+"bytes": 576716800
+},
+{
+"tensor": "blk.18.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 210780767520,
+"bytes": 576716800
+},
+{
+"tensor": "blk.18.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 211357484320,
+"bytes": 629145600
+},
+{
+"tensor": "blk.19.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 211986629920,
+"bytes": 576716800
+},
+{
+"tensor": "blk.19.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 212563346720,
+"bytes": 576716800
+},
+{
+"tensor": "blk.19.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 213140063520,
+"bytes": 629145600
+},
+{
+"tensor": "blk.20.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 213769209120,
+"bytes": 576716800
+},
+{
+"tensor": "blk.20.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 214345925920,
+"bytes": 576716800
+},
+{
+"tensor": "blk.20.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 214922642720,
+"bytes": 629145600
+},
+{
+"tensor": "blk.21.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 215551788320,
+"bytes": 576716800
+},
+{
+"tensor": "blk.21.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 216128505120,
+"bytes": 576716800
+},
+{
+"tensor": "blk.21.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 216705221920,
+"bytes": 629145600
+},
+{
+"tensor": "blk.22.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 217334367520,
+"bytes": 576716800
+},
+{
+"tensor": "blk.22.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 217911084320,
+"bytes": 576716800
+},
+{
+"tensor": "blk.22.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 218487801120,
+"bytes": 629145600
+},
+{
+"tensor": "blk.23.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 219116946720,
+"bytes": 576716800
+},
+{
+"tensor": "blk.23.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 219693663520,
+"bytes": 576716800
+},
+{
+"tensor": "blk.23.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 220270380320,
+"bytes": 629145600
+},
+{
+"tensor": "blk.24.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 220899525920,
+"bytes": 576716800
+},
+{
+"tensor": "blk.24.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 221476242720,
+"bytes": 576716800
+},
+{
+"tensor": "blk.24.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 222052959520,
+"bytes": 629145600
+},
+{
+"tensor": "blk.25.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 222682105120,
+"bytes": 576716800
+},
+{
+"tensor": "blk.25.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 223258821920,
+"bytes": 576716800
+},
+{
+"tensor": "blk.25.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 223835538720,
+"bytes": 629145600
+},
+{
+"tensor": "blk.26.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 224464684320,
+"bytes": 576716800
+},
+{
+"tensor": "blk.26.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 225041401120,
+"bytes": 576716800
+},
+{
+"tensor": "blk.26.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 225618117920,
+"bytes": 629145600
+},
+{
+"tensor": "blk.27.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 226247263520,
+"bytes": 576716800
+},
+{
+"tensor": "blk.27.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 226823980320,
+"bytes": 576716800
+},
+{
+"tensor": "blk.27.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 227400697120,
+"bytes": 629145600
+},
+{
+"tensor": "blk.28.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 228029842720,
+"bytes": 576716800
+},
+{
+"tensor": "blk.28.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 228606559520,
+"bytes": 576716800
+},
+{
+"tensor": "blk.28.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 229183276320,
+"bytes": 629145600
+},
+{
+"tensor": "blk.29.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 229812421920,
+"bytes": 576716800
+},
+{
+"tensor": "blk.29.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 230389138720,
+"bytes": 576716800
+},
+{
+"tensor": "blk.29.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 230965855520,
+"bytes": 629145600
+},
+{
+"tensor": "blk.30.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 231595001120,
+"bytes": 576716800
+},
+{
+"tensor": "blk.30.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 232171717920,
+"bytes": 576716800
+},
+{
+"tensor": "blk.30.ffn_down_exps.weight",
+"from": 39,
+"to": "Q8_0",
+"offset": 232748434720,
+"bytes": 891289600
+},
+{
+"tensor": "blk.31.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 233639724320,
+"bytes": 576716800
+},
+{
+"tensor": "blk.31.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 234216441120,
+"bytes": 576716800
+},
+{
+"tensor": "blk.31.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 234793157920,
+"bytes": 629145600
+},
+{
+"tensor": "blk.32.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 235422303520,
+"bytes": 576716800
+},
+{
+"tensor": "blk.32.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 235999020320,
+"bytes": 576716800
+},
+{
+"tensor": "blk.32.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 236575737120,
+"bytes": 629145600
+},
+{
+"tensor": "blk.33.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 237204882720,
+"bytes": 576716800
+},
+{
+"tensor": "blk.33.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 237781599520,
+"bytes": 576716800
+},
+{
+"tensor": "blk.33.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 238358316320,
+"bytes": 629145600
+},
+{
+"tensor": "blk.34.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 238987461920,
+"bytes": 576716800
+},
+{
+"tensor": "blk.34.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 239564178720,
+"bytes": 576716800
+},
+{
+"tensor": "blk.34.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 240140895520,
+"bytes": 629145600
+},
+{
+"tensor": "blk.35.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 240770041120,
+"bytes": 576716800
+},
+{
+"tensor": "blk.35.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 241346757920,
+"bytes": 576716800
+},
+{
+"tensor": "blk.35.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 241923474720,
+"bytes": 629145600
+},
+{
+"tensor": "blk.36.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 242552620320,
+"bytes": 576716800
+},
+{
+"tensor": "blk.36.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 243129337120,
+"bytes": 576716800
+},
+{
+"tensor": "blk.36.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 243706053920,
+"bytes": 629145600
+},
+{
+"tensor": "blk.37.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 244335199520,
+"bytes": 576716800
+},
+{
+"tensor": "blk.37.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 244911916320,
+"bytes": 576716800
+},
+{
+"tensor": "blk.37.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 245488633120,
+"bytes": 629145600
+},
+{
+"tensor": "blk.38.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 246117778720,
+"bytes": 576716800
+},
+{
+"tensor": "blk.38.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 246694495520,
+"bytes": 576716800
+},
+{
+"tensor": "blk.38.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 247271212320,
+"bytes": 629145600
+},
+{
+"tensor": "blk.39.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 247900357920,
+"bytes": 576716800
+},
+{
+"tensor": "blk.39.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 248477074720,
+"bytes": 576716800
+},
+{
+"tensor": "blk.39.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 249053791520,
+"bytes": 629145600
+},
+{
+"tensor": "blk.40.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 249682937120,
+"bytes": 576716800
+},
+{
+"tensor": "blk.40.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 250259653920,
+"bytes": 576716800
+},
+{
+"tensor": "blk.40.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 250836370720,
+"bytes": 629145600
+},
+{
+"tensor": "blk.41.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 251465516320,
+"bytes": 576716800
+},
+{
+"tensor": "blk.41.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 252042233120,
+"bytes": 576716800
+},
+{
+"tensor": "blk.41.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 252618949920,
+"bytes": 629145600
+},
+{
+"tensor": "blk.42.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 253248095520,
+"bytes": 576716800
+},
+{
+"tensor": "blk.42.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 253824812320,
+"bytes": 576716800
+},
+{
+"tensor": "blk.42.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 254401529120,
+"bytes": 629145600
+},
+{
+"tensor": "blk.43.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 255030674720,
+"bytes": 576716800
+},
+{
+"tensor": "blk.43.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 255607391520,
+"bytes": 576716800
+},
+{
+"tensor": "blk.43.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 256184108320,
+"bytes": 629145600
+},
+{
+"tensor": "blk.44.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 256813253920,
+"bytes": 576716800
+},
+{
+"tensor": "blk.44.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 257389970720,
+"bytes": 576716800
+},
+{
+"tensor": "blk.44.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 257966687520,
+"bytes": 629145600
+},
+{
+"tensor": "blk.45.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 258595833120,
+"bytes": 576716800
+},
+{
+"tensor": "blk.45.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 259172549920,
+"bytes": 576716800
+},
+{
+"tensor": "blk.45.ffn_down_exps.weight",
+"from": 39,
+"to": "Q5_1",
+"offset": 259749266720,
+"bytes": 629145600
+},
+{
+"tensor": "blk.46.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 260378412320,
+"bytes": 576716800
+},
+{
+"tensor": "blk.46.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 260955129120,
+"bytes": 576716800
+},
+{
+"tensor": "blk.46.ffn_down_exps.weight",
+"from": 39,
+"to": "Q8_0",
+"offset": 261531845920,
+"bytes": 891289600
+},
+{
+"tensor": "blk.47.ffn_gate_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 262423135520,
+"bytes": 576716800
+},
+{
+"tensor": "blk.47.ffn_up_exps.weight",
+"from": 12,
+"to": "Q5_K",
+"offset": 262999852320,
+"bytes": 576716800
+},
+{
+"tensor": "blk.47.ffn_down_exps.weight",
+"from": 39,
+"to": "Q8_0",
+"offset": 263576569120,
+"bytes": 891289600
+}
+]
