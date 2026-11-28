@@ -1,0 +1,273 @@
+{
+ "label": "baseline-110G-headless-after-restart",
+ "samples": 113,
+ "abort": [],
+ "requests": [
+  {
+   "id": "R7",
+   "prompt_tokens": 254000,
+   "max_tokens": 256,
+   "status": 200,
+   "wall_s": 2.608652114868164,
+   "t0": 1795870153.7286148,
+   "t1": 1795870156.337267,
+   "messages_sha256": "be0814fd2a3bfffab5a57277246f32a2da7d72cb20de9bdc3f34bd219535aca8",
+   "usage": {
+    "prompt_tokens": 254000,
+    "completion_tokens": 195,
+    "total_tokens": 254195,
+    "prompt_tokens_details": {
+     "cached_tokens": 253984,
+     "prefix_tokens": 253984,
+     "state_source": "disk",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 110
+    }
+   },
+   "timings": {
+    "prompt_n": 254000,
+    "prompt_ms": 51.709,
+    "prompt_per_second": 309.4238913922141,
+    "predicted_n": 195,
+    "predicted_ms": 1956.633,
+    "predicted_per_second": 99.14991723026239,
+    "cache_n": 253984,
+    "draft_n": 440,
+    "draft_n_accepted": 134
+   },
+   "finish_reason": "stop",
+   "error": null,
+   "disk_delta": {
+    "read_bytes": 6472556544,
+    "spilled_kv_read_bytes": 0,
+    "written_bytes": 0,
+    "kv_restores": 7937,
+    "kv_demotions": 0,
+    "kv_blocks": 0,
+    "used_bytes": 0
+   },
+   "peak_charged_gib": 79.0349292755127,
+   "min_host_headroom_gib": 28.43463134765625,
+   "min_host_available_gib": 37.34315490722656
+  },
+  {
+   "id": "R6",
+   "prompt_tokens": 200000,
+   "max_tokens": 256,
+   "status": 200,
+   "wall_s": 3.044625759124756,
+   "t0": 1795870179.670967,
+   "t1": 1795870182.7155929,
+   "messages_sha256": "3b31848b8845623b64086707883245cabbbcfe754ffeab1480032b6121221478",
+   "usage": {
+    "prompt_tokens": 200000,
+    "completion_tokens": 256,
+    "total_tokens": 200256,
+    "prompt_tokens_details": {
+     "cached_tokens": 199968,
+     "prefix_tokens": 199968,
+     "state_source": "disk",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 256
+    }
+   },
+   "timings": {
+    "prompt_n": 200000,
+    "prompt_ms": 76.566,
+    "prompt_per_second": 417.9400778413395,
+    "predicted_n": 256,
+    "predicted_ms": 2487.954,
+    "predicted_per_second": 102.4938563976665,
+    "cache_n": 199968,
+    "draft_n": 560,
+    "draft_n_accepted": 179
+   },
+   "finish_reason": "length",
+   "error": null,
+   "disk_delta": {
+    "read_bytes": 5102764032,
+    "spilled_kv_read_bytes": 0,
+    "written_bytes": 0,
+    "kv_restores": 6248,
+    "kv_demotions": 0,
+    "kv_blocks": 0,
+    "used_bytes": 0
+   },
+   "peak_charged_gib": 83.70869636535645,
+   "min_host_headroom_gib": 23.61248779296875,
+   "min_host_available_gib": 32.497039794921875
+  }
+ ],
+ "sources": {
+  "R7": [
+   "speed-bench/promessi_sposi.txt"
+  ],
+  "R6": [
+   "metal/argsort.metal",
+   "metal/bin.metal",
+   "metal/concat.metal",
+   "metal/cpy.metal",
+   "metal/deepseek4_vision.metal",
+   "metal/dense.metal",
+   "metal/dsv41.metal",
+   "metal/dsv4_hc.metal",
+   "metal/dsv4_kv.metal",
+   "metal/dsv4_misc.metal",
+   "metal/dsv4_rope.metal",
+   "metal/flash_attn.metal",
+   "metal/get_rows.metal",
+   "metal/glm53_bf16.metal",
+   "metal/glm53_kda.metal",
+   "metal/glm53_vision.metal",
+   "metal/glu.metal",
+   "metal/moe.metal",
+   "metal/norm.metal",
+   "metal/qwen4.metal",
+   "metal/qwen4_vision.metal",
+   "metal/repeat.metal",
+   "metal/set_rows.metal",
+   "metal/softmax.metal",
+   "metal/sum_rows.metal",
+   "metal/unary.metal"
+  ]
+ },
+ "repo_head": "b3f50180ec2c7324892be1f50bc83555ccb8d5e7",
+ "peak_charged_gib": 83.70869636535645,
+ "min_host_headroom_gib": 23.601242065429688,
+ "min_host_available_gib": 32.48289489746094,
+ "peak_kv_gib": 10.734375,
+ "max_denied_reservations": 0,
+ "growth_refused_samples": 0,
+ "pressure_levels": [
+  "1"
+ ],
+ "swap_gib_start_end_max": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "max_spilled_pages": 0,
+ "events": [
+  {
+   "t": 1795870129.8773062,
+   "event": "start",
+   "label": "baseline-110G-headless-after-restart"
+  },
+  {
+   "t": 1795870153.7273831,
+   "event": "request_start",
+   "id": "R7",
+   "prompt_tokens": 254000,
+   "max_tokens": 256,
+   "messages_sha256": "be0814fd2a3bfffab5a57277246f32a2da7d72cb20de9bdc3f34bd219535aca8"
+  },
+  {
+   "t": 1795870156.339112,
+   "event": "request_end",
+   "id": "R7",
+   "prompt_tokens": 254000,
+   "max_tokens": 256,
+   "status": 200,
+   "wall_s": 2.608652114868164,
+   "messages_sha256": "be0814fd2a3bfffab5a57277246f32a2da7d72cb20de9bdc3f34bd219535aca8",
+   "usage": {
+    "prompt_tokens": 254000,
+    "completion_tokens": 195,
+    "total_tokens": 254195,
+    "prompt_tokens_details": {
+     "cached_tokens": 253984,
+     "prefix_tokens": 253984,
+     "state_source": "disk",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 110
+    }
+   },
+   "timings": {
+    "prompt_n": 254000,
+    "prompt_ms": 51.709,
+    "prompt_per_second": 309.4238913922141,
+    "predicted_n": 195,
+    "predicted_ms": 1956.633,
+    "predicted_per_second": 99.14991723026239,
+    "cache_n": 253984,
+    "draft_n": 440,
+    "draft_n_accepted": 134
+   },
+   "finish_reason": "stop",
+   "error": null,
+   "disk_delta": {
+    "read_bytes": 6472556544,
+    "spilled_kv_read_bytes": 0,
+    "written_bytes": 0,
+    "kv_restores": 7937,
+    "kv_demotions": 0,
+    "kv_blocks": 0,
+    "used_bytes": 0
+   }
+  },
+  {
+   "t": 1795870179.669656,
+   "event": "request_start",
+   "id": "R6",
+   "prompt_tokens": 200000,
+   "max_tokens": 256,
+   "messages_sha256": "3b31848b8845623b64086707883245cabbbcfe754ffeab1480032b6121221478"
+  },
+  {
+   "t": 1795870182.717246,
+   "event": "request_end",
+   "id": "R6",
+   "prompt_tokens": 200000,
+   "max_tokens": 256,
+   "status": 200,
+   "wall_s": 3.044625759124756,
+   "messages_sha256": "3b31848b8845623b64086707883245cabbbcfe754ffeab1480032b6121221478",
+   "usage": {
+    "prompt_tokens": 200000,
+    "completion_tokens": 256,
+    "total_tokens": 200256,
+    "prompt_tokens_details": {
+     "cached_tokens": 199968,
+     "prefix_tokens": 199968,
+     "state_source": "disk",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 256
+    }
+   },
+   "timings": {
+    "prompt_n": 200000,
+    "prompt_ms": 76.566,
+    "prompt_per_second": 417.9400778413395,
+    "predicted_n": 256,
+    "predicted_ms": 2487.954,
+    "predicted_per_second": 102.4938563976665,
+    "cache_n": 199968,
+    "draft_n": 560,
+    "draft_n_accepted": 179
+   },
+   "finish_reason": "length",
+   "error": null,
+   "disk_delta": {
+    "read_bytes": 5102764032,
+    "spilled_kv_read_bytes": 0,
+    "written_bytes": 0,
+    "kv_restores": 6248,
+    "kv_demotions": 0,
+    "kv_blocks": 0,
+    "used_bytes": 0
+   }
+  },
+  {
+   "t": 1795870242.728492,
+   "event": "end"
+  }
+ ]
+}

@@ -1,0 +1,343 @@
+{
+ "checked": 42,
+ "failed": [],
+ "missing_donor_body": [],
+ "files": [
+  {
+   "set": "donor",
+   "file": "Q5-PLE8/Qwen3.8-Flash-Next-Splash-Q5_K_M-00001-of-00008.gguf",
+   "ok": true,
+   "sha256": "a2a5c397ab11ca1fba63c8ac5bc316dbda4d3f9fc5563c2794a83b219880f9b0",
+   "expected": "a2a5c397ab11ca1fba63c8ac5bc316dbda4d3f9fc5563c2794a83b219880f9b0",
+   "bytes": 10946624
+  },
+  {
+   "set": "donor",
+   "file": "Q5-PLE8/Qwen3.8-Flash-Next-Splash-Q5_K_M-00002-of-00008.gguf",
+   "ok": true,
+   "sha256": "6b9e919f46d9017b160b74f8bd0e4c5635b419eb9c2255eaff48522b576543b3",
+   "expected": "6b9e919f46d9017b160b74f8bd0e4c5635b419eb9c2255eaff48522b576543b3",
+   "bytes": 3774776704
+  },
+  {
+   "set": "donor",
+   "file": "Q5-PLE8/Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
+   "ok": true,
+   "sha256": "590cc2e3e70a8239c4936571d54f440f39b4ceda327de17845319d6237b8ad5c",
+   "expected": "590cc2e3e70a8239c4936571d54f440f39b4ceda327de17845319d6237b8ad5c",
+   "bytes": 17406747392
+  },
+  {
+   "set": "donor",
+   "file": "Q5-PLE8/Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
+   "ok": true,
+   "sha256": "6651b527e8f94b884d84a75cdf401c7ae184fbee7c05b52369dd008f779e5fb0",
+   "expected": "6651b527e8f94b884d84a75cdf401c7ae184fbee7c05b52369dd008f779e5fb0",
+   "bytes": 17877582240
+  },
+  {
+   "set": "donor",
+   "file": "Q5-PLE8/Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
+   "ok": true,
+   "sha256": "ac7954dc9a10999dd264faf53d011bfd0b95ceeb9c735189baa14a9cca01ef17",
+   "expected": "ac7954dc9a10999dd264faf53d011bfd0b95ceeb9c735189baa14a9cca01ef17",
+   "bytes": 17844402624
+  },
+  {
+   "set": "donor",
+   "file": "Q5-PLE8/Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
+   "ok": true,
+   "sha256": "c821d3007d27d0c1acd62472f77c2bfa08dc8cdc13947b4a36d3e7a488804955",
+   "expected": "c821d3007d27d0c1acd62472f77c2bfa08dc8cdc13947b4a36d3e7a488804955",
+   "bytes": 17654759840
+  },
+  {
+   "set": "donor",
+   "file": "Q5-PLE8/Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
+   "ok": true,
+   "sha256": "34dfa4b76f3e7188a2b1977c8e1a9fa1e17fa7dc0cd1e3a0f6ea5067094eca3f",
+   "expected": "34dfa4b76f3e7188a2b1977c8e1a9fa1e17fa7dc0cd1e3a0f6ea5067094eca3f",
+   "bytes": 18044738176
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "compare.py",
+   "ok": true,
+   "sha256": "f9346764ae212ce43f9f634574fc7de2f271dd058743fbd66f358146a32df5f3",
+   "expected": "f9346764ae212ce43f9f634574fc7de2f271dd058743fbd66f358146a32df5f3",
+   "bytes": 5884
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "corpus/all-cases.json",
+   "ok": true,
+   "sha256": "57dc1c3fc845ddc76b49886f0016a186fda7fa5843decf529a282f35c87cd760",
+   "expected": "57dc1c3fc845ddc76b49886f0016a186fda7fa5843decf529a282f35c87cd760",
+   "bytes": 184870
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "corpus/wiki2-scored-inputs.json",
+   "ok": true,
+   "sha256": "dfdee9072706edf57d8be08392cc224062baf42652450c2bdb65def377fcf09a",
+   "expected": "dfdee9072706edf57d8be08392cc224062baf42652450c2bdb65def377fcf09a",
+   "bytes": 114290
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "reference/agent_code_513.f32",
+   "ok": true,
+   "sha256": "a8f7e386f498c573d45701686e9f5d4cb14654db8382d7eac446c51770a11ba9",
+   "expected": "a8f7e386f498c573d45701686e9f5d4cb14654db8382d7eac446c51770a11ba9",
+   "bytes": 509552640
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "reference/arithmetic_65.f32",
+   "ok": true,
+   "sha256": "defd883cc546adcdc0c97edb85a51780ffc65c0b0e92729a07a7cb4648f74ea7",
+   "expected": "defd883cc546adcdc0c97edb85a51780ffc65c0b0e92729a07a7cb4648f74ea7",
+   "bytes": 54630400
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "reference/code_4097.f32",
+   "ok": true,
+   "sha256": "369c43aa8fe09c2c7e1e35b1e9248edfe4f794755a24574b310bf9f642a3e40c",
+   "expected": "369c43aa8fe09c2c7e1e35b1e9248edfe4f794755a24574b310bf9f642a3e40c",
+   "bytes": 4069468160
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "reference/en_prose_129.f32",
+   "ok": true,
+   "sha256": "fba652016329a3daf6855bd208b1d51cb1d102a24c094de7166d7eb6ca36e107",
+   "expected": "fba652016329a3daf6855bd208b1d51cb1d102a24c094de7166d7eb6ca36e107",
+   "bytes": 128133120
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "reference/ja_prose_129.f32",
+   "ok": true,
+   "sha256": "b9380b097866ddcb913abecdb2e67fee8251fda9ea3a226fe322fe2a296b33d7",
+   "expected": "b9380b097866ddcb913abecdb2e67fee8251fda9ea3a226fe322fe2a296b33d7",
+   "bytes": 128133120
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "reference/manifest.json",
+   "ok": true,
+   "sha256": "8c1d4f66a81457e0b6ea0fbbff6a9b6b41e46d74aed0979f57edeca19d581b9e",
+   "expected": "8c1d4f66a81457e0b6ea0fbbff6a9b6b41e46d74aed0979f57edeca19d581b9e",
+   "bytes": 311791
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "reference/natural_4097.f32",
+   "ok": true,
+   "sha256": "7c49c94ca894af05eaac7a8d640327055bc578956e1ccfa6ff97122fd308941d",
+   "expected": "7c49c94ca894af05eaac7a8d640327055bc578956e1ccfa6ff97122fd308941d",
+   "bytes": 4069468160
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "reference/python_code_513.f32",
+   "ok": true,
+   "sha256": "4389dfd6915bb15da0f95d680e4fccaca9bb4115c0931f5eebaf4a6d47f0d0a2",
+   "expected": "4389dfd6915bb15da0f95d680e4fccaca9bb4115c0931f5eebaf4a6d47f0d0a2",
+   "bytes": 509552640
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "reference/rust_code_257.f32",
+   "ok": true,
+   "sha256": "f9f343b2efe56003e28ee2e5d618f6d1c76a7bbb39eae4700c0e928c039736d0",
+   "expected": "f9f343b2efe56003e28ee2e5d618f6d1c76a7bbb39eae4700c0e928c039736d0",
+   "bytes": 255272960
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "reference/sql_code_1025.f32",
+   "ok": true,
+   "sha256": "bd0e38a320af2882fde2ad4eee62e133d1c09013b152092861791334c9a7a03c",
+   "expected": "bd0e38a320af2882fde2ad4eee62e133d1c09013b152092861791334c9a7a03c",
+   "bytes": 1018112000
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "reference/structured_257.f32",
+   "ok": true,
+   "sha256": "30f23fcad97b17a4bcd740c76a411a995263582495739247daf10bccbd7d5e68",
+   "expected": "30f23fcad97b17a4bcd740c76a411a995263582495739247daf10bccbd7d5e68",
+   "bytes": 255272960
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "reference/wiki2_r0.f32",
+   "ok": true,
+   "sha256": "e6bd534fa98229347bcf3af5ecba80cdb8633ed2d787374d14aed0bae476226e",
+   "expected": "e6bd534fa98229347bcf3af5ecba80cdb8633ed2d787374d14aed0bae476226e",
+   "bytes": 2088867840
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "reference/wiki2_r1.f32",
+   "ok": true,
+   "sha256": "ba1732c8888732066106e0e74b304ce42a14dd449d3018583b1e1120af5f2758",
+   "expected": "ba1732c8888732066106e0e74b304ce42a14dd449d3018583b1e1120af5f2758",
+   "bytes": 2088867840
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "reference/wiki2_r2.f32",
+   "ok": true,
+   "sha256": "59b81ada8c545c69561e552d56f2fbc319d5752ce465b785b1e69c77717d1c39",
+   "expected": "59b81ada8c545c69561e552d56f2fbc319d5752ce465b785b1e69c77717d1c39",
+   "bytes": 2088867840
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "reference/wiki2_r3.f32",
+   "ok": true,
+   "sha256": "7a8f1806c8c04ae0721c2a21d1123b82cddff842809b62498b62e588eb0c5595",
+   "expected": "7a8f1806c8c04ae0721c2a21d1123b82cddff842809b62498b62e588eb0c5595",
+   "bytes": 2088867840
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "reference/wiki2_r4.f32",
+   "ok": true,
+   "sha256": "62e12426eafecbf6b6973762fb7da9e4c8070ffeeffba3896fbf86dc07f8c365",
+   "expected": "62e12426eafecbf6b6973762fb7da9e4c8070ffeeffba3896fbf86dc07f8c365",
+   "bytes": 2088867840
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "reference/wiki2_r5.f32",
+   "ok": true,
+   "sha256": "f2f38c6e21e6d3307547bc25b588cce3e91592d2ba93dd5b2fee1c2c9ec5ea04",
+   "expected": "f2f38c6e21e6d3307547bc25b588cce3e91592d2ba93dd5b2fee1c2c9ec5ea04",
+   "bytes": 2088867840
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "reference/wiki2_r6.f32",
+   "ok": true,
+   "sha256": "f6a09068739e4da01be4b9080d37c193363366799401f3140f817f60ed41172d",
+   "expected": "f6a09068739e4da01be4b9080d37c193363366799401f3140f817f60ed41172d",
+   "bytes": 2088867840
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "reference/wiki2_r7.f32",
+   "ok": true,
+   "sha256": "8ce583cc9ce56d6a87b459db6b89cfda4150a765b40273bc6493afee294fbc24",
+   "expected": "8ce583cc9ce56d6a87b459db6b89cfda4150a765b40273bc6493afee294fbc24",
+   "bytes": 2088867840
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "reference/wiki2_r8.f32",
+   "ok": true,
+   "sha256": "c894fc66494786bee3de0382d2ac207aae66c91f59f0cc0311ff6e45575b665a",
+   "expected": "c894fc66494786bee3de0382d2ac207aae66c91f59f0cc0311ff6e45575b665a",
+   "bytes": 2088867840
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "reference/wiki2_r9.f32",
+   "ok": true,
+   "sha256": "3a8dd3936524bd612fa5a426aaf1dbfca072cabefcb1d3d1116924c4eb66a4ca",
+   "expected": "3a8dd3936524bd612fa5a426aaf1dbfca072cabefcb1d3d1116924c4eb66a4ca",
+   "bytes": 2088867840
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "reference/zh_tech_257.f32",
+   "ok": true,
+   "sha256": "616c1a7af86a0e4664ef612bce49614a20d6d232a4ff3a8ef3083f6ace8f468d",
+   "expected": "616c1a7af86a0e4664ef612bce49614a20d6d232a4ff3a8ef3083f6ace8f468d",
+   "bytes": 255272960
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "results/engine-crosscheck.json",
+   "ok": true,
+   "sha256": "cecd4923caff96d7c0195238d34ed6dcf133615e65fea3dfadb73b004ac05812",
+   "expected": "cecd4923caff96d7c0195238d34ed6dcf133615e65fea3dfadb73b004ac05812",
+   "bytes": 463
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "results/kl-cand-noise.json",
+   "ok": true,
+   "sha256": "b18adb7a0db7c6e6374c5d9bf16a1e99c4333403ae3237f7fa56cd011a53408d",
+   "expected": "b18adb7a0db7c6e6374c5d9bf16a1e99c4333403ae3237f7fa56cd011a53408d",
+   "bytes": 7013
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "results/kl-wiki2-td.json",
+   "ok": true,
+   "sha256": "690a9f036f870d1ef949f7395e315ddacf0766dab4f1deaf5adff5e385ebc306",
+   "expected": "690a9f036f870d1ef949f7395e315ddacf0766dab4f1deaf5adff5e385ebc306",
+   "bytes": 885708
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "results/kl-wiki2-xe.json",
+   "ok": true,
+   "sha256": "c8d39298520e69ea146dfe1bc077d4284eaad8cc35baa8ef9efc1085e74b5b73",
+   "expected": "c8d39298520e69ea146dfe1bc077d4284eaad8cc35baa8ef9efc1085e74b5b73",
+   "bytes": 885642
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "results/kl-xestrata-vs-bf16.json",
+   "ok": true,
+   "sha256": "f0a886cdee930b78278647b9b1409373cd3e385bf803e6ea19ae1d19328cada3",
+   "expected": "f0a886cdee930b78278647b9b1409373cd3e385bf803e6ea19ae1d19328cada3",
+   "bytes": 1408600
+  },
+  {
+   "set": "jyohukuchan",
+   "file": "vocab.json",
+   "ok": true,
+   "sha256": "c7f7063ff03cf655bd4c4a32484ab2bf9c43b363099938fef6f2a3b38e968de2",
+   "expected": "c7f7063ff03cf655bd4c4a32484ab2bf9c43b363099938fef6f2a3b38e968de2",
+   "bytes": 1873527
+  },
+  {
+   "set": "nitinpanj",
+   "file": "code.plan.bin",
+   "ok": true,
+   "sha256": "c92e2b71ea08b3f1a96ae22359bb672b859766cb6effe4e1aad2e904d23c768d",
+   "expected": "c92e2b71ea08b3f1a96ae22359bb672b859766cb6effe4e1aad2e904d23c768d",
+   "bytes": 742476800
+  },
+  {
+   "set": "nitinpanj",
+   "file": "code.reference.bin",
+   "ok": true,
+   "sha256": "822f290508e9d5c94264e2ec9dbb39e0474404589c4b1300bc1f18f1576c84c6",
+   "expected": "822f290508e9d5c94264e2ec9dbb39e0474404589c4b1300bc1f18f1576c84c6",
+   "bytes": 742476800
+  },
+  {
+   "set": "nitinpanj",
+   "file": "long4k.reference.bin",
+   "ok": true,
+   "sha256": "01b4904d7740e1185320eac98fe82174cc09eaa32bcb7a9d1124b05d3f9c87d0",
+   "expected": "01b4904d7740e1185320eac98fe82174cc09eaa32bcb7a9d1124b05d3f9c87d0",
+   "bytes": 2034237440
+  },
+  {
+   "set": "nitinpanj",
+   "file": "short.reference.bin",
+   "ok": true,
+   "sha256": "8bcba292328396aa7f8ef5d90aa33e7da029ee97065bf174cf191a154e5340eb",
+   "expected": "8bcba292328396aa7f8ef5d90aa33e7da029ee97065bf174cf191a154e5340eb",
+   "bytes": 32281600
+  }
+ ]
+}

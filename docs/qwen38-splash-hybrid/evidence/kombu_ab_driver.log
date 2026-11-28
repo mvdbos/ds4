@@ -1,0 +1,157 @@
+=== 16:55:25 C seed 42 ===
+│ 1412               │     1 │
+│ 0.8552631578947368 │     1 │
+│ 1.0                │     1 │
+│ 0.9926075268817204 │     1 │
+└────────────────────┴───────┘
+
+Job Info
+Total runtime: 21m 14s
+Results written to 
+/Users/matthijs/Projects/deep-swe/jobs/benchmark-splash-pi-20261128-165525/pi-kombu_virtual_queue_dead_lettering-s42-202
+61128-165525/result.json
+Inspect results by running `pier view /Users/matthijs/Projects/deep-swe/jobs/benchmark-splash-pi-20261128-165525`
+
+=== Task 1 done: 21m ===
+
+=== ALL DONE ===
+# pi + splash Benchmark Results
+
+| # | Task | Seed | F2P | P2P | Time |
+|---|---|---|---|---|---|
+| 1 | kombu-virtual-queue-dead-lettering | 42 | 65/76 | 1412/1412 | 21m |
+
+=== Restoring fans (thermalforge auto) ===
+Fans reset to Apple defaults
+=== Stopping provider ===
+=== 17:16:57 baseline seed 42 ===
+│ 1412               │     1 │
+│ 0.8947368421052632 │     1 │
+│ 1.0                │     1 │
+│ 0.9946236559139785 │     1 │
+└────────────────────┴───────┘
+
+Job Info
+Total runtime: 18m 32s
+Results written to 
+/Users/matthijs/Projects/deep-swe/jobs/benchmark-splash-pi-20261128-171657/pi-kombu_virtual_queue_dead_lettering-s42-202
+61128-171657/result.json
+Inspect results by running `pier view /Users/matthijs/Projects/deep-swe/jobs/benchmark-splash-pi-20261128-171657`
+
+=== Task 1 done: 18m ===
+
+=== ALL DONE ===
+# pi + splash Benchmark Results
+
+| # | Task | Seed | F2P | P2P | Time |
+|---|---|---|---|---|---|
+| 1 | kombu-virtual-queue-dead-lettering | 42 | 68/76 | 1412/1412 | 18m |
+
+=== Restoring fans (thermalforge auto) ===
+Fans reset to Apple defaults
+=== Stopping provider ===
+=== 17:35:44 baseline seed 1729 ===
+│ 1412               │     1 │
+│ 0.881578947368421  │     1 │
+│ 1.0                │     1 │
+│ 0.9939516129032258 │     1 │
+└────────────────────┴───────┘
+
+Job Info
+Total runtime: 20m 4s
+Results written to 
+/Users/matthijs/Projects/deep-swe/jobs/benchmark-splash-pi-20261128-173544/pi-kombu_virtual_queue_dead_lettering-s1729-2
+0261128-173544/result.json
+Inspect results by running `pier view /Users/matthijs/Projects/deep-swe/jobs/benchmark-splash-pi-20261128-173544`
+
+=== Task 1 done: 20m ===
+
+=== ALL DONE ===
+# pi + splash Benchmark Results
+
+| # | Task | Seed | F2P | P2P | Time |
+|---|---|---|---|---|---|
+| 1 | kombu-virtual-queue-dead-lettering | 1729 | 67/76 | 1412/1412 | 20m |
+
+=== Restoring fans (thermalforge auto) ===
+Fans reset to Apple defaults
+=== Stopping provider ===
+=== 17:56:01 C seed 1729 ===
+│ 1412               │     1 │
+│ 0.9605263157894737 │     1 │
+│ 1.0                │     1 │
+│ 0.9979838709677419 │     1 │
+└────────────────────┴───────┘
+
+Job Info
+Total runtime: 23m 12s
+Results written to 
+/Users/matthijs/Projects/deep-swe/jobs/benchmark-splash-pi-20261128-175601/pi-kombu_virtual_queue_dead_lettering-s1729-2
+0261128-175601/result.json
+Inspect results by running `pier view /Users/matthijs/Projects/deep-swe/jobs/benchmark-splash-pi-20261128-175601`
+
+=== Task 1 done: 23m ===
+
+=== ALL DONE ===
+# pi + splash Benchmark Results
+
+| # | Task | Seed | F2P | P2P | Time |
+|---|---|---|---|---|---|
+| 1 | kombu-virtual-queue-dead-lettering | 1729 | 73/76 | 1412/1412 | 23m |
+
+=== Restoring fans (thermalforge auto) ===
+Fans reset to Apple defaults
+=== Stopping provider ===
+=== 18:19:30 C seed 671425 ===
+│ 1412               │     1 │
+│ 0.8947368421052632 │     1 │
+│ 1.0                │     1 │
+│ 0.9946236559139785 │     1 │
+└────────────────────┴───────┘
+
+Job Info
+Total runtime: 13m 41s
+Results written to 
+/Users/matthijs/Projects/deep-swe/jobs/benchmark-splash-pi-20261128-181930/pi-kombu_virtual_queue_dead_lettering-s671425
+-20261128-181930/result.json
+Inspect results by running `pier view /Users/matthijs/Projects/deep-swe/jobs/benchmark-splash-pi-20261128-181930`
+
+=== Task 1 done: 13m ===
+
+=== ALL DONE ===
+# pi + splash Benchmark Results
+
+| # | Task | Seed | F2P | P2P | Time |
+|---|---|---|---|---|---|
+| 1 | kombu-virtual-queue-dead-lettering | 671425 | 68/76 | 1412/1412 | 13m |
+
+=== Restoring fans (thermalforge auto) ===
+Fans reset to Apple defaults
+=== Stopping provider ===
+=== 18:33:27 baseline seed 671425 ===
+│ 1412               │     1 │
+│ 0.8289473684210527 │     1 │
+│ 1.0                │     1 │
+│ 0.991263440860215  │     1 │
+└────────────────────┴───────┘
+
+Job Info
+Total runtime: 16m 35s
+Results written to 
+/Users/matthijs/Projects/deep-swe/jobs/benchmark-splash-pi-20261128-183327/pi-kombu_virtual_queue_dead_lettering-s671425
+-20261128-183327/result.json
+Inspect results by running `pier view /Users/matthijs/Projects/deep-swe/jobs/benchmark-splash-pi-20261128-183327`
+
+=== Task 1 done: 16m ===
+
+=== ALL DONE ===
+# pi + splash Benchmark Results
+
+| # | Task | Seed | F2P | P2P | Time |
+|---|---|---|---|---|---|
+| 1 | kombu-virtual-queue-dead-lettering | 671425 | 63/76 | 1412/1412 | 16m |
+
+=== Restoring fans (thermalforge auto) ===
+Fans reset to Apple defaults
+=== Stopping provider ===
+=== 18:50:17 all runs done: /Users/matthijs/Projects/deep-swe/jobs/kombu-ab-20261128-165525 ===

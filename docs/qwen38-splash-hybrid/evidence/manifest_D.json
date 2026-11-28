@@ -1,0 +1,37 @@
+[
+{
+"tensor": "blk.2.ffn_down_exps.weight",
+"from": 39,
+"to": "Q8_0",
+"offset": 177370514720,
+"bytes": 891289600
+},
+{
+"tensor": "blk.4.ffn_down_exps.weight",
+"from": 39,
+"to": "Q8_0",
+"offset": 178261804320,
+"bytes": 891289600
+},
+{
+"tensor": "blk.30.ffn_down_exps.weight",
+"from": 39,
+"to": "Q8_0",
+"offset": 179153093920,
+"bytes": 891289600
+},
+{
+"tensor": "blk.46.ffn_down_exps.weight",
+"from": 39,
+"to": "Q8_0",
+"offset": 180044383520,
+"bytes": 891289600
+},
+{
+"tensor": "blk.47.ffn_down_exps.weight",
+"from": 39,
+"to": "Q8_0",
+"offset": 180935673120,
+"bytes": 891289600
+}
+]

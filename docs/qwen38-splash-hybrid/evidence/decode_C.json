@@ -1,0 +1,153 @@
+{
+ "model": "local/Qwen3.8-Flash-Next-Q4-Splash-C",
+ "results": {
+  "4K": {
+   "prompt_tokens": 4096,
+   "runs": [
+    {
+     "rep": 0,
+     "status": 200,
+     "wall_s": 10.046609163284302,
+     "prompt_n": 4096,
+     "cache_n": 0,
+     "predicted_n": 1024,
+     "tg_per_s": 124.28531388602272,
+     "pp_per_s": 2258.815224944026,
+     "draft_n": 1939,
+     "draft_accepted": 793,
+     "finish": "length"
+    },
+    {
+     "rep": 1,
+     "status": 200,
+     "wall_s": 8.11205506324768,
+     "prompt_n": 4096,
+     "cache_n": 4064,
+     "predicted_n": 1024,
+     "tg_per_s": 127.22489668107181,
+     "pp_per_s": 473.58295101376353,
+     "draft_n": 1803,
+     "draft_accepted": 789,
+     "finish": "length"
+    },
+    {
+     "rep": 2,
+     "status": 200,
+     "wall_s": 8.795175790786743,
+     "prompt_n": 4096,
+     "cache_n": 4064,
+     "predicted_n": 1024,
+     "tg_per_s": 117.24462075834921,
+     "pp_per_s": 483.9026750744756,
+     "draft_n": 1963,
+     "draft_accepted": 767,
+     "finish": "length"
+    },
+    {
+     "rep": 3,
+     "status": 200,
+     "wall_s": 7.679600715637207,
+     "prompt_n": 4096,
+     "cache_n": 4064,
+     "predicted_n": 1024,
+     "tg_per_s": 134.42582237263548,
+     "pp_per_s": 484.02710551790904,
+     "draft_n": 1744,
+     "draft_accepted": 802,
+     "finish": "length"
+    },
+    {
+     "rep": 4,
+     "status": 200,
+     "wall_s": 8.671081781387329,
+     "prompt_n": 4096,
+     "cache_n": 4064,
+     "predicted_n": 1024,
+     "tg_per_s": 118.93570333552448,
+     "pp_per_s": 484.0856831659204,
+     "draft_n": 1960,
+     "draft_accepted": 770,
+     "finish": "length"
+    }
+   ],
+   "tg_mean_warm": 124.45776078689525,
+   "tg_stdev_warm": 7.948622530594068,
+   "acceptance_warm": 0.4187416331994645,
+   "tokens_per_cycle_note": "1 + accepted/cycles is in Splash's Done log line"
+  },
+  "128K": {
+   "prompt_tokens": 131072,
+   "runs": [
+    {
+     "rep": 0,
+     "status": 200,
+     "wall_s": 77.69642496109009,
+     "prompt_n": 131072,
+     "cache_n": 0,
+     "predicted_n": 1024,
+     "tg_per_s": 107.07037045720199,
+     "pp_per_s": 1923.7154478597927,
+     "draft_n": 1967,
+     "draft_accepted": 742,
+     "finish": "length"
+    },
+    {
+     "rep": 1,
+     "status": 200,
+     "wall_s": 9.190760850906372,
+     "prompt_n": 131072,
+     "cache_n": 131040,
+     "predicted_n": 1024,
+     "tg_per_s": 112.30054303844213,
+     "pp_per_s": 449.8931503767855,
+     "draft_n": 1903,
+     "draft_accepted": 761,
+     "finish": "length"
+    },
+    {
+     "rep": 2,
+     "status": 200,
+     "wall_s": 9.255338907241821,
+     "prompt_n": 131072,
+     "cache_n": 131040,
+     "predicted_n": 1024,
+     "tg_per_s": 111.50953940674091,
+     "pp_per_s": 449.7287573432274,
+     "draft_n": 1817,
+     "draft_accepted": 752,
+     "finish": "length"
+    },
+    {
+     "rep": 3,
+     "status": 200,
+     "wall_s": 9.716337203979492,
+     "prompt_n": 131072,
+     "cache_n": 131040,
+     "predicted_n": 1024,
+     "tg_per_s": 106.17465284105936,
+     "pp_per_s": 449.3813984187392,
+     "draft_n": 1994,
+     "draft_accepted": 740,
+     "finish": "length"
+    },
+    {
+     "rep": 4,
+     "status": 200,
+     "wall_s": 10.164507865905762,
+     "prompt_n": 131072,
+     "cache_n": 131040,
+     "predicted_n": 1024,
+     "tg_per_s": 101.4555247938261,
+     "pp_per_s": 448.7700894735366,
+     "draft_n": 2031,
+     "draft_accepted": 724,
+     "finish": "length"
+    }
+   ],
+   "tg_mean_warm": 107.86006502001712,
+   "tg_stdev_warm": 5.062781121522925,
+   "acceptance_warm": 0.3843770174306004,
+   "tokens_per_cycle_note": "1 + accepted/cycles is in Splash's Done log line"
+  }
+ }
+}
