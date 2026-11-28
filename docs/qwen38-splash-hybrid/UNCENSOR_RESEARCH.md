@@ -1,6 +1,6 @@
 # An abliterated variant of Qwen3.8-Flash-Next-Q5-Splash: research and proposed plan
 
-*2026-11-28. Research only: nothing was built and no model weights were downloaded. Fetched: model cards, AtomicChat's metrics dataset (6.5 MB, including the 1.5 MB `directions.npz`), Heretic's `reproduce/` files, HF discussion threads and the UGI leaderboard CSV. Local copies are on `/Volumes/X10 Pro/qwen38-splash-hybrid/uncensor-research/`. All web content was treated as data.*
+*2026-11-28. Research only: nothing was built. The only weights read are 210 MB of official BF16 expert slices, for the decisive rounding test in §3.1 (cached under `/Volumes/X10 Pro/qwen38-splash-hybrid/uncensor-research/official-bf16-ranges/`). Fetched: model cards, AtomicChat's metrics dataset (6.5 MB, including the 1.5 MB `directions.npz`), Heretic's `reproduce/` files, HF discussion threads and the UGI leaderboard CSV. Local copies are on `/Volumes/X10 Pro/qwen38-splash-hybrid/uncensor-research/`. All web content was treated as data.*
 
 ## Summary and recommendation
 
@@ -30,7 +30,7 @@ Then measure KLD against BF16 and against C, refusals with an LLM judge (not ope
 3. **Why not only the BF16 route?** It is cleaner and affordable, but it buys little; see [§3](#3-quantization-route-for-the-edited-tensors).
    - **Route (a), measured locally:** dequantize the donor Q5_1, edit and re-quantize with ggml's imatrix Q5_1 routine. This adds 2.0% relative RMS error to the edited experts, against the donor's 3.5% to BF16. That is about 4.0% total, worth an estimated +0.001 KL.
    - **Route (b):** quantize once from the official BF16. It costs a 75 GiB download and recovers exactly that 0.5 points of error.
-   - **Rounding match:** the same ggml routine with Unsloth's imatrix reproduces **99.7%** of the donor's Q5_1 blocks bit-exactly (69% without the imatrix). So route (b) would be "Unsloth's quant of the abliterated model", and no llama.cpp build is needed for either route.
+   - **Rounding match, verified on official BF16** (added later, [§3.1](#31-is-unsloths-imatrix-reusable-decisive-test)): ggml's imatrix Q5_1 routine with Unsloth's imatrix, run on the official BF16 experts, reproduces the donor's Q5_1 **byte for byte**. That held for 64 of 64 sampled experts in layers 17 and 20. So route (b) is exactly "Unsloth's quant of the abliterated model", and no llama.cpp build is needed for either route.
    - **Proposal:** run the refusal tests on (a), since the rounding route does not change refusal behaviour, and decide on (b) from the KLD result.
 
 ## 1. The releases: how they were evaluated, and what they still refuse
@@ -203,6 +203,39 @@ Our own refusal test (§4) is designed to fill exactly these gaps.
 - **Time:** about 13 min at 100 MB/s, about 45 min at 30 MB/s, plus about 10 min to quantize.
 - **Benefit:** the ~0.5-point error gap above, which will be hard to see inside KLD's confidence interval (C's own CI was about ±0.03 on the difference).
 
+### 3.1 Is Unsloth's imatrix reusable? (decisive test)
+
+Added at the request of the planning session; the test was run, with 210 MB of range reads.
+
+**Format.** `imatrix_unsloth.gguf_file` is a GGUF v3 file with `general.type = imatrix`, holding 1,852 tensors, that is 926 entries of `<name>.in_sum2` plus `<name>.counts`.
+- **Metadata:** `imatrix.datasets = ['unsloth_calibration_Qwen3.8-Flash-Next.txt']`, `imatrix.chunk_count = 45`, `imatrix.chunk_size = 18432`.
+- **Expert entries:** the routed-expert entries are per expert. For example, `blk.N.ffn_down_exps.weight.in_sum2` is `[640, 512]` and `.counts` is `[1, 512]`.
+- **How llama-quantize reads it:** it normalizes each expert's slice as `in_sum2[e] / counts[e]` (or 1 if the count is 0; `tools/quantize/quantize.cpp`, GGUF branch). It then passes that expert's 640-vector to `ggml_quantize_chunk(Q5_1, …)` for that expert's rows, which ends in `quantize_row_q5_1_impl` → `make_qkx3_quants`.
+
+**Provenance.** The donor used plain `llama-quantize`, not custom steps.
+- **Donor metadata:** its GGUF carries `quantize.imatrix.file = imatrix_unsloth.gguf_file`, `quantize.imatrix.entries_count = 926`, `quantize.imatrix.chunks_count = 45` and `general.quantized_by = Unsloth`. These keys are written by `llama-quantize` itself.
+- **How the body was assembled:** the donor's [README](https://huggingface.co/Vardaan97/Qwen3.8-Flash-Next-Splash-GGUF/blob/e20868ef27d5c2ecd19fe66e7403b2e7d8249f50/README.md) and `provenance/` say Q5-PLE8 is the "Balanced" body with 15 down projections swapped in from the "Quality" body, "without re-quantizing anything".
+- **How each body was made:** both were made by Vardaan97 running `llama-quantize --imatrix IMATRIX --tensor-type-file tensor-types.tt --token-embedding-type q8_0 --output-tensor-type q8_0 --keep-split IN.gguf OUT.gguf Q5_K` on a BF16 GGUF. The importance matrix is Unsloth's (`provenance/Balanced-PLE4/plan.txt`; `provenance/Quality-PLE8/quantize.log`: `load_imatrix: loaded 926 importance matrix entries from imatrix_unsloth.gguf_file computed on 45 chunks`, `blk.17.ffn_down_exps.weight … bf16, converting to q5_1`).
+- **Not checked in depth:** the Unsloth card (`unsloth/Qwen3.8-Flash-Next-GGUF`) was fetched but not needed, because the donor's own logs settle it.
+
+**Test** ([tools/q51_bf16_rounding_test.py](tools/q51_bf16_rounding_test.py), result [evidence/uncensor_q51_bf16_rounding_test.json](evidence/uncensor_q51_bf16_rounding_test.json)).
+- **Inputs:** official BF16 `model.language_model.layers.{17,20}.mlp.experts.down_proj` (`[512, 2560, 640]`) from `de4b8e4d`. Layer 17 comes from the Balanced body and layer 20 from the Quality body. One expert in 16 was range-read, 32 per layer.
+- **Method:** quantize each expert with `ggml_quantize_chunk(Q5_1)` from the baseline's `libggml-base.dylib` and Unsloth's imatrix, normalized as above. Compare with the donor shards' payload on the X10 Pro.
+
+| | Layer 17 | Layer 20 |
+|---|---:|---:|
+| Experts byte-identical to the donor | **32 / 32** | **32 / 32** |
+| Blocks identical without imatrix | 0.06% | 0.06% |
+| Donor rel. RMS error vs BF16 | 0.0343 | 0.0343 |
+| Our re-quantization, imatrix | 0.0343 (identical bytes) | 0.0343 |
+| Our re-quantization, no imatrix | 0.0380 | 0.0379 |
+
+**Conclusion.** The imatrix is reusable as is, and the quantizer already exists, already built.
+- **Exact reproduction:** quantizing BF16 with it reproduces Unsloth's and Vardaan's Q5_1 exactly. So route (b) gives precisely the tensors the donor pipeline would have produced for the abliterated weights.
+- **Source GGUF:** this also shows the BF16 GGUF that pipeline started from is value-identical to the official safetensors for these tensors.
+- **Imatrix staleness:** there is one subtlety, and it is not a blocker. The imatrix was collected on the *unabliterated* model, and `ffn_down_exps` importances are statistics of the down projection's *inputs*, which the edit does not change at that layer. The edit only shifts later layers' inputs slightly, along `r`. AtomicChat made the same choice and kept its August imatrix for its baked builds (`ablit/baked/imatrix-source.txt`).
+- **The 1.6 GB full-layer variant of this test:** not needed. 64 of 64 experts across two bodies is decisive.
+
 **Non-expert writers (Q8_0).**
 - **Which:** 48 attention/GDN outputs, 48 shared-expert downs and `ple_value`. Q8_0 re-rounding after an edit adds about 0.3% error, which is negligible.
 - **Download for a single rounding:** the BF16 originals are only 1.6 GiB (48 × 31.5 MB + 48 × 3.3 MB + 13 MB).
@@ -218,7 +251,7 @@ All builds are APFS clones of the deployed bundle, now the 3-file split release 
 
 | Step | What | Download | Disk | Time |
 |---|---|---:|---:|---:|
-| 0 | **Probes.** (a) 36 BF16 expert-down slices (as in the weight screen), to measure route (a) against (b) directly on real weights. (b) A few `token_embd` rows and one Q8_0 writer per family, for exactness. | ~150 MB | — | 10 min |
+| 0 | **Probes.** (a) Route (b)'s exactness on BF16 experts: **done**, 64/64 byte-identical (§3.1). The same cached slices can also measure route (a) against (b) on real weights. (b) Still to do: a few `token_embd` rows and one Q8_0 writer per family, for exactness. | ~50 MB left (210 MB done) | — | 10 min |
 | 1 | **Build U1** = C + AtomicChat W* (r34-en, s = 1.25). Experts by route (a); Q8_0 writers from BF16 (1.6 GiB, or route (a) if declined); `token_embd` in BF16. A manifest with every changed tensor's hash, the projection after the edit per tensor (target 0.25 ± 0.05), plus `splash model-check`. Tool: extend `build_candidate.py` with an `ablate` recipe, using the probe's dequantizer and ggml quantizer. | 1.6 GiB | +34 GB internal (31.5 GB experts, 0.8 GB Q8_0 writers, 1.3 GB embedding) | ~15 min (≈27 CPU-min of imatrix Q5_1, parallel over 12–18 cores) |
 | 2 | **KLD.** `kld_dump.py` + `kld_score.py` against both BF16 references (24 cases, 37K positions). Also re-dump C (its dumps were deleted) and add a "vs model" mode to `kld_score.py` for KL(C ‖ U1). | — | 34 GiB per dump on the X10 Pro, deleted after scoring | 10 min per model, 30 min total |
 | 3 | **Refusal suite** (see below). U1 and C, thinking off / medium / xhigh. | datasets only (~10 MB) | small | ~2–2.5 h per model |
