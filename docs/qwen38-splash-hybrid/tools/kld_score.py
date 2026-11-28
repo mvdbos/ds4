@@ -8,6 +8,7 @@ the 24 cases) of the position-weighted mean difference between each model and th
 
 Run with a Python that has numpy (Splash's bundled one: .../Resources/splash/python/bin/python3 -I).
 Usage: kld_score.py REF_ROOT OUT_JSON LABEL=DUMP_DIR [LABEL=DUMP_DIR ...]
+With KLD_REF_DUMP=DIR the reference is that dump (same windows) instead of the BF16 logits.
 """
 import json, os, sys
 import numpy as np
@@ -36,7 +37,17 @@ for name in ("short", "code", "long4k"):
     cases.append(("splash_" + name, json.load(open(os.path.join(REF, "ref-splash-nitinpanj", name + ".passage.json")))[name]["ids"], "sp"))
 
 
-def ref_rows(cid, src, n):
+REF_DUMP = os.environ.get("KLD_REF_DUMP")  # score against another model's dump instead of BF16 (e.g. KL(Q5 || U1))
+
+
+class _Shift:
+    def __init__(self, a, p0): self.a, self.p0, self.shape = a, p0, (a.shape[0] + p0, a.shape[1])
+    def __getitem__(self, P): return self.a[P - self.p0]
+
+
+def ref_rows(cid, src, n, p0=None, end=None):
+    if REF_DUMP:
+        return _Shift(np.memmap(os.path.join(REF_DUMP, f"{cid}-{end}.f32"), dtype="<f4", mode="r").reshape(-1, V), p0)
     if src == "jy": return np.memmap(os.path.join(REF, "ref-jyohukuchan/reference", cid + ".f32"), dtype="<f4", mode="r").reshape(-1, V)
     raw = np.memmap(os.path.join(REF, "ref-splash-nitinpanj", cid[len("splash_"):] + ".reference.bin"), dtype="<u2", mode="r").reshape(-1, V)
     return raw
@@ -56,7 +67,8 @@ pos_index = {int(t): i for i, t in enumerate(valid)}
 per_case = {}
 for cid, ids, src in cases:
     n = len(ids); end, rows = window(ids); p0 = end - rows - 1
-    R = ref_rows(cid, src, n)
+    R = ref_rows(cid, src, n, p0, end)
+    if REF_DUMP: src = "jy"
     first = max(p0, 55 if cid.startswith("wiki2_") else 0)
     positions = np.arange(first, min(end - 1, R.shape[0] - 1) + 1)  # the dump holds p0 .. END - 1
     per_case[cid] = {"n_tokens": n, "positions": int(len(positions)), "first_position": int(first), "models": {}}
