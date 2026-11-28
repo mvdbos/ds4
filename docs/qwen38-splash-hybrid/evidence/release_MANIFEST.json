@@ -1,6 +1,6 @@
 {
- "name": "Qwen3.8-Flash-Next-Q5-Splash (hybrid C), split GGUF release",
- "recipe": "Local Splash Q4 baseline (sha256 259db7c1a7b02bd34bbc56539b484853631ce39c9c21256df4a570b69c242944) + all 144 trunk routed-expert tensors from Vardaan97/Qwen3.8-Flash-Next-Splash-GGUF Q5-PLE8 @ e20868ef27d5c2ecd19fe66e7403b2e7d8249f50 + 24 indexer and 96 injection tensors exact to Qwen/Qwen3.8-Flash-Next @ de4b8e4d43b917e7706784d8bb445c9af86a3540",
+ "name": "Qwen3.8-Flash-Next-Q5-Splash, split GGUF release",
+ "recipe": "Starting GGUF: an unpublished Splash conversion of Qwen/Qwen3.8-Flash-Next @ de4b8e4d43b917e7706784d8bb445c9af86a3540 (sha256 259db7c1a7b02bd34bbc56539b484853631ce39c9c21256df4a570b69c242944), which supplies every tensor not listed in transplanted_tensors + all 144 trunk routed-expert tensors from Vardaan97/Qwen3.8-Flash-Next-Splash-GGUF Q5-PLE8 @ e20868ef27d5c2ecd19fe66e7403b2e7d8249f50 + 24 indexer and 96 injection tensors exact to Qwen/Qwen3.8-Flash-Next @ de4b8e4d43b917e7706784d8bb445c9af86a3540",
  "built_with": "ds4 docs/qwen38-splash-hybrid/tools/build_candidate.py (commit b9e2375)",
  "repacked_with": "ds4 docs/qwen38-splash-hybrid/tools/repack_split.py: compact split of the evaluated single file; every tensor's name, type, dims and payload SHA-256 verified equal to it",
  "evaluated_single_file": {
@@ -64,7 +64,7 @@
    "sha256": "a0dc422560841fd68e06d974907f8b4c709bca44a67daad2b528437bdf676c08"
   }
  ],
- "changes_vs_q4_baseline": [
+ "transplanted_tensors": [
   {
    "tensor": "blk.0.hc_attn_inject.weight",
    "kind": "fidelity_in_place",
@@ -1629,7 +1629,6 @@
    "tensor": "blk.0.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00002-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -1643,7 +1642,6 @@
    "tensor": "blk.0.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00002-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -1657,7 +1655,6 @@
    "tensor": "blk.0.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00002-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -1671,7 +1668,6 @@
    "tensor": "blk.1.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00002-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -1685,7 +1681,6 @@
    "tensor": "blk.1.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00002-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -1699,7 +1694,6 @@
    "tensor": "blk.1.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00002-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -1713,7 +1707,6 @@
    "tensor": "blk.2.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q6_K",
    "dims": [
     2560,
@@ -1727,7 +1720,6 @@
    "tensor": "blk.2.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q6_K",
    "dims": [
     2560,
@@ -1741,7 +1733,6 @@
    "tensor": "blk.2.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q8_0",
    "dims": [
     640,
@@ -1755,7 +1746,6 @@
    "tensor": "blk.3.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -1769,7 +1759,6 @@
    "tensor": "blk.3.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -1783,7 +1772,6 @@
    "tensor": "blk.3.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -1797,7 +1785,6 @@
    "tensor": "blk.4.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -1811,7 +1798,6 @@
    "tensor": "blk.4.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -1825,7 +1811,6 @@
    "tensor": "blk.4.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q8_0",
    "dims": [
     640,
@@ -1839,7 +1824,6 @@
    "tensor": "blk.5.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -1853,7 +1837,6 @@
    "tensor": "blk.5.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -1867,7 +1850,6 @@
    "tensor": "blk.5.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -1881,7 +1863,6 @@
    "tensor": "blk.6.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -1895,7 +1876,6 @@
    "tensor": "blk.6.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -1909,7 +1889,6 @@
    "tensor": "blk.6.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -1923,7 +1902,6 @@
    "tensor": "blk.7.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -1937,7 +1915,6 @@
    "tensor": "blk.7.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -1951,7 +1928,6 @@
    "tensor": "blk.7.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -1965,7 +1941,6 @@
    "tensor": "blk.8.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -1979,7 +1954,6 @@
    "tensor": "blk.8.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -1993,7 +1967,6 @@
    "tensor": "blk.8.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -2007,7 +1980,6 @@
    "tensor": "blk.9.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2021,7 +1993,6 @@
    "tensor": "blk.9.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2035,7 +2006,6 @@
    "tensor": "blk.9.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -2049,7 +2019,6 @@
    "tensor": "blk.10.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2063,7 +2032,6 @@
    "tensor": "blk.10.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2077,7 +2045,6 @@
    "tensor": "blk.10.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -2091,7 +2058,6 @@
    "tensor": "blk.11.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2105,7 +2071,6 @@
    "tensor": "blk.11.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2119,7 +2084,6 @@
    "tensor": "blk.11.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -2133,7 +2097,6 @@
    "tensor": "blk.12.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2147,7 +2110,6 @@
    "tensor": "blk.12.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2161,7 +2123,6 @@
    "tensor": "blk.12.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -2175,7 +2136,6 @@
    "tensor": "blk.13.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2189,7 +2149,6 @@
    "tensor": "blk.13.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2203,7 +2162,6 @@
    "tensor": "blk.13.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -2217,7 +2175,6 @@
    "tensor": "blk.14.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2231,7 +2188,6 @@
    "tensor": "blk.14.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2245,7 +2201,6 @@
    "tensor": "blk.14.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -2259,7 +2214,6 @@
    "tensor": "blk.15.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2273,7 +2227,6 @@
    "tensor": "blk.15.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2287,7 +2240,6 @@
    "tensor": "blk.15.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -2301,7 +2253,6 @@
    "tensor": "blk.16.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2315,7 +2266,6 @@
    "tensor": "blk.16.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2329,7 +2279,6 @@
    "tensor": "blk.16.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -2343,7 +2292,6 @@
    "tensor": "blk.17.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2357,7 +2305,6 @@
    "tensor": "blk.17.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2371,7 +2318,6 @@
    "tensor": "blk.17.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -2385,7 +2331,6 @@
    "tensor": "blk.18.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2399,7 +2344,6 @@
    "tensor": "blk.18.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2413,7 +2357,6 @@
    "tensor": "blk.18.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -2427,7 +2370,6 @@
    "tensor": "blk.19.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00003-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2441,7 +2383,6 @@
    "tensor": "blk.19.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2455,7 +2396,6 @@
    "tensor": "blk.19.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -2469,7 +2409,6 @@
    "tensor": "blk.20.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2483,7 +2422,6 @@
    "tensor": "blk.20.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2497,7 +2435,6 @@
    "tensor": "blk.20.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -2511,7 +2448,6 @@
    "tensor": "blk.21.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2525,7 +2461,6 @@
    "tensor": "blk.21.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2539,7 +2474,6 @@
    "tensor": "blk.21.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -2553,7 +2487,6 @@
    "tensor": "blk.22.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2567,7 +2500,6 @@
    "tensor": "blk.22.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2581,7 +2513,6 @@
    "tensor": "blk.22.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -2595,7 +2526,6 @@
    "tensor": "blk.23.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2609,7 +2539,6 @@
    "tensor": "blk.23.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2623,7 +2552,6 @@
    "tensor": "blk.23.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -2637,7 +2565,6 @@
    "tensor": "blk.24.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2651,7 +2578,6 @@
    "tensor": "blk.24.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2665,7 +2591,6 @@
    "tensor": "blk.24.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -2679,7 +2604,6 @@
    "tensor": "blk.25.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2693,7 +2617,6 @@
    "tensor": "blk.25.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2707,7 +2630,6 @@
    "tensor": "blk.25.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -2721,7 +2643,6 @@
    "tensor": "blk.26.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2735,7 +2656,6 @@
    "tensor": "blk.26.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2749,7 +2669,6 @@
    "tensor": "blk.26.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -2763,7 +2682,6 @@
    "tensor": "blk.27.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2777,7 +2695,6 @@
    "tensor": "blk.27.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00004-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2791,7 +2708,6 @@
    "tensor": "blk.27.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -2805,7 +2721,6 @@
    "tensor": "blk.28.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2819,7 +2734,6 @@
    "tensor": "blk.28.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2833,7 +2747,6 @@
    "tensor": "blk.28.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -2847,7 +2760,6 @@
    "tensor": "blk.29.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2861,7 +2773,6 @@
    "tensor": "blk.29.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2875,7 +2786,6 @@
    "tensor": "blk.29.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -2889,7 +2799,6 @@
    "tensor": "blk.30.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2903,7 +2812,6 @@
    "tensor": "blk.30.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2917,7 +2825,6 @@
    "tensor": "blk.30.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q8_0",
    "dims": [
     640,
@@ -2931,7 +2838,6 @@
    "tensor": "blk.31.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2945,7 +2851,6 @@
    "tensor": "blk.31.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2959,7 +2864,6 @@
    "tensor": "blk.31.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -2973,7 +2877,6 @@
    "tensor": "blk.32.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -2987,7 +2890,6 @@
    "tensor": "blk.32.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3001,7 +2903,6 @@
    "tensor": "blk.32.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -3015,7 +2916,6 @@
    "tensor": "blk.33.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3029,7 +2929,6 @@
    "tensor": "blk.33.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3043,7 +2942,6 @@
    "tensor": "blk.33.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -3057,7 +2955,6 @@
    "tensor": "blk.34.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3071,7 +2968,6 @@
    "tensor": "blk.34.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3085,7 +2981,6 @@
    "tensor": "blk.34.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -3099,7 +2994,6 @@
    "tensor": "blk.35.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3113,7 +3007,6 @@
    "tensor": "blk.35.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3127,7 +3020,6 @@
    "tensor": "blk.35.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00005-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -3141,7 +3033,6 @@
    "tensor": "blk.36.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3155,7 +3046,6 @@
    "tensor": "blk.36.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3169,7 +3059,6 @@
    "tensor": "blk.36.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -3183,7 +3072,6 @@
    "tensor": "blk.37.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3197,7 +3085,6 @@
    "tensor": "blk.37.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3211,7 +3098,6 @@
    "tensor": "blk.37.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -3225,7 +3111,6 @@
    "tensor": "blk.38.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3239,7 +3124,6 @@
    "tensor": "blk.38.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3253,7 +3137,6 @@
    "tensor": "blk.38.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -3267,7 +3150,6 @@
    "tensor": "blk.39.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3281,7 +3163,6 @@
    "tensor": "blk.39.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3295,7 +3176,6 @@
    "tensor": "blk.39.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -3309,7 +3189,6 @@
    "tensor": "blk.40.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3323,7 +3202,6 @@
    "tensor": "blk.40.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3337,7 +3215,6 @@
    "tensor": "blk.40.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -3351,7 +3228,6 @@
    "tensor": "blk.41.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3365,7 +3241,6 @@
    "tensor": "blk.41.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3379,7 +3254,6 @@
    "tensor": "blk.41.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -3393,7 +3267,6 @@
    "tensor": "blk.42.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3407,7 +3280,6 @@
    "tensor": "blk.42.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3421,7 +3293,6 @@
    "tensor": "blk.42.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -3435,7 +3306,6 @@
    "tensor": "blk.43.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3449,7 +3319,6 @@
    "tensor": "blk.43.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3463,7 +3332,6 @@
    "tensor": "blk.43.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -3477,7 +3345,6 @@
    "tensor": "blk.44.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00006-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3491,7 +3358,6 @@
    "tensor": "blk.44.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3505,7 +3371,6 @@
    "tensor": "blk.44.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -3519,7 +3384,6 @@
    "tensor": "blk.45.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3533,7 +3397,6 @@
    "tensor": "blk.45.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3547,7 +3410,6 @@
    "tensor": "blk.45.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q5_1",
    "dims": [
     640,
@@ -3561,7 +3423,6 @@
    "tensor": "blk.46.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3575,7 +3436,6 @@
    "tensor": "blk.46.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3589,7 +3449,6 @@
    "tensor": "blk.46.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q8_0",
    "dims": [
     640,
@@ -3603,7 +3462,6 @@
    "tensor": "blk.47.ffn_gate_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3617,7 +3475,6 @@
    "tensor": "blk.47.ffn_up_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
-   "from_type": "Q4_K",
    "type": "Q5_K",
    "dims": [
     2560,
@@ -3631,7 +3488,6 @@
    "tensor": "blk.47.ffn_down_exps.weight",
    "kind": "appended",
    "source": "Qwen3.8-Flash-Next-Splash-Q5_K_M-00007-of-00008.gguf",
-   "from_type": "MXFP4",
    "type": "Q8_0",
    "dims": [
     640,
