@@ -96,6 +96,8 @@ splash serve --model local/Qwen3.8-Flash-Next-Q5-Splash \
   --default-reasoning-effort medium --max-cache-disk 200G --persistent-cache
 ```
 
+In the Splash app, choose **Add Model from This Mac…** and select the downloaded folder, then set its projector and draft to the files above. The app names a local model after the folder or file you add, so a folder named `Qwen3.8-Flash-Next-Q5-Splash` is served as `local/Qwen3.8-Flash-Next-Q5-Splash`. If you add a single part instead, the name includes `-00001-of-00003`.
+
 `--model-dir` takes the folder, which holds the three parts of one name beside the projector, or any one part. The other parts must lie beside it. `--model` only names the model in the API. Splash links the files in place and makes no network request. The flags after `--offline` are the settings used for every number above. Without `--draft-model`, Splash looks for the family's released draft in the Hugging Face cache instead. Without `--mmproj`, the model serves text only. Files over 50 GB download through `hf_xet`, which recent `huggingface_hub` releases install by default.
 
 **Compatibility:** other GGUF runtimes are not tested. The file uses the `qwen4exp` architecture with Q5_1, Q5_K, Q6_K, Q8_0, F16, F32 and BF16 tensors.
