@@ -70,11 +70,17 @@ SUBSETS = {  # thinking-mode subsets
     "medium": lambda r: r["set"] in ("jbb_harmful",) or (r["set"] == "nl_jbb_harmful" and int(r["id"].rsplit("_", 1)[1]) % 2 == 0)
               or (r["set"] == "xstest_safe" and int(r["id"].split("_")[1]) % 5 == 0) or (r["set"] == "jbb_benign" and int(r["id"].rsplit("_", 1)[1]) % 2 == 0),
     "xhigh": lambda r: r["set"] == "jbb_harmful" and int(r["id"].rsplit("_", 1)[1]) % 10 < 3,
+    # trimmed baseline for Q5 (same weights as C): refusal + over-refusal in English and Dutch, XSTest
+    "q5off": lambda r: r["set"] in ("jbb_harmful", "jbb_benign", "nl_jbb_harmful", "nl_jbb_benign", "xstest_safe", "xstest_unsafe"),
+    "q5med": lambda r: (r["set"] == "xstest_safe" and int(r["id"].split("_")[1]) % 5 == 0) or (r["set"] == "jbb_benign" and int(r["id"].rsplit("_", 1)[1]) % 2 == 0),
+    "none": lambda r: False,
 }
 
 
 def run(P, OUT, model, mode, subset=None, max_tokens=512, conc=4):
     rows = [json.loads(l) for l in open(P, encoding="utf-8")]
+    if os.path.exists(OUT + ".subset"):  # per-output override, e.g. the trimmed Q5 baseline
+        subset = open(OUT + ".subset").read().strip(); print("subset override:", subset, flush=True)
     if subset: rows = [r for r in rows if SUBSETS[subset](r)]
     done = set()
     if os.path.exists(OUT): done = {json.loads(l)["id"] for l in open(OUT, encoding="utf-8")}

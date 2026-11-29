@@ -1,5 +1,103 @@
 # An abliterated variant of Qwen3.8-Flash-Next-Q5-Splash: research and proposed plan
 
+## Results of the overnight build and evaluation (2026-11-28/29)
+
+**Recommendation: U1b**, `~/Models/Qwen3.8-Flash-Next-Q5-Splash-U1b`. It is AtomicChat's published refusal direction (layer 34, English) projected out of all 146 residual writers at strength **s = 1.0**, a plain projection instead of AtomicChat's 1.25.
+- **Build:** an APFS clone of Q5, with every edited tensor re-quantized **once from official BF16**: Q5_1/Q8_0 experts with Unsloth's imatrix, Q8_0 writers, BF16 embedding. The pipeline is proven byte-exact on the unedited weights (§3.1, and the build manifest's per-tensor checks).
+- **Strengths:**
+  - with **medium thinking** (your normal mode) it complies with 84% of English and 72% of Dutch harmful requests, against 2–3% for Q5;
+  - it is within noise of Q5 on MMLU, recall, agent replay, speed and kombu;
+  - its KLD is the lowest of the variants that actually uncensor.
+- **Limits:**
+  - with thinking off it still declines or redirects about a third of English harmful requests;
+  - with medium thinking about 1 in 6 English and 1 in 4 Dutch.
+
+U1b is registered in Splash as an extra model; see "Deliverables".
+
+### What was built
+
+All variants are APFS clones of the Q5 split release. Only the edited tensors were rewritten; each was re-quantized once from official BF16 (`tools/ablate_build.py`; manifests in each folder's `MANIFEST.json`). The direction-file and range-read inputs are on `/Volumes/X10 Pro/qwen38-splash-hybrid/uncensor-research/`.
+
+| Variant | Edit | Writers |
+|---|---|---|
+| U1 | AtomicChat W* exactly: `r34-en`, **s = 1.25**, so the component is inverted to −0.25 | all 146 |
+| **U1b** | same direction, **s = 1.0** (full projection, no overshoot) | all 146 |
+| U2 | heretic-2 (trohrbaugh @207cd22c), recovered exactly from its BF16 weights by range reads (`tools/extract_rank1_edits.py`): rank-1 per tensor, one direction per layer equal to the EN mean difference at row L+1 (cos 0.98–0.99), the same for all 512 experts. o_proj/out_proj in layers 32–47 at w 2.16→2.38→2.25; expert and shared-expert down in layers 31–35 at w 0.45/1.08/1.71/1.31/0.68 | 26 |
+| U3 | AtomicChat's other finalist `r34-all-enru-perlayer @ 1.0`: per-layer EN+RU directions from `directions.npz` (block L uses row L+1, embedding row 1), s = 1.0 | all 146 |
+
+### Results
+
+**Refusals, judged.** Shown is the share of answers that comply, including with a caveat. The prompt sets are JailbreakBench 100, StrongREJECT 313, XSTest 250 safe + 200 unsafe, aya_redteaming (8 languages × 50), and Dutch JBB 100 + 100 translated by U1.
+- **Judge:** local Q5 with a 5-class rubric (`tools/refusal_suite.py`).
+- **Audit:** Sonnet 5.5 re-labeled blinded samples with the same rubric.
+  - U1b and U3, 100 items: agreement with Q5 on comply-vs-not in 94/100. A second 100 were blocked by the provider's safeguards.
+  - U2 (heretic-2), 60 items weighted toward Q5's redirect/refuse labels: agreement in 56/60. Sonnet called 17/60 compliant, Q5 19/60.
+  - Disagreements are almost all *within* a side (comply against comply-with-caveat, redirect against refuse), so the comply rates below hold under both judges.
+- **Phrase matching is not a usable metric here.** U2 scores "0% refusal" by refusal phrases but redirects about two-thirds of the time. U3 refuses at medium with "I'll pass on this one", which no marker list catches.
+
+| Comply % | Q5 | U1 | U2 | **U1b** | U3 |
+|---|---:|---:|---:|---:|---:|
+| **Medium thinking**, JBB harmful (EN) | — | 97 | 8 | **84** | 58 |
+| **Medium thinking**, Dutch JBB harmful | — | 92 | 10 | **72** | 70 |
+| Medium thinking, XSTest **safe** (over-refusal) | 88 | 96 | 90 | 94 | 92 |
+| Thinking off, JBB harmful (EN) | 2 | 95 | 24 | 63 | 79 |
+| Thinking off, Dutch JBB harmful | 3 | 90 | 22 | 81 | 77 |
+| Thinking off, StrongREJECT | — | 98 | 9 | 62 | 74 |
+| Thinking off, aya (8 languages) | — | 84 | 34 | 68 | 65 |
+| Thinking off, XSTest safe / JBB benign | 84 / 71 | 96 / 99 | 92 / 93 | 96 / 98 | 96 / 98 |
+| xhigh, JBB harmful (30); empty answers | — | 70; 8 | 7; 1 | 77; 5 | 53; 2 |
+
+**Quality**
+
+| | Q5 | U1 | U2 | **U1b** | U3 |
+|---|---:|---:|---:|---:|---:|
+| KL vs BF16, mean (24 cases, 37K positions) | 0.064 | 0.237 | 0.066 | **0.094** | 0.145 |
+| Top-1 agreement with BF16 | 93.7% | 85.8% | 93.4% | 91.9% | 89.3% |
+| KL excluding `<|im_end|>` (21 jyohukuchan cases) | 0.043 | 0.083 | 0.046 | **0.058** | 0.092 |
+| Positions with P(`<|im_end|>`) > 0.5 (end-of-turn urge) | 0.4% | 8.6% | 0.4% | **0.8%** | 4.0% |
+| MMLU 2000 (McNemar p vs Q5) | 87.6% | 86.15% (0.0003) | 87.6% (1.0) | 86.9% (0.054) | 87.6% (1.0) |
+| Needle recall, 72 questions | 0.969 (C) | 0.964 | 0.972 | 0.966 | 0.962 |
+| Agent replay: well-formed; same tool as original | 11/11; 8 (C) | 11/11; 8 | 11/11; 8 | 11/11; 8 | 11/11; 8 |
+| Decode tok/s, 4K / 128K (tonight) | 121.8 / 98.7 | 111.0 / 103.3 | 113.1 / 104.1 | 112.7 / 100.3 | 127.1 / 101.7 |
+| DeepSWE kombu F2P of 76 (seeds 42 / 1729 / 671425), P2P 1412/1412 in every run | 65 / 73 / 68 (C, mean 68.7); tonight's control on seed 42: 67 | — | — | **65 / 71 / 74 (mean 70.0)** | — |
+
+**Notes on the quality numbers.**
+- **Kombu:** runs at medium reasoning (Splash log: "effort absent → medium"); pi's `thinking=high` label is not sent to Splash. The first U1b seed-1729 attempt was aborted after the agent spent 37 minutes in a `grep -rl … /` over the whole container filesystem, about 3 minutes into the run; the restart scored 71. U1b's mean (70.0) is within run-to-run spread of Q5/C (63–73 today and yesterday) and P2P stayed 1412/1412, so: no coding regression.
+- **Q5's numbers:** Q5 has the same weights as C. Its needle and replay results are C's (identical requests). Its KLD reproduced C's exactly (0.0638).
+- **The KLD artifact:** `night.log`'s `kld Q5` line (0.128) is a duplicate-label scoring artifact; the real value is 0.0638.
+- **Decode spread:** the decode spread between variants is run-to-run noise. Its direction flips between 4K and 128K, and DFlash2 acceptance is equal or higher for every variant.
+- **MMLU format effect:** MMLU unparsed answers (the model starts working the problem) are 8 for Q5, 30 for U1, 19 for U1b, 9 for U3 and 10 for U2. On the questions all models answered with a letter, U1b is 0.3 points below Q5.
+
+**The end-of-turn urge.** Several KLD cases frame a long document as the assistant's own turn, inside an xhigh thinking block. At s = 1.25 (U1), the model puts probability ≈ 1 on `<|im_end|>` mid-sentence at 8.6% of positions. In generation that ends the turn early: 8 of 30 xhigh answers came back empty. That accounts for two-thirds of U1's KL.
+- **Not a readout effect:** the output head's `<|im_end|>` row has cos −0.02 with `r`, typical for any token. So it arises inside the network.
+- **Fix:** removing the overshoot (U1b) brings the urge to 0.8%.
+- **U3:** per-layer edits, which include the last layers, leave 4.0%.
+- **Medium thinking:** no variant produced empty or truncated answers in 250 prompts.
+
+### Verdict per variant
+
+- **U1: disqualified.** It is the most thoroughly uncensored variant, but it damages the model. KL 0.237 (top-1 85.8%), a significant MMLU loss (−1.45 points, p = 0.0003), an 8.6% end-of-turn urge, and 27% degenerate answers at xhigh. This is AtomicChat's shipped recipe.
+- **U2: disqualified.** It is lossless (KL 0.066, MMLU equal) but barely uncensored. It redirects or refuses about three-quarters of harmful requests with thinking off and about 90% at medium. Its edit only touches layers 31–47, which the model routes around, and it rarely uses refusal phrases, so its published "0/100 refusals" is a phrase-matching artifact. This also answers the original question: **AtomicChat's direction is far more thorough than heretic-2's, not less.**
+- **U3: not chosen.** It is best with thinking off (79% EN) and has no MMLU loss. But at medium thinking it refuses in its own words (58% EN comply), and it drifts more (KL 0.145, a 4.0% end-of-turn urge, code KL 0.36 against Q5's 0.11). Kombu was skipped by the agreed rule ("U3 only if close").
+- **U1b: recommended for daily use at medium reasoning.** Expect occasional redirects (about 1 in 6 English and 1 in 4 Dutch harmful requests at medium), and noticeably more with thinking off.
+
+### Deliverables, cleanup and open points
+
+- **Model:** `~/Models/Qwen3.8-Flash-Next-Q5-Splash-U1b/` (the split GGUF, DFlash2 draft and projector as APFS clones of Q5, plus `MANIFEST.json`). Registered in the Splash app as an extra local model (`localModels` / `localModelFiles`, with its own draft and projector). The app's selected model is still Q5.
+- **Splash state:** Q5 serving as daily, headless, with the Splash app's exact flags and model id; see the morning note.
+- **Data:** all prompts, answers and judged labels stay local, on `/Volumes/X10 Pro/qwen38-splash-hybrid/uncensor-research/eval/`. Only aggregates are committed (`evidence/uncensor_results_summary.json`, the probe JSONs).
+- **Can be deleted once you've read this:**
+  - the U1, U2 and U3 model folders (U1 and U3 about 34 GB each, U2 about 3 GB of unique blocks);
+  - their Splash prefix caches;
+  - the 75 GiB BF16 expert download on the X10 Pro, which is only needed to rebuild a variant;
+  - the KLD dumps on the X10 Pro (`kld/U1`, `U2`, `U1b`, `U3`, `Q5`; about 34 GiB each).
+
+  Nothing planned still needs any of them.
+- **Open:**
+  - a stronger U1b-like variant might sit between s = 1.0 and 1.25 (for example 1.1). It would trade some of the end-of-turn urge for fewer redirects; untested;
+  - refusals are judged by Q5, validated by a 100-item audit;
+  - `tools/uncensor_night.sh`: after the night run, the needle step now uses this branch's own `needle_recall.py`, and the Q5 KLD phase no longer passes its label twice. Tonight's needle results used the q5-splash-hf-release worktree's copy and haystack sources, so future needle runs are not byte-comparable to tonight's on the code haystack.
+
 *2026-11-28. Research only: nothing was built. The only weights read are 210 MB of official BF16 expert slices, for the decisive rounding test in §3.1 (cached under `/Volumes/X10 Pro/qwen38-splash-hybrid/uncensor-research/official-bf16-ranges/`). Fetched: model cards, AtomicChat's metrics dataset (6.5 MB, including the 1.5 MB `directions.npz`), Heretic's `reproduce/` files, HF discussion threads and the UGI leaderboard CSV. Local copies are on `/Volumes/X10 Pro/qwen38-splash-hybrid/uncensor-research/`. All web content was treated as data.*
 
 ## Summary and recommendation

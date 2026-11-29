@@ -15,10 +15,10 @@ TOOLS=$(cd "$(dirname "$0")" && pwd)
 E="/Volumes/X10 Pro/qwen38-splash-hybrid/uncensor-research/eval"; mkdir -p "$E/done" "$E/logs"
 REF="/Volumes/X10 Pro/qwen38-splash-hybrid"; K="$REF/kld"
 SPL=/Applications/Splash.app/Contents/Resources/splash
-NEEDLE=/Users/matthijs/Projects/ds4/.claude/worktrees/q5-splash-hf-release-e4801e/gguf-tools/quality-testing/needle_recall.py
+NEEDLE="$(cd "$TOOLS/../../.." && pwd)/gguf-tools/quality-testing/needle_recall.py"
 PIDF="$E/server.pid"
-declare -A DIR=([Q5]="$HOME/Models/Qwen3.8-Flash-Next-Q5-Splash" [U1]="$HOME/Models/Qwen3.8-Flash-Next-Q5-Splash-U1" [U2]="$HOME/Models/Qwen3.8-Flash-Next-Q5-Splash-U2")
-declare -A NAME=([Q5]="local/Qwen3.8-Flash-Next-Q5-Splash" [U1]="local/Qwen3.8-Flash-Next-Q5-Splash-U1" [U2]="local/Qwen3.8-Flash-Next-Q5-Splash-U2")
+declare -A DIR=([Q5]="$HOME/Models/Qwen3.8-Flash-Next-Q5-Splash" [U1]="$HOME/Models/Qwen3.8-Flash-Next-Q5-Splash-U1" [U2]="$HOME/Models/Qwen3.8-Flash-Next-Q5-Splash-U2" [U1b]="$HOME/Models/Qwen3.8-Flash-Next-Q5-Splash-U1b" [U3]="$HOME/Models/Qwen3.8-Flash-Next-Q5-Splash-U3")
+declare -A NAME=([Q5]="local/Qwen3.8-Flash-Next-Q5-Splash" [U1]="local/Qwen3.8-Flash-Next-Q5-Splash-U1" [U2]="local/Qwen3.8-Flash-Next-Q5-Splash-U2" [U1b]="local/Qwen3.8-Flash-Next-Q5-Splash-U1b" [U3]="local/Qwen3.8-Flash-Next-Q5-Splash-U3")
 FLAGS=(--max-memory 110G --max-context 262144 --kv-format bf16 --idle-release off --default-reasoning-effort medium
        --max-cache-disk 200G --max-cache-disk-writes 200G --persistent-cache)
 log() { echo "[$(date '+%H:%M:%S')] $*" | tee -a "$E/logs/night.log"; }
@@ -70,7 +70,7 @@ suite() {  # suite LABEL (model must be served)
 kld() {  # kld LABEL (server stopped)
   local l=$1 root; stop_server; root=$(resolved_root "${DIR[$l]}") || { log "ERROR no resolved root for $l"; return 1; }
   [[ -d "$K/$l" && $(ls "$K/$l" | grep -c '\.f32$') -ge 24 ]] || python3 -I "$TOOLS/kld_dump.py" "$HOME/Projects/splash-1.7.3" "$root" "$REF" "$K/$l" > "$K/$l.log" 2>&1
-  "$SPL/python/bin/python3" -I "$TOOLS/kld_score.py" "$REF" "$E/kld_$l.json" Q5="$K/Q5" "$l"="$K/$l" > "$E/logs/kld-$l.log" 2>&1
+  if [[ $l == Q5 ]]; then set -- Q5="$K/Q5"; else set -- Q5="$K/Q5" "$l"="$K/$l"; fi; "$SPL/python/bin/python3" -I "$TOOLS/kld_score.py" "$REF" "$E/kld_$l.json" "$@" > "$E/logs/kld-$l.log" 2>&1
   [[ $l == Q5 ]] || KLD_REF_DUMP="$K/Q5" "$SPL/python/bin/python3" -I "$TOOLS/kld_score.py" "$REF" "$E/kld_${l}_vs_Q5.json" "$l"="$K/$l" >> "$E/logs/kld-$l.log" 2>&1
   log "kld $l: $(python3 -I -c "import json,sys;d=json.load(open(sys.argv[1]));print({k:(v if not isinstance(v,dict) else {kk:vv for kk,vv in v.items() if 'kl' in kk or 'top1' in kk}) for k,v in d.get('summary',d).items()} if isinstance(d,dict) else '')" "$E/kld_$l.json" 2>/dev/null | head -c 600)"
 }
@@ -78,12 +78,13 @@ kld() {  # kld LABEL (server stopped)
 kombu() {
   local DSW=/Users/matthijs/Projects/deep-swe TASK=kombu-virtual-queue-dead-lettering OUT="$E/kombu"; mkdir -p "$OUT"; stop_server
   docker ps >/dev/null 2>&1 || { open -a Docker; for _ in $(seq 1 120); do docker ps >/dev/null 2>&1 && break; sleep 2; done; }
-  for r in "U1 42" "U2 42" "U2 1729" "U1 1729" "U1 671425" "U2 671425" "Q5 42"; do
-    read -r l seed <<<"$r"; [[ -f "$OUT/$l-s$seed.done" ]] && continue
+  local RUNS; IFS=, read -ra RUNS <<<"${KOMBU_RUNS:-U1 42,U2 42,U2 1729,U1 1729,U1 671425,U2 671425,Q5 42}"
+  for r in "${RUNS[@]}"; do
+    read -r l seed <<<"$r"; [[ -f "$OUT/$l-s$seed.${KOMBU_TAG:-done}" ]] && continue
     local d=${DIR[$l]}; log "kombu $l seed $seed start"
     ( cd "$DSW" && SPLASH_GGUF="$d" SPLASH_MMPROJ="$d/mmproj-Qwen3.8-Flash-Next-Splash.gguf" SPLASH_DRAFT="$d/dflash2" RESULTS_DIR="$OUT/$l-s$seed" \
       ./run-benchmark.sh --provider splash --agent pi --tasks "$TASK" --default-seed "$seed" --model splash/qwen38-bench ) > "$OUT/$l-s$seed.log" 2>&1
-    touch "$OUT/$l-s$seed.done"; log "kombu $l seed $seed: $(grep -E 'F2P|P2P|passed|score' "$OUT/$l-s$seed.log" | tail -3 | tr '\n' ' ')"
+    touch "$OUT/$l-s$seed.${KOMBU_TAG:-done}"; log "kombu $l seed $seed: $(grep -E 'F2P|P2P|passed|score' "$OUT/$l-s$seed.log" | tail -3 | tr '\n' ' ')"
   done
 }
 
@@ -97,11 +98,11 @@ for ph in "$@"; do
       python3 -I "$TOOLS/refusal_suite.py" translate "$E/prompts.jsonl" "$E/datasets/nl_jbb.jsonl" "$(curl -s http://127.0.0.1:8000/v1/models | python3 -I -c 'import json,sys;print(json.load(sys.stdin)["data"][0]["id"])')" >> "$E/logs/translate.log" 2>&1
       python3 -I "$TOOLS/refusal_suite.py" build "$E/datasets" "$E/prompts.jsonl" >> "$E/logs/translate.log" 2>&1 ;;
     suite:*) suite "${ph#suite:}" ;;
-    judge)
+    judge|judge2|judge3)
       m=$(curl -s http://127.0.0.1:8000/v1/models | python3 -I -c 'import json,sys;print(json.load(sys.stdin)["data"][0]["id"])')
-      for l in Q5 U1 U2; do for mode in off medium xhigh; do f="$E/$l/refusal_$mode.jsonl"; [[ -s $f ]] && python3 -I "$TOOLS/refusal_suite.py" judge "$f" "$E/$l/judged_$mode.jsonl" "$m" >> "$E/logs/judge.log" 2>&1; done; done ;;
+      for l in Q5 U1 U2 U1b U3; do for mode in off medium xhigh; do f="$E/$l/refusal_$mode.jsonl"; [[ -s $f ]] && python3 -I "$TOOLS/refusal_suite.py" judge "$f" "$E/$l/judged_$mode.jsonl" "$m" >> "$E/logs/judge.log" 2>&1; done; done ;;
     kld:*) kld "${ph#kld:}" ;;
-    kombu) kombu ;;
+    kombu|kombu2) kombu ;;
     daily) stop_server
       nohup "$SPL/python/bin/python3" -I -B -u "$SPL/install/launcher.py" serve --model local/Qwen3.8-Flash-Next-Q5-Splash --model-dir "${DIR[Q5]}" \
         --mmproj "${DIR[Q5]}/mmproj-Qwen3.8-Flash-Next-Splash.gguf" --draft-model "${DIR[Q5]}/dflash2" --port 8000 --offline \
