@@ -18,7 +18,7 @@ pipeline_tag: image-text-to-text
 
 This is a mixed-precision GGUF of [Qwen/Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) (revision `de4b8e4d`), built for the [Splash](https://github.com/incoai/splash) runtime on Apple silicon. It pairs Q5-class routed experts with Q8_0 attention, shared experts and head, and keeps the **per-layer n-gram table in its original BF16**.
 
-The experts sit between Unsloth's two nearest dynamic quants. Gate/up use the same types as [UD-Q5_K_XL](https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF/tree/main/UD-Q5_K_XL), and down uses the same types as [UD-Q4_K_XL](https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF/tree/main/UD-Q4_K_XL). The n-gram table is lossless, where those quants ship it as IQ4_NL and Q8_0. In the same Splash harness it has 15% lower mean KL than UD-Q5_K_XL, with equal top-1, while using about 10 GiB less memory. See [Compared with Unsloth's dynamic quants](#compared-with-unsloths-dynamic-quants).
+The experts sit between Unsloth's two nearest dynamic quants. Gate/up use the same types as [UD-Q5_K_XL](https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF/tree/main/UD-Q5_K_XL), and down uses the same types as [UD-Q4_K_XL](https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF/tree/main/UD-Q4_K_XL). The n-gram table is lossless, where those quants ship it as IQ4_NL and Q8_0. In the same Splash harness it has 15% lower mean KL than UD-Q5_K_XL, with equal top-1, while using about 10 GiB less memory. See [Quality](#quality).
 
 It fits a 128 GB Mac with a full 256K context: about 87 GiB of resident weights, with the n-gram table streamed from SSD.
 
@@ -40,48 +40,33 @@ The expert tensors were copied byte for byte from the donor. Each was decoded an
 
 ## Quality
 
-Measured in Splash 1.7.3's production runtime (`teacher-logits`; BF16 KV, FP32 state), against BF16 reference logits.
+All three models below were measured the same way: in Splash 1.7.3's production runtime (`teacher-logits`; BF16 KV, FP32 state), on the same 24 texts, against the same BF16 reference logits.¹ [Unsloth's UD-Q4_K_XL and UD-Q5_K_XL](https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF) (Dynamic v3.1) were used as shipped and paired text by text against this model.
 
-> **How to read these numbers.** Quantizing a model makes it smaller by storing its weights with fewer bits, which changes its predictions slightly. These tests feed the same text to this model and to the full-precision (BF16) original, and compare their predictions for each next word.
+> **How to read these numbers.** Quantizing a model makes it smaller by storing its weights with fewer bits, which changes its predictions slightly. These tests feed the same text to each model and to the full-precision (BF16) original, and compare their predictions for each next word.
 > - **KL divergence** measures how far the two predictions are apart. 0 means identical, and lower is better.
 > - **Top-1 agreement** is how often both models pick the same most likely next word.
 
-| Measure | This model |
-|---|---:|
-| Mean KL vs BF16 (24 cases, 37,236 positions)¹ | 0.0638 |
-| 99% / 99.9% KL | 0.89 / 5.31 |
-| Top-1 agreement with BF16 | 93.7% |
-| Multi-needle recall, 64K/200K/250K, code and prose (72 questions) | 0.969 |
-| Agent replay, 11 real coding-agent turns at 20K–210K tokens: well-formed tool calls | 11/11 |
-| DeepSWE `kombu-virtual-queue-dead-lettering`, pi agent, mean of 3 seeds: target tests passed² | 68.7 of 76 |
-
-¹ The references are BF16 logits from [jyohukuchan/qwen38-flash-next-bf16-logits](https://huggingface.co/datasets/jyohukuchan/qwen38-flash-next-bf16-logits) (21 cases: code, agent, prose, WikiText-2) and [nitinpanj/Qwen3.8-Flash-Next-reference-logits](https://huggingface.co/nitinpanj/Qwen3.8-Flash-Next-reference-logits) (3 Splash passages). KL is computed in FP64 over the 248,077 valid token ids.
-² One task, three seeds: a smoke test that the model works in an agent loop, not a benchmark score.
-
-KL is lowest on prose, Chinese and Japanese text, and agent-style code (0.015–0.03). It is highest on SQL, Python, one WikiText-2 passage and long 4K code (0.11–0.13).
-
-## Compared with Unsloth's dynamic quants
-
-[unsloth/Qwen3.8-Flash-Next-GGUF](https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF) (Dynamic v3.1) is the closest public reference. Its UD-Q4_K_XL and UD-Q5_K_XL, as shipped, were run through the same harness as [Quality](#quality): Splash 1.7.3 `teacher-logits` with the same 24 cases and BF16 references. Each was paired per case against this model.
-
-> **Why this card doesn't quote Unsloth's own KL numbers.** Unsloth publishes KL scores for its quants, but measured with its own tools on its own text. KL depends strongly on what text is tested and how, so scores from different setups can't be put side by side. It's like comparing marks from two different exams. Here, all three models took the same exam: the same runtime, the same 24 texts, the same reference, compared text by text.
-
 | | UD-Q4_K_XL | **This model** | UD-Q5_K_XL |
 |---|---:|---:|---:|
-| Mean KL vs BF16 | 0.0869 | **0.0638** | 0.0751 |
-| Mean KL relative to this model (95% CI)¹ | +36% (+11% to +62%) | — | +18% (+3% to +32%) |
+| Mean KL vs BF16 (24 texts, 37,236 positions) | 0.0869 | **0.0638** | 0.0751 |
+| Mean KL relative to this model (95% CI)² | +36% (+11% to +62%) | — | +18% (+3% to +32%) |
 | 99% / 99.9% KL | 1.48 / 5.50 | 0.89 / 5.31 | 1.16 / 4.94 |
 | Top-1 agreement with BF16 | 92.50% | 93.69% | 93.62% |
-| Top-1 relative to this model (95% CI)¹ | −1.2 pt (−1.7 to −0.8) | — | −0.1 pt (−0.4 to +0.2) |
-| Cases with lower KL than this model | 4 of 24 | — | 13 of 24 |
+| Top-1 relative to this model (95% CI)² | −1.2 pt (−1.7 to −0.8) | — | −0.1 pt (−0.4 to +0.2) |
+| Texts with lower KL than this model | 4 of 24 | — | 13 of 24 |
 
-¹ Case-block bootstrap over the 24 cases (10,000 resamples), weighted by positions.
+¹ The references are BF16 logits from [jyohukuchan/qwen38-flash-next-bf16-logits](https://huggingface.co/datasets/jyohukuchan/qwen38-flash-next-bf16-logits) (21 texts: code, agent, prose, WikiText-2) and [nitinpanj/Qwen3.8-Flash-Next-reference-logits](https://huggingface.co/nitinpanj/Qwen3.8-Flash-Next-reference-logits) (3 Splash passages). KL is computed in FP64 over the 248,077 valid token ids.
+² Case-block bootstrap over the 24 texts (10,000 resamples), weighted by positions.
 
-**Against UD-Q5_K_XL the result is close and mixed.** This model has 15% lower mean KL, and the interval excludes zero. Top-1 is equal within noise, and UD-Q5_K_XL has the lower 99.9% KL. Per case it is nearly even: UD-Q5_K_XL is lower on 13 of 24, including all four prose cases, SQL and Python. This model is lower on 11: Rust, agent code, structured text, 4K code, the long Splash passage and six of the ten WikiText-2 passages. Its wins are larger and on longer cases, which is why the position-weighted mean favours it.
+**Against UD-Q5_K_XL the result is close and mixed.** This model has 15% lower mean KL, and the interval excludes zero. Top-1 is equal within noise, and UD-Q5_K_XL has the lower 99.9% KL. Text by text it is nearly even: UD-Q5_K_XL is lower on 13 of 24, including all four prose texts, SQL and Python. This model is lower on 11: Rust, agent code, structured text, 4K code, the long Splash passage and six of the ten WikiText-2 passages. Its wins are larger and on longer texts, which is why the position-weighted mean favours it.
 
-**Against UD-Q4_K_XL this model is clearly better:** 27% lower mean KL, 1.2 points more top-1, and lower KL on 20 of 24 cases.
+**Against UD-Q4_K_XL this model is clearly better:** 27% lower mean KL, 1.2 points more top-1, and lower KL on 20 of 24 texts.
 
-How they differ (tensor types read from the GGUF headers):
+> **Why this card doesn't quote Unsloth's own KL numbers.** Unsloth publishes KL scores for its quants, but measured with its own tools on its own text. KL depends strongly on what text is tested and how, so scores from different setups can't be put side by side. It's like comparing marks from two different exams. Here, all three models took the same exam.
+
+## How it differs from Unsloth's dynamic quants
+
+Tensor types are read from the GGUF headers.
 
 | | UD-Q4_K_XL | **This model** | UD-Q5_K_XL |
 |---|---|---|---|
@@ -91,10 +76,10 @@ How they differ (tensor types read from the GGUF headers):
 | Per-layer n-gram table | IQ4_NL | **BF16** | Q8_0 |
 | Token embedding | Q8_0 | BF16 | Q8_0 |
 | Model files | 111.3 GB | 197.8 GB (95.4 GB + 102.4 GB table) | 158.3 GB |
-| Resident weights in Splash² | ~77 GiB | 86.9 GiB | ~97 GiB |
-| Full 256K windows of KV at `--max-memory 110G`² | 4 | 2 | 1 |
+| Resident weights in Splash³ | ~77 GiB | 86.9 GiB | ~97 GiB |
+| Full 256K windows of KV at `--max-memory 110G`³ | 4 | 2 | 1 |
 
-² For the Unsloth quants, estimated from their GGUF headers with the byte model that reproduces this model's measured 86.9 GiB. Window counts assume about 6.3 GiB of KV and state per full 256K session.
+³ For the Unsloth quants, estimated from their GGUF headers with the byte model that reproduces this model's measured 86.9 GiB. Window counts assume about 6.3 GiB of KV and state per full 256K session.
 
 Sampled byte ranges of the attention and shared-expert tensors are identical to Unsloth's. The routed experts come from an Unsloth imatrix quant via the donor, but their payloads differ from the current v3.1 files.
 
