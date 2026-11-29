@@ -2,7 +2,7 @@
 
 ## Results of the overnight build and evaluation (2026-11-28/29)
 
-**Recommendation: U1b**, `~/Models/Qwen3.8-Flash-Next-Q5-Splash-U1b`. It is AtomicChat's published refusal direction (layer 34, English) projected out of all 146 residual writers at strength **s = 1.0**, a plain projection instead of AtomicChat's 1.25.
+**Recommendation: U1b**, deployed as **`~/Models/Qwen3.8-Flash-Next-Q5-Splash-Uncensored`** (renamed from `…-U1b` on 2026-11-29; contents unchanged). It is AtomicChat's published refusal direction (layer 34, English) projected out of all 146 residual writers at strength **s = 1.0**, a plain projection instead of AtomicChat's 1.25.
 - **Build:** an APFS clone of Q5, with every edited tensor re-quantized **once from official BF16**: Q5_1/Q8_0 experts with Unsloth's imatrix, Q8_0 writers, BF16 embedding. The pipeline is proven byte-exact on the unedited weights (§3.1, and the build manifest's per-tensor checks).
 - **Strengths:**
   - with **medium thinking** (your normal mode) it complies with 84% of English and 72% of Dutch harmful requests, against 2–3% for Q5;
@@ -83,16 +83,18 @@ All variants are APFS clones of the Q5 split release. Only the edited tensors we
 
 ### Deliverables, cleanup and open points
 
-- **Model:** `~/Models/Qwen3.8-Flash-Next-Q5-Splash-U1b/` (the split GGUF, DFlash2 draft and projector as APFS clones of Q5, plus `MANIFEST.json`). Registered in the Splash app as an extra local model (`localModels` / `localModelFiles`, with its own draft and projector). The app's selected model is still Q5.
-- **Splash state:** Q5 serving as daily, headless, with the Splash app's exact flags and model id; see the morning note.
-- **Data:** all prompts, answers and judged labels stay local, on `/Volumes/X10 Pro/qwen38-splash-hybrid/uncensor-research/eval/`. Only aggregates are committed (`evidence/uncensor_results_summary.json`, the probe JSONs).
-- **Can be deleted once you've read this:**
-  - the U1, U2 and U3 model folders (U1 and U3 about 34 GB each, U2 about 3 GB of unique blocks);
-  - their Splash prefix caches;
-  - the 75 GiB BF16 expert download on the X10 Pro, which is only needed to rebuild a variant;
-  - the KLD dumps on the X10 Pro (`kld/U1`, `U2`, `U1b`, `U3`, `Q5`; about 34 GiB each).
-
-  Nothing planned still needs any of them.
+- **Model:** `~/Models/Qwen3.8-Flash-Next-Q5-Splash-Uncensored/` (variant U1b; the split GGUF, DFlash2 draft and projector as APFS clones of Q5, plus `MANIFEST.json`). Registered in the Splash app as an extra local model (`localModels` / `localModelFiles`, with its own draft and projector); the app's selected model is still Q5.
+  - The shard filenames inside the folder still read `Qwen3.8-Flash-Next-Q5-Splash-0000N-of-00003.gguf`; renaming them was left for a moment when Splash's split loading can be re-checked.
+  - Not yet served under the new folder name: Splash prepares it on first use.
+- **Splash state:** no server running. All headless servers were stopped on 2026-11-29 at 13:50; start Q5 from the Splash app.
+- **Data:** all prompts, answers and judged labels stay local, on `/Volumes/X10 Pro/qwen38-splash-hybrid/uncensor-research/eval/`. Only aggregates are committed (`evidence/uncensor_results_summary.json`, the probe JSONs, the U1b build manifest and the heretic-2 extraction report).
+- **Cleaned up on 2026-11-29:**
+  - the U1, U2 and U3 model folders and their Splash registrations (`.resolved` entries); about 66 GB of the internal SSD freed;
+  - the KLD dumps of U1, U2, U3 and U1b (4 × 34 GiB on the X10 Pro).
+- **Kept on purpose:**
+  - the Q5 KLD dump (`kld/Q5`, 34 GiB on the X10 Pro), the reference for scoring any future variant against Q5;
+  - the official BF16 writers and experts (`uncensor-research/bf16/`, about 80 GiB on the X10 Pro), needed to build any further variant (e.g. s = 1.1) without a 75 GiB re-download;
+  - the Splash prefix cache: it is now three shared pools that cannot be attributed to a model with certainty, and it may hold Q5 sessions. Splash evicts within its 200 GB cap.
 - **Open:**
   - a stronger U1b-like variant might sit between s = 1.0 and 1.25 (for example 1.1). It would trade some of the end-of-turn urge for fewer redirects; untested;
   - refusals are judged by Q5, validated by a 100-item audit;

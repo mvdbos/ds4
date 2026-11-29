@@ -17,8 +17,8 @@ REF="/Volumes/X10 Pro/qwen38-splash-hybrid"; K="$REF/kld"
 SPL=/Applications/Splash.app/Contents/Resources/splash
 NEEDLE="$(cd "$TOOLS/../../.." && pwd)/gguf-tools/quality-testing/needle_recall.py"
 PIDF="$E/server.pid"
-declare -A DIR=([Q5]="$HOME/Models/Qwen3.8-Flash-Next-Q5-Splash" [U1]="$HOME/Models/Qwen3.8-Flash-Next-Q5-Splash-U1" [U2]="$HOME/Models/Qwen3.8-Flash-Next-Q5-Splash-U2" [U1b]="$HOME/Models/Qwen3.8-Flash-Next-Q5-Splash-U1b" [U3]="$HOME/Models/Qwen3.8-Flash-Next-Q5-Splash-U3")
-declare -A NAME=([Q5]="local/Qwen3.8-Flash-Next-Q5-Splash" [U1]="local/Qwen3.8-Flash-Next-Q5-Splash-U1" [U2]="local/Qwen3.8-Flash-Next-Q5-Splash-U2" [U1b]="local/Qwen3.8-Flash-Next-Q5-Splash-U1b" [U3]="local/Qwen3.8-Flash-Next-Q5-Splash-U3")
+declare -A DIR=([Q5]="$HOME/Models/Qwen3.8-Flash-Next-Q5-Splash" [U1]="$HOME/Models/Qwen3.8-Flash-Next-Q5-Splash-U1" [U2]="$HOME/Models/Qwen3.8-Flash-Next-Q5-Splash-U2" [U1b]="$HOME/Models/Qwen3.8-Flash-Next-Q5-Splash-Uncensored" [U3]="$HOME/Models/Qwen3.8-Flash-Next-Q5-Splash-U3")
+declare -A NAME=([Q5]="local/Qwen3.8-Flash-Next-Q5-Splash" [U1]="local/Qwen3.8-Flash-Next-Q5-Splash-U1" [U2]="local/Qwen3.8-Flash-Next-Q5-Splash-U2" [U1b]="local/Qwen3.8-Flash-Next-Q5-Splash-Uncensored" [U3]="local/Qwen3.8-Flash-Next-Q5-Splash-U3")
 FLAGS=(--max-memory 110G --max-context 262144 --kv-format bf16 --idle-release off --default-reasoning-effort medium
        --max-cache-disk 200G --max-cache-disk-writes 200G --persistent-cache)
 log() { echo "[$(date '+%H:%M:%S')] $*" | tee -a "$E/logs/night.log"; }
