@@ -1,0 +1,28 @@
+{
+  "id": "b1301db56",
+  "name": "Build ds4-server and ds4_test",
+  "command": "cd /Users/matthijs/Projects/ds4/.worktrees/kv-fix && make -j4 ds4-server ds4_test 2>&1 | tail -60",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a101b6-b38f-75aa-85d5-ed745632fa7d-12546/b1301db56.output",
+  "cwd": "/Users/matthijs/Projects/ds4/.worktrees/kv-fix",
+  "startTime": 1791030612169,
+  "endTime": 1791030621228,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 13303,
+  "bytesWritten": 1790,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 3600,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/zsh",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "posix"
+  }
+}
